@@ -1,0 +1,1866 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Accent &amp; Intonation Trainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ee;
+        --bg-raise: #fffdf8;
+        --bg-sink: #eceade;
+        --ink: #17251f;
+        --ink-2: #43554c;
+        --ink-3: #71837a;
+        --line: #ddd8c8;
+        --teal: #0c6b5d;
+        --teal-deep: #084c42;
+        --teal-soft: #dcebe2;
+        --amber: #d98a1f;
+        --amber-soft: #f7e7c8;
+        --coral: #c8502e;
+        --good: #1e7d46;
+        --shadow: 0 1px 2px rgba(23,37,31,.06), 0 8px 24px rgba(23,37,31,.07);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --bg-raise: #182019;
+          --bg-sink: #0b100d;
+          --ink: #e9f0ea;
+          --ink-2: #b3c2b6;
+          --ink-3: #7e9184;
+          --line: #2b3a30;
+          --teal: #3cb49e;
+          --teal-deep: #7fd3c0;
+          --teal-soft: #1d332b;
+          --amber: #e5a83e;
+          --amber-soft: #3a2f16;
+          --coral: #e07a52;
+          --good: #4cc276;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 96px; }
+      @media (min-width: 760px) { .wrap { padding: 0 32px 64px; } }
+
+      /* ---------- generic ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 1px solid transparent; border-radius: 999px; padding: 10px 22px;
+        font-weight: 700; font-size: 15px; text-decoration: none; min-height: 48px;
+        transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-primary { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #0b1512; } }
+      .btn-primary:hover { background: var(--teal-deep); }
+      @media (prefers-color-scheme: dark) { .btn-primary:hover { background: var(--teal); filter: brightness(1.1); } }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--ink-3); }
+      .btn-quiet { background: transparent; color: var(--teal); padding: 10px 8px; }
+      .btn[disabled] { opacity: .45; cursor: not-allowed; }
+      .btn-block { width: 100%; }
+      .card {
+        background: var(--bg-raise); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+      }
+      .tag {
+        display: inline-flex; align-items: center; gap: 6px; font-family: "IBM Plex Mono", monospace;
+        font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--teal); background: var(--teal-soft); border-radius: 999px; padding: 4px 10px;
+      }
+      .tag.amber { color: #8a5a10; background: var(--amber-soft); }
+      @media (prefers-color-scheme: dark) { .tag.amber { color: var(--amber); } }
+      .tag.plain { color: var(--ink-2); background: var(--bg-sink); }
+      h1, h2, h3 { line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+      p { margin: 0; }
+      .muted { color: var(--ink-2); }
+      .small { font-size: 13.5px; }
+      .hidden { display: none !important; }
+
+      /* ---------- onboarding ---------- */
+      #onboarding { min-height: 100dvh; display: flex; flex-direction: column; }
+      .ob-top {
+        display: flex; align-items: center; gap: 14px; padding: 18px 20px 0; max-width: 1060px; margin: 0 auto; width: 100%;
+      }
+      .ob-back {
+        width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--bg-raise); color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+        font-size: 18px; flex: none;
+      }
+      .ob-back[disabled] { opacity: .35; cursor: default; }
+      .ob-progress { flex: 1; height: 6px; background: var(--bg-sink); border-radius: 99px; overflow: hidden; }
+      .ob-progress > div { height: 100%; background: var(--teal); border-radius: 99px; transition: width .35s ease; }
+      .ob-step-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+      .ob-body { flex: 1; width: 100%; max-width: 1060px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; }
+      @media (min-width: 760px) { .ob-body { padding: 40px 32px 48px; } }
+      .ob-grid { display: grid; gap: 28px; }
+      @media (min-width: 860px) { .ob-grid { grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: start; } }
+      .ob-q { font-size: clamp(26px, 4.6vw, 40px); font-weight: 800; letter-spacing: -.02em; }
+      .ob-sub { color: var(--ink-2); font-size: 16.5px; margin-top: 12px; max-width: 34em; }
+      .ob-foot { margin-top: auto; padding-top: 28px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      .ob-foot .spacer { flex: 1; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .chip {
+        border: 1.5px solid var(--line); background: var(--bg-raise); color: var(--ink);
+        border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; min-height: 48px;
+      }
+      .chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep); }
+      .opt-list { display: grid; gap: 10px; margin-top: 22px; }
+      .opt {
+        display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%;
+        border: 1.5px solid var(--line); background: var(--bg-raise); border-radius: var(--radius);
+        padding: 16px 18px; color: var(--ink);
+      }
+      .opt[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); }
+      .opt .opt-title { font-weight: 700; font-size: 16px; }
+      .opt .opt-desc { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+      .opt .radio {
+        width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink-3); flex: none; margin-top: 2px;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .opt[aria-pressed="true"] .radio { border-color: var(--teal); }
+      .opt[aria-pressed="true"] .radio::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
+
+      .hero-visual { padding: 22px; }
+      .hero-visual svg { width: 100%; height: auto; display: block; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+      .stat-cell { background: var(--bg-raise); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+      .stat-cell .num { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+      .stat-cell .lbl { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+
+      /* sentence / audio rows */
+      .sentence-card { padding: 18px; margin-top: 14px; }
+      .sentence-text { font-size: 19px; font-weight: 600; line-height: 1.45; }
+      .sentence-text .focus { color: var(--teal); font-weight: 800; box-shadow: inset 0 -0.5em 0 var(--teal-soft); padding: 0 1px; }
+      .sentence-text .ending { color: var(--coral); font-weight: 800; }
+      .audio-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+      .play-btn {
+        width: 52px; height: 52px; border-radius: 50%; border: none; flex: none;
+        background: var(--teal); color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { .play-btn { color: #0b1512; } }
+      .play-btn svg { width: 22px; height: 22px; }
+      .play-btn.playing { background: var(--amber); }
+      .voice-note { font-size: 13px; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
+      .wave { display: flex; align-items: center; gap: 2.5px; height: 30px; flex: 1; min-width: 90px; }
+      .wave i { flex: 1; background: var(--line); border-radius: 2px; min-height: 4px; }
+      .wave.live i { background: var(--teal); }
+
+      /* recorder */
+      .rec-zone { text-align: center; padding: 22px 18px; }
+      .rec-btn {
+        width: 76px; height: 76px; border-radius: 50%; border: none; background: var(--coral); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(200,80,46,.35);
+      }
+      .rec-btn svg { width: 30px; height: 30px; }
+      .rec-btn.recording { animation: pulse 1.2s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+      @media (prefers-reduced-motion: reduce) { .rec-btn.recording { animation: none; } .btn:active { transform: none; } }
+      .rec-status { margin-top: 12px; font-weight: 600; }
+      .rec-timer { font-family: "IBM Plex Mono", monospace; color: var(--ink-3); font-size: 13px; }
+      .ab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+      .ab-btn {
+        border: 1.5px solid var(--line); background: var(--bg-raise); border-radius: 12px; padding: 12px;
+        font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 10px; justify-content: center; min-height: 52px;
+      }
+      .ab-btn svg { width: 18px; height: 18px; }
+      .ab-btn.you { border-color: var(--amber); }
+      .mic-note { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 14px; color: var(--ink); }
+
+      /* self-check list */
+      .check-list { display: grid; gap: 10px; margin-top: 18px; }
+      .check-item {
+        display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: var(--radius);
+        background: var(--bg-raise); padding: 14px 16px; cursor: pointer; min-height: 52px;
+      }
+      .check-item input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--teal); flex: none; }
+      .check-item .ci-title { font-weight: 700; }
+      .check-item .ci-desc { font-size: 13.5px; color: var(--ink-2); }
+
+      /* plan */
+      .priority-list { display: grid; gap: 10px; margin-top: 16px; }
+      .priority-item { display: flex; gap: 14px; padding: 14px 16px; align-items: flex-start; }
+      .priority-num {
+        width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; flex: none;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+      }
+      @media (prefers-color-scheme: dark) { .priority-num { color: #0b1512; } }
+
+      /* ---------- app shell ---------- */
+      #app { display: none; }
+      .app-head { padding: 26px 0 6px; }
+      .app-head .date-line { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+      .app-head h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; margin-top: 6px; }
+      .today-grid { display: grid; gap: 18px; margin-top: 18px; }
+      @media (min-width: 860px) { .today-grid { grid-template-columns: 1.5fr 1fr; align-items: start; } }
+      .lesson-hero { padding: 24px; position: relative; overflow: hidden; }
+      .lesson-hero h2 { font-size: 24px; font-weight: 800; margin-top: 10px; }
+      .lesson-hero .pitch-bg { position: absolute; right: -10px; bottom: -14px; width: 240px; opacity: .16; pointer-events: none; }
+      .meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; color: var(--ink-2); font-size: 14px; }
+      .meta-row b { color: var(--ink); }
+      .side-stack { display: grid; gap: 18px; }
+      .mini-card { padding: 18px; }
+      .mini-card h3 { font-size: 15px; font-weight: 800; }
+      .ring-row { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+      .ring { width: 74px; height: 74px; flex: none; }
+      .ring .track { stroke: var(--bg-sink); }
+      .ring .fill { stroke: var(--teal); stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+      .ring text { font-family: "IBM Plex Mono", monospace; font-weight: 600; fill: var(--ink); }
+
+      /* bottom nav */
+      .tabbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg-raise) 92%, transparent);
+        backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .tabbar-inner { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+      .tab {
+        background: none; border: none; padding: 10px 4px 12px; color: var(--ink-3);
+        display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; min-height: 60px;
+      }
+      .tab svg { width: 22px; height: 22px; }
+      .tab[aria-selected="true"] { color: var(--teal); }
+
+      /* path */
+      .phase { margin-top: 18px; overflow: hidden; }
+      .phase-head { padding: 20px; display: flex; gap: 16px; align-items: flex-start; width: 100%; background: none; border: none; text-align: left; color: var(--ink); }
+      .phase-num {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 13px; color: var(--teal);
+        border: 1.5px solid var(--teal); border-radius: 10px; padding: 6px 9px; flex: none; margin-top: 2px;
+      }
+      .phase-head h3 { font-size: 19px; font-weight: 800; }
+      .phase-head .weeks { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+      .phase-head .chev { margin-left: auto; color: var(--ink-3); font-size: 20px; flex: none; transition: transform .2s ease; }
+      .phase.open .phase-head .chev { transform: rotate(180deg); }
+      .phase-body { display: none; border-top: 1px solid var(--line); }
+      .phase.open .phase-body { display: block; }
+      .phase-desc { padding: 14px 20px 4px; color: var(--ink-2); font-size: 14.5px; }
+      .lesson-row {
+        display: flex; gap: 14px; align-items: center; width: 100%; text-align: left;
+        background: none; border: none; border-top: 1px solid var(--line); padding: 14px 20px; color: var(--ink); min-height: 60px;
+      }
+      .lesson-row:first-of-type { border-top: none; }
+      .lesson-dot {
+        width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); flex: none;
+        display: inline-flex; align-items: center; justify-content: center; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; color: var(--ink-3);
+      }
+      .lesson-row.playable .lesson-dot { border-color: var(--teal); color: var(--teal); }
+      .lesson-row.done .lesson-dot { background: var(--teal); border-color: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .lesson-row.done .lesson-dot { color: #0b1512; } }
+      .lesson-row .lr-title { font-weight: 600; font-size: 15.5px; }
+      .lesson-row .lr-sub { font-size: 12.5px; color: var(--ink-3); }
+      .lesson-row .lr-right { margin-left: auto; flex: none; display: flex; align-items: center; gap: 8px; }
+
+      /* ---------- lesson player ---------- */
+      #player { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; display: none; }
+      #player.open { display: block; }
+      .player-inner { max-width: 720px; margin: 0 auto; padding: 18px 20px 60px; }
+      .player-top { display: flex; align-items: center; gap: 14px; }
+      .player-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-raise); color: var(--ink); font-size: 17px; flex: none; }
+      .step-dots { display: flex; gap: 6px; flex: 1; }
+      .step-dots i { height: 6px; flex: 1; border-radius: 99px; background: var(--bg-sink); }
+      .step-dots i.on { background: var(--teal); }
+      .step-dots i.done { background: var(--amber); }
+      .player-step-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; margin-top: 22px; }
+      .player h2 { font-size: clamp(23px, 4vw, 30px); font-weight: 800; margin-top: 8px; }
+      .player-body { margin-top: 14px; font-size: 16.5px; color: var(--ink); }
+      .player-body p + p { margin-top: 10px; }
+      .rule-box { background: var(--teal-soft); border-radius: var(--radius); padding: 16px 18px; margin-top: 16px; }
+      .rule-box .rb-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 600; }
+      .rule-box .rb-text { font-weight: 700; font-size: 17px; margin-top: 4px; }
+      .pitch-fig { margin-top: 16px; padding: 16px; }
+      .pitch-fig svg { width: 100%; height: auto; display: block; }
+      .pitch-fig figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+      .shadow-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14.5px; color: var(--ink-2); }
+      .framework { margin-top: 16px; padding: 18px; }
+      .fw-steps { display: grid; gap: 8px; margin-top: 12px; }
+      .fw-step { display: flex; gap: 12px; align-items: baseline; }
+      .fw-step .fw-k { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--teal); font-size: 13px; flex: none; min-width: 86px; }
+      .player-foot { margin-top: 28px; display: flex; gap: 12px; }
+      .player-foot .spacer { flex: 1; }
+
+      /* rating */
+      .rate-group { margin-top: 18px; }
+      .rate-group .rg-q { font-weight: 700; font-size: 16px; }
+      .rate-group .rg-hint { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+      .rate-btns { display: flex; gap: 8px; margin-top: 10px; }
+      .rate-btn {
+        flex: 1; border: 1.5px solid var(--line); background: var(--bg-raise); border-radius: 12px;
+        font-weight: 800; font-size: 17px; color: var(--ink-2); min-height: 52px;
+      }
+      .rate-btn[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep); }
+
+      .done-hero { text-align: center; padding: 30px 10px 6px; }
+      .done-hero .big { font-size: 30px; font-weight: 800; margin-top: 14px; }
+      .email-card { padding: 20px; margin-top: 22px; }
+      .email-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+      .email-row input {
+        flex: 1; min-width: 200px; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+        font: inherit; background: var(--bg); color: var(--ink); min-height: 48px;
+      }
+
+      /* why / evidence */
+      .evidence { display: grid; gap: 14px; margin-top: 16px; }
+      @media (min-width: 860px) { .evidence { grid-template-columns: 1fr 1fr; } }
+      .ev-card { padding: 20px; }
+      .ev-card .ev-num { font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--teal); }
+      .ev-card h3 { font-size: 16.5px; font-weight: 800; margin-top: 4px; }
+      .ev-card p { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
+      .src { font-size: 12.5px; margin-top: 10px; }
+      .src a { color: var(--teal); }
+      .rank-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+      .rank-table td { padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: top; font-size: 14.5px; }
+      .rank-table tr:first-child td { border-top: none; }
+      .rank-table .rk { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--teal); width: 34px; }
+      details.open-q { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raise); padding: 4px 18px; margin-top: 12px; }
+      details.open-q summary { font-weight: 700; padding: 12px 0; cursor: pointer; }
+      details.open-q p { padding-bottom: 14px; color: var(--ink-2); font-size: 14.5px; }
+      .section-head { margin-top: 34px; }
+      .section-head h2 { font-size: 22px; font-weight: 800; }
+      .section-head p { color: var(--ink-2); margin-top: 6px; max-width: 44em; }
+
+      /* score, streak, leaderboard, badges, save */
+      .score-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+      .score-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-raise); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); color: var(--ink); }
+      .score-chip svg { width: 17px; height: 17px; color: var(--amber); flex: none; }
+      .score-chip .mono { color: var(--teal); }
+      .level-bar { height: 9px; background: var(--bg-sink); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+      .level-bar > span { display: block; height: 100%; background: var(--teal); border-radius: 99px; transition: width .5s ease; }
+      .xp-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--amber-soft); color: #8a5a10; font-weight: 800; border-radius: 999px; padding: 6px 14px; font-size: 15px; margin-top: 14px; }
+      @media (prefers-color-scheme: dark) { .xp-pill { color: var(--amber); } }
+      .lb-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+      .lb-row:first-of-type { border-top: none; }
+      .lb-rank { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--teal); width: 26px; flex: none; }
+      .lb-row .lb-main { flex: 1; min-width: 0; }
+      .lb-row .lb-xp { font-family: "IBM Plex Mono", monospace; font-weight: 600; white-space: nowrap; }
+      .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+      .badge { border: 1.5px solid var(--teal); background: var(--teal-soft); border-radius: 12px; padding: 12px 14px; }
+      .badge .b-name { font-weight: 800; font-size: 14.5px; }
+      .badge .b-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+      .badge.locked { border-color: var(--line); background: var(--bg-raise); opacity: .6; }
+      textarea.code-box { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-family: "IBM Plex Mono", monospace; font-size: 12px; background: var(--bg); color: var(--ink); word-break: break-all; resize: vertical; }
+
+      /* sheet */
+      #sheet-backdrop { position: fixed; inset: 0; background: rgba(10,16,13,.45); z-index: 70; display: none; }
+      #sheet-backdrop.open { display: block; }
+      #sheet {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; background: var(--bg-raise);
+        border-radius: 20px 20px 0 0; padding: 22px 22px calc(26px + env(safe-area-inset-bottom));
+        max-width: 720px; margin: 0 auto; display: none; box-shadow: var(--shadow);
+      }
+      #sheet.open { display: block; }
+      #sheet h3 { font-size: 20px; font-weight: 800; }
+      footer.proto { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; }
+    </style>
+  </head>
+  <body>
+
+  <!-- ================= ONBOARDING ================= -->
+  <div id="onboarding">
+    <div class="ob-top">
+      <button class="ob-back" id="ob-back" aria-label="Back" disabled>←</button>
+      <div class="ob-progress" aria-hidden="true"><div id="ob-bar" style="width:8%"></div></div>
+      <span class="ob-step-label" id="ob-step-label">Step 1 of 7</span>
+    </div>
+    <div class="ob-body" id="ob-body"><!-- steps rendered by JS --></div>
+  </div>
+
+  <!-- ================= APP ================= -->
+  <div id="app">
+    <div class="wrap">
+      <!-- TODAY -->
+      <section id="view-today" class="view">
+        <div class="app-head">
+          <div class="date-line" id="today-date">Today</div>
+          <h1 id="today-greeting">Ten minutes. One clear voice.</h1>
+          <p class="muted" style="margin-top:6px; max-width:40em">The goal is not to sound American. It is to be understood the first time — by any team, anywhere.</p>
+        </div>
+        <div id="today-score"></div>
+        <div class="today-grid">
+          <div class="card lesson-hero" id="today-lesson-card"><!-- rendered --></div>
+          <div class="side-stack">
+            <div class="card mini-card">
+              <h3>This week</h3>
+              <div class="ring-row">
+                <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
+                  <circle class="track" cx="40" cy="40" r="33" fill="none" stroke-width="8"/>
+                  <circle class="fill" id="week-ring" cx="40" cy="40" r="33" fill="none" stroke-width="8" stroke-dasharray="207.3" stroke-dashoffset="207.3" transform="rotate(-90 40 40)"/>
+                  <text x="40" y="45" text-anchor="middle" font-size="16" id="week-ring-text">0/5</text>
+                </svg>
+                <div>
+                  <p style="font-weight:700" id="week-summary">0 of 5 sessions done</p>
+                  <p class="small muted" style="margin-top:2px">Five 10-minute sessions a week is the pace the full program is built on.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card mini-card">
+              <h3>Your priorities</h3>
+              <p class="small muted" style="margin-top:4px">From your baseline recording — the order follows the research on Vietnamese speakers, biggest problem first.</p>
+              <div id="today-priorities" style="margin-top:10px"></div>
+            </div>
+            <div class="card mini-card">
+              <h3>Your baseline</h3>
+              <p class="small muted" style="margin-top:4px">The three sentences you recorded at the start. Re-record them in the final lesson and compare by ear.</p>
+              <div id="today-baseline"></div>
+            </div>
+          </div>
+        </div>
+        <footer class="proto">Prototype build · Your score, streak and badges live in the Progress tab — copy your progress code there to keep them between visits · Model voices recorded fresh for this app; every sentence is original workplace English.</footer>
+      </section>
+
+      <!-- PATH -->
+      <section id="view-path" class="view hidden">
+        <div class="app-head">
+          <div class="date-line">The full program</div>
+          <h1>81 lessons, five phases</h1>
+          <p class="muted" style="margin-top:6px; max-width:44em">Intonation first, then linking, then the sounds that matter most for Vietnamese speakers — the order the research supports. Communication skills are woven in from week 2, each paired with the accent lesson it belongs with. Lessons marked <b>Play</b> are fully playable in this prototype.</p>
+        </div>
+        <div id="path-list"></div>
+        <footer class="proto">Curriculum adapted from the concepts of <i>American Accent Training</i> (Ann Cook, Barron's) — re-weighted for Vietnamese speakers. No book text, exercises, or audio are used.</footer>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="view-progress" class="view hidden">
+        <div class="app-head">
+          <div class="date-line">Progress</div>
+          <h1>What your ear can hear now</h1>
+          <p class="muted" style="margin-top:6px; max-width:44em">Progress here is self-rated, the same way the program teaches: could a listener understand you first try? Was the important word clear? Did you pause between ideas?</p>
+        </div>
+        <div id="progress-body"></div>
+      </section>
+
+      <!-- WHY -->
+      <section id="view-why" class="view hidden">
+        <div class="app-head">
+          <div class="date-line">The evidence</div>
+          <h1>Why the program is built this way</h1>
+          <p class="muted" style="margin-top:6px; max-width:44em">This app keeps the teaching sequence of <i>American Accent Training</i> — intonation, then word connections, then sounds — because that is the order pronunciation research supports. It rewrites everything else for Vietnamese tech professionals. The verdict from our research review: <b>adapt the book, don't use it as-is, don't replace it.</b></p>
+        </div>
+
+        <div class="section-head"><h2>What the research says</h2></div>
+        <div class="evidence">
+          <div class="card ev-card">
+            <div class="ev-num">Only 1 group</div>
+            <h3>Intonation training is what transfers to real speech</h3>
+            <p>In the one direct experiment comparing the two approaches, 36 learners were split into intonation/stress training, individual-sounds training, or none. After 12 weeks, only the intonation group was rated significantly easier to understand in free, unscripted speech — and it was also the only group that got more fluent.</p>
+            <p class="src">Derwing, Munro &amp; Wiebe (1998), <i>Language Learning</i> 48(3) · via <a href="https://www.shadowspeak.io/blog/research-behind-delivery" target="_blank" rel="noopener">ShadowSpeak research synthesis</a></p>
+          </div>
+          <div class="card ev-card">
+            <div class="ev-num">50%</div>
+            <h3>Melody and pausing predict how hard you are to follow</h3>
+            <p>Suprasegmental measures — pitch range and pause patterns above all — accounted for 50% of the variance in how comprehensible listeners rated TOEFL speech samples. That is why this program trains the music of the sentence before individual sounds.</p>
+            <p class="src">Kang, Rubin &amp; Pickering (2010), <i>Modern Language Journal</i> 94(4) · via <a href="https://www.shadowspeak.io/blog/research-behind-delivery" target="_blank" rel="noopener">ShadowSpeak research synthesis</a></p>
+          </div>
+          <div class="card ev-card">
+            <div class="ev-num">25 of 51</div>
+            <h3>Final consonants are the #1 Vietnamese problem</h3>
+            <p>In the best-quantified study of Vietnamese learners (51 final-year English majors, Vietnam National University, Hanoi), 25 of 51 dropped final sounds — most often /z, s, t, v, dʒ/. A dropped ending often drops grammar with it: the plural -s, the past-tense -ed. The single most mispronounced sound was /tr/ — “train” said as “chain” (16 of 51).</p>
+            <p class="src">Ha Cam Tam (2005), <i>VNU Journal of Science</i> 21(1) · via <a href="https://www.ipatics.com/blog/english-pronunciation-for-vietnamese-speakers" target="_blank" rel="noopener">IPAtics guide to English for Vietnamese speakers</a></p>
+          </div>
+          <div class="card ev-card">
+            <div class="ev-num">Tone ≠ stress</div>
+            <h3>Vietnamese speakers hear stress as tone</h3>
+            <p>Vietnamese is tonal and syllable-timed; English stress is carried by length, loudness, pitch <i>and</i> a shrunken vowel. Research on Vietnamese learners shows they lean on pitch and loudness and largely miss the length cue — so this program trains duration explicitly: stretch the important word, let the small words shrink.</p>
+            <p class="src">Nguyen (2004), <i>Prosodic Transfer</i>, University of Queensland · <a href="https://linguistlist.org/issues/15/3364/" target="_blank" rel="noopener">LINGUIST List</a></p>
+          </div>
+          <div class="card ev-card">
+            <div class="ev-num">Accent ≠ clarity</div>
+            <h3>You can keep your accent and be fully understood</h3>
+            <p>Accent strength and intelligibility are only partly related: heavily accented speech can be highly intelligible. So the goal in this app is “clear and confident”, never “sound American” — and some book favourites (flap T, heavy reductions, perfect “th”) are taught for listening only, because they don't decide whether people understand you.</p>
+            <p class="src">Munro &amp; Derwing (1995), <i>Language Learning</i> 45(1); Jenkins (2000), Lingua Franca Core · <a href="https://www.britishcouncil.org/voices-magazine/how-teach-english-lingua-franca-elf" target="_blank" rel="noopener">British Council on teaching ELF</a></p>
+          </div>
+          <div class="card ev-card">
+            <div class="ev-num">0 guides</div>
+            <h3>The book has no Vietnamese guide — this app is it</h3>
+            <p><i>American Accent Training</i> (4th edition, 2017/18) ships nationality guides for 11 backgrounds. Vietnamese is not among them in any edition — no tonal-transfer explanation, no North/South differences, no Vietnamese error order. The diagnostic and the re-weighted sound track in this app are built to fill exactly that gap.</p>
+            <p class="src">Publisher's page, <a href="https://www.simonandschuster.com/books/American-Accent-Training-with-Online-Audio/Ann-Cook/Barrons-ESL-Proficiency/9781438065038" target="_blank" rel="noopener">Simon &amp; Schuster</a>; 4th-edition contents via <a href="https://www.perlego.com/book/830114/american-accent-training-with-online-audio-pdf" target="_blank" rel="noopener">Perlego</a></p>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Communication skills, ranked by impact</h2>
+          <p>Accent is half the product. These nine workplace skills are interleaved with the accent lessons from week 2 — each one paired with the accent concept that makes it land. The ranking is a product judgement (frequency × career consequence × the Vietnamese-specific gap), not a published league table.</p>
+        </div>
+        <div class="card" style="padding:8px 14px">
+          <table class="rank-table">
+            <tr><td class="rk">1</td><td><b>Point-first structure (PREP / Pyramid)</b> — say the answer first, then the reason. Pairs with focus-word stress.</td></tr>
+            <tr><td class="rk">2</td><td><b>The daily standup</b> — Yesterday · Today · Blocker in 60 seconds. Pairs with thought groups and pausing.</td></tr>
+            <tr><td class="rk">3</td><td><b>Listening &amp; clarifying</b> — paraphrase and check instead of saying yes. Pairs with question intonation.</td></tr>
+            <tr><td class="rk">4</td><td><b>Disagreeing politely</b> — Acknowledge → Concern → Alternative. Pairs with contrast stress.</td></tr>
+            <tr><td class="rk">5</td><td><b>Feedback &amp; code review (SBI)</b> — Situation · Behaviour · Impact. Pairs with statement vs question intonation.</td></tr>
+            <tr><td class="rk">6</td><td><b>Explaining decisions &amp; demos (SCQA)</b> — Situation · Complication · Question · Answer. Pairs with staircase intonation.</td></tr>
+            <tr><td class="rk">7</td><td><b>Interviews (STAR)</b> — Situation · Task · Action · Result. Pairs with pausing under pressure.</td></tr>
+            <tr><td class="rk">8</td><td><b>Concise written English</b> — TL;DR first in Slack, email, and PR descriptions.</td></tr>
+            <tr><td class="rk">9</td><td><b>Small talk &amp; rapport</b> — short openers and closers that build trust in 1:1s.</td></tr>
+          </table>
+        </div>
+
+        <div class="section-head"><h2>What we honestly don't know yet</h2></div>
+        <details class="open-q">
+          <summary>No study of the book itself exists</summary>
+          <p>No controlled trial of <i>American Accent Training</i> itself was found — no pre/post intelligibility study of its users. The case for it rests on research into its <i>type</i> of teaching (intonation-first) plus practitioner reputation. The honest next step is a small pilot: 20–30 Vietnamese engineers, 8 weeks, intelligibility rated before and after.</p>
+        </details>
+        <details class="open-q">
+          <summary>The Vietnamese error data is from Hanoi students, not engineers</summary>
+          <p>Ha Cam Tam (2005) studied 51 final-year English majors in Hanoi — the best quantified data available, but not Southern speakers and not working engineers. This app's diagnostic exists partly to re-derive the error order from its own users over time.</p>
+        </details>
+        <details class="open-q">
+          <summary>The Lingua Franca Core is a filter, not proof</summary>
+          <p>Jenkins' core rests on a small dataset (40 misunderstanding cases) and is contested. We use it only to prioritise — what to drill for speaking vs what to teach for listening — not as proof that linking or reductions should be dropped.</p>
+        </details>
+        <footer class="proto">Full research review: “Accent &amp; Intonation Trainer — American Accent Training as Foundation + Communication Skills”, 25 November 2026. Every claim above is cited to its source.</footer>
+      </section>
+    </div>
+
+    <!-- TAB BAR -->
+    <nav class="tabbar" aria-label="Main">
+      <div class="tabbar-inner">
+        <button class="tab" data-tab="today" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Today
+        </button>
+        <button class="tab" data-tab="path" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5"/><path d="M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg>
+          Path
+        </button>
+        <button class="tab" data-tab="progress" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>
+          Progress
+        </button>
+        <button class="tab" data-tab="why" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 1 4 10.5c-.7.6-1 1-1 2.5h-6c0-1.5-.3-1.9-1-2.5A6 6 0 0 1 12 3z"/><path d="M9 19h6"/><path d="M10 22h4"/></svg>
+          Why
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ================= LESSON PLAYER ================= -->
+  <div id="player" role="dialog" aria-modal="true">
+    <div class="player-inner" id="player-inner"><!-- rendered --></div>
+  </div>
+
+  <!-- ================= SHEET ================= -->
+  <div id="sheet-backdrop"></div>
+  <div id="sheet" role="dialog" aria-modal="true"><!-- rendered --></div>
+
+  <script>
+  "use strict";
+  /* ============ DATA ============ */
+  const AUDIO = id => "assets/audio/" + id + ".mp3";
+
+  const BASELINE = [
+    { clip: "base1", voice: "Model · Voice 1", text: "Yesterday, I finished the login page and pushed the code.", probes: "Endings: finished, pushed · Thought groups" },
+    { clip: "base2", voice: "Model · Voice 2", text: "We tried to train the new string matcher on Thursday.", probes: "The /tr/ sound: tried, train · Clusters: string" },
+    { clip: "base3", voice: "Model · Voice 1", text: "My concern is the deadline, not the design.", probes: "Contrast stress: deadline, not design" }
+  ];
+
+  const ALL_PRIORITIES = [
+    { id: "finals", title: "Final consonants & endings", desc: "The -s and -ed endings carry grammar — plurals and past tense. Dropping them is the #1 problem found in Vietnamese learners (25 of 51 in the Hanoi study).", lesson: "p3-1" },
+    { id: "equal", title: "Every word the same length", desc: "Vietnamese is syllable-timed: each syllable gets a beat. English stretches one important word per group and shrinks the small words around it.", lesson: "p0-2" },
+    { id: "groups", title: "Pausing word by word", desc: "English pauses between ideas — thought groups — not between words. One group, one breath, one point.", lesson: "p1-5" },
+    { id: "tr", title: "“Train” sounds like “chain”", desc: "/tr/ said as /tʃ/ was the single most mispronounced sound in the Hanoi study — and tech English is full of it: train, try, string, stream.", lesson: "p3-2" },
+    { id: "vowel", title: "Ship and sheep sound the same", desc: "Short /ɪ/ vs long /iː/ is a length difference first and a sound difference second. Length is trainable.", lesson: "p3-3" },
+    { id: "region-nl", title: "Northern check: n / l and r", desc: "Northern speakers often merge /n/ and /l/ (night vs light) and map English /r/ toward /z/. Worth an early check.", lesson: null },
+    { id: "region-sx", title: "Southern check: s / x habits", desc: "Southern s/x patterns can leak into English /ʃ/ vs /s/ — the difference between “see” and “she”.", lesson: null }
+  ];
+
+  const CHECKS = [
+    { id: "finals", title: "I drop endings", desc: "“test” for tests, “work” for worked — the last sound disappears." },
+    { id: "equal", title: "Every word comes out the same length", desc: "No word sounds bigger or longer than the others." },
+    { id: "groups", title: "I pause after most words", desc: "Speaking feels word… by… word instead of idea by idea." },
+    { id: "tr", title: "“Train” and “chain” sound alike", desc: "When I say them, they come out almost the same." },
+    { id: "vowel", title: "“Ship” and “sheep” sound alike", desc: "Short and long vowels are hard to separate." }
+  ];
+
+  const DEFAULT_RATE_QS = [
+    { q: "Could a listener understand me on the first try?", hint: "Not “was it perfect?” — “would they need me to repeat it?”" },
+    { q: "Was my focus word clear — longer and stronger than the rest?", hint: "The one word that carries the point of the sentence." },
+    { q: "Did I pause between thought groups, not word by word?", hint: "One pause per idea is the target." }
+  ];
+
+  const LESSONS = {
+    "p0-1": { type: "baseline", title: "Your baseline recording", mins: 10,
+      conceptTitle: "Start with a recording, not a test",
+      concept: ["Every phase of this program starts and ends the same way: record a few sentences, listen back, and notice one thing. That loop — record, compare, re-record — is the engine of the whole course, borrowed from the diagnostic recordings in American Accent Training and rebuilt for your phone.",
+      "These three sentences are chosen to probe the three things that matter most for Vietnamese speakers: sentence endings, the /tr/ sound, and contrast stress. There is no score. This recording is your “before” picture — the final lesson re-records the same sentences so you can hear the change yourself."],
+      rule: "Record first. Judge later — by ear, against the model." },
+
+    "p0-2": { title: "Stress is length, not tone", mins: 10, fig: "duration",
+      figCaption: "In English, the stressed word is stretched. The small words around it shrink — some almost disappear.",
+      conceptTitle: "The one idea everything else builds on",
+      concept: ["Vietnamese gives every syllable its own tone, and roughly its own beat. English works differently: in every group of words, one word is stretched — longer, louder, higher, with a full clear vowel — and the words around it are compressed, some down to a quick “uh” (the schwa).",
+      "Research on Vietnamese learners (Nguyen, 2004) found they hear English stress mainly as pitch and loudness, and mostly miss the length cue — because Vietnamese doesn't use length that way. The fix is mechanical, and it is trainable: deliberately stretch the word that matters, and let the small words shrink."],
+      rule: "Stretch the word that matters. Shrink the rest.",
+      listen: [
+        { clip: "s02a", voice: "Model · Voice 2", html: "I need the final numbers by <span class='focus'>Friday</span>.", note: "“Friday” is the longest word here. Hear how “by” nearly vanishes in front of it." },
+        { clip: "s02b", voice: "Model · Voice 1", html: "The important thing is the <span class='focus'>deadline</span>, not the budget.", note: "Two content words, one winner: “deadline” stretches, “budget” stays small because it's the contrast that already landed." }
+      ],
+      shadow: "Play each sentence, then say it right after the model — same rhythm, like an echo. Exaggerate the long word at first." },
+
+    "p0-3": { title: "The staircase in two minutes", mins: 10, fig: "staircase",
+      figCaption: "A statement is a staircase: start high, step down word by word, land at the bottom — then a new staircase for a new idea.",
+      conceptTitle: "The shape of an English statement",
+      concept: ["Picture a staircase. An English statement starts on a high step and walks down: each new piece of information sits a little lower than the last, and the voice lands at the bottom on the most important word. A new idea starts a new staircase, back up at the top.",
+      "This is the core picture from American Accent Training, and it directly fights the Vietnamese habit of giving each syllable its own separate tone. One staircase per idea — the pitch belongs to the whole sentence, not to each word."],
+      rule: "Start high. Step down. Land on the point. New idea, new staircase.",
+      listen: [
+        { clip: "s03a", voice: "Model · Voice 1", html: "We <span class='focus'>fixed</span> the bug, <span class='focus'>tested</span> the fix, and <span class='focus'>shipped</span> it this morning.", note: "Three steps down: fixed → tested → shipped. The voice resets slightly at each comma, then keeps descending." },
+        { clip: "s03b", voice: "Model · Voice 2", html: "<span class='focus'>First</span>, open the ticket. <span class='focus'>Then</span>, check the logs.", note: "Two short staircases. Each instruction starts back at the top." }
+      ],
+      shadow: "Trace the staircase in the air with your hand as you shadow — hand steps down as the sentence goes." },
+
+    "p0-4": { title: "Hear the focus word", mins: 10, fig: "focus",
+      figCaption: "Every thought group has one focus word — the word the sentence exists to deliver. It is longer, louder, and clearer than the rest.",
+      conceptTitle: "One word carries the point",
+      concept: ["In every group of words, a native listener is listening for one word: the focus word, usually the newest or most important information. It gets the length, the loudness, and the clearest vowel. Everything else is packaging.",
+      "Before you can produce a focus word, you have to hear one. This lesson is ears only: listen, and find the word that pops. In both sentences below, the pop is a contrast — the word after “not” is what the speaker is really correcting."],
+      rule: "If everything is emphasised, nothing is. One word pops.",
+      listen: [
+        { clip: "s04a", voice: "Model · Voice 2", html: "Anna reviewed the <span class='focus'>design</span>, not the code.", note: "“Design” pops. The sentence exists to correct one fact — what Anna reviewed." },
+        { clip: "s04b", voice: "Model · Voice 1", html: "We're meeting on <span class='focus'>Thursday</span>, not Tuesday.", note: "Same shape: the true day pops, the wrong day stays small. Contrast is the easiest focus to hear — start here." }
+      ],
+      shadow: "Listen once with your eyes closed. Say the sentence and tap the table on the focus word." },
+
+    "p0-5": { title: "Your goal & how to self-rate", mins: 10, fig: "ear",
+      figCaption: "Self-rating is a skill, not a guess: three questions, answered honestly, after every recording.",
+      conceptTitle: "Clear and confident — not “sound American”",
+      concept: ["The research is blunt on this point: accent and intelligibility are different things. Listeners can fully understand speech that still sounds clearly Vietnamese (Munro & Derwing, 1995). So this program never scores your accent. It scores one thing: did the message land?",
+      "After every recording you will answer three questions, 1 to 5: Could a listener understand me first try? Was my focus word clear? Did I pause between ideas? Rate the recording you just made, not your English in general. A 3 with a clear reason beats a generous 5."],
+      rule: "Rate the recording, not yourself. Honest 3s improve faster than kind 5s.",
+      listen: [
+        { clip: "s05a", voice: "Model · Voice 1", html: "Could you <span class='focus'>send</span> me the file when you get a chance?", note: "A polite request: the voice rises gently at the end — it's a real question, not an order. Rate the model: which word popped for you?" }
+      ],
+      shadow: "Say the request twice: once flat, once with the rise. The second one gets more “yes” answers at work." },
+
+    "p1-1": { title: "Staircase statements", mins: 10, fig: "staircase",
+      figCaption: "Statements step down and land. If your voice floats up at the end of a statement, listeners hear a question — or uncertainty.",
+      conceptTitle: "Land your statements",
+      concept: ["You met the staircase in Phase 0. Now it becomes a habit for the sentences you say most: status statements. Start on a comfortable high note, step down through the facts, and land — pitch down, volume steady — on the last content word.",
+      "The common Vietnamese transfer is a level or rising ending, carried over from syllable tones. A rising ending on a statement makes confident news (“we finished early”) sound like you're asking permission. Landing the staircase is the cheapest credibility upgrade in this whole program."],
+      rule: "Statements land. End lower than you started, every time.",
+      listen: [
+        { clip: "s11a", voice: "Model · Voice 1", html: "The new dashboard loads <span class='focus'>much faster</span> than before.", note: "One clean descent. “Much faster” is the landing — the actual news." },
+        { clip: "s11b", voice: "Model · Voice 2", html: "Our team finished the migration <span class='focus'>two days early</span>.", note: "Good news, landed firmly. No upward float on “early”." }
+      ],
+      shadow: "Shadow each sentence three times: whisper, normal voice, then presenting-to-a-room voice. The staircase shape stays the same.",
+      work: { title: "Say it in standup", clip: "s11w", voice: "Model · Voice 2",
+        text: "Quick update: the migration is done, and the dashboard is live.",
+        note: "Two staircases: one for the migration, one for the dashboard. End low, then stop — don't trail off with “yeah…” or “so…”." } },
+
+    "p1-2": { title: "Questions rise, lists fall", mins: 10, fig: "question",
+      figCaption: "Yes/no questions rise at the end. Lists step down item by item, then land on the last one.",
+      conceptTitle: "Two endings that change meaning",
+      concept: ["A yes/no question in English ends by rising — that rise is what makes it a question rather than a demand. Vietnamese learners often ask with a flat or falling ending, which can sound abrupt or certain when they meant to check.",
+      "Lists are staircases in miniature: each item steps down a little, with a tiny lift on all but the last — the lift says “more coming” — and the last item lands. Get the last item wrong and listeners wait for more, or interrupt."],
+      rule: "Question? Rise. List? Step down and land on the last item.",
+      listen: [
+        { clip: "s12a", voice: "Model · Voice 2", html: "Do we <span class='focus'>deploy</span> today, or wait until Monday?", note: "A choice question: rises on “today”, lands on “Monday”. The shape offers two options, neutrally." },
+        { clip: "s12b", voice: "Model · Voice 1", html: "We need the <span class='focus'>designs</span>, the <span class='focus'>copy</span>, and the final <span class='focus'>approval</span>.", note: "Three steps down. “Approval” lands — the list is closed, nobody waits for a fourth item." }
+      ],
+      shadow: "For the list, count the items on your fingers as you shadow. Land — and drop your hand — on the last one.",
+      work: { title: "Use it to move a meeting", clip: "s12w", voice: "Model · Voice 1",
+        text: "Can we move the review to Thursday afternoon?",
+        note: "A real request needs the rise. Flat, this sentence sounds like an announcement; rising, it's an invitation to agree." } },
+
+    "p1-3": { title: "Focus word: new information", mins: 10, fig: "focus",
+      figCaption: "New information gets the stretch. Information your listener already has stays small.",
+      conceptTitle: "Stretch what's new",
+      concept: ["The first job of the focus word: mark what's new. Listeners assume the stretched word is the news and everything else is background. If you stretch the wrong word, they work hard to find your point — or find the wrong one.",
+      "The rule of thumb: the new fact, the changed thing, the answer to the question you were just asked. In “I found the problem in the payment flow”, if everyone already knows there is a problem, “payment flow” is the news. If they don't, “problem” is."],
+      rule: "Ask: what does my listener not know yet? Stretch that.",
+      listen: [
+        { clip: "s13a", voice: "Model · Voice 1", html: "The client asked for a <span class='focus'>darker</span> background on the homepage.", note: "The change is “darker” — that's the stretch. “Background” and “homepage” were already agreed." },
+        { clip: "s13b", voice: "Model · Voice 2", html: "I found the problem in the <span class='focus'>payment flow</span>.", note: "The location is the news, so it lands the staircase. Notice “found the problem” stays quick and small." }
+      ],
+      shadow: "Before each repetition, say silently: “the news is ___”. Then shadow, and stretch exactly that word.",
+      work: { title: "Use it in a bug report", clip: "s13w", voice: "Model · Voice 2",
+        text: "The slow part is the image upload, not the database.",
+        note: "You are redirecting the whole team's debugging. “Image upload” must pop or people will keep blaming the database." } },
+
+    "p1-4": { title: "Focus: contrast & “can't”", mins: 10, fig: "focus",
+      figCaption: "Contrast is the strongest focus there is: the true word pops, the wrong word shrinks. “Can't” always carries stress — it's a focus word by law.",
+      conceptTitle: "Correct without sounding harsh",
+      concept: ["When you correct a fact — the day, the number, the plan — contrastive stress does the correcting for you. The true word stretches; the rejected word stays small. Same sentence, different stretch, different meaning: stress the wrong word and you correct something nobody claimed.",
+      "And one special case from the book worth keeping verbatim as a rule: “can't” is always stressed. “Can” is usually swallowed (“kn”), but “can't” pops — because the difference between can and can't is the difference between yes and no."],
+      rule: "Correct with stress, not volume. And “can't” always pops.",
+      listen: [
+        { clip: "s14a", voice: "Model · Voice 2", html: "I said we can <span class='focus'>test</span> it today, not <span class='focus'>ship</span> it today.", note: "Two pops: the verb you meant, then the verb you didn't. The whole misunderstanding is resolved by stress alone." },
+        { clip: "s14b", voice: "Model · Voice 1", html: "She <span class='focus'>can't</span> join the call, but she sent her notes.", note: "“Can't” is long and clear — nobody mishears this as “can”. The good news after “but” lands the sentence." }
+      ],
+      shadow: "Shadow the first sentence, then flip it: stress “today” both times. Hear how the meaning moves? That's the tool.",
+      work: { title: "Use it to push back gently", clip: "s14w", voice: "Model · Voice 1",
+        text: "My concern is the timeline, not the quality.",
+        note: "This sentence separates the work (good) from the schedule (the problem). The contrast stress is what keeps it diplomatic." } },
+
+    "p1-5": { title: "Thought groups & the 60-second standup", mins: 10, fig: "groups",
+      figCaption: "One thought group = one breath = one idea. The pause between groups is where your listener catches up.",
+      conceptTitle: "Pause between ideas, not words",
+      concept: ["Fluent English is not a stream of words — it's a chain of thought groups, each a small staircase, separated by real pauses. Vietnamese transfer often puts the pauses in the wrong place: after single words, or nowhere, because Vietnamese phrasing follows different rules (Nguyen, 2004).",
+      "The standup is the perfect training ground because its structure is already thought groups: Yesterday. Today. Blocker. One group per item, a clean pause between items, and you sound organised before you've said anything clever."],
+      rule: "One idea per breath. Pause where a comma would go — then a little longer.",
+      listen: [
+        { clip: "s15a", voice: "Model · Voice 1", html: "<span class='focus'>Yesterday</span>, I finished the settings page. <span class='focus'>Today</span>, I'm starting on notifications.", note: "The time words open each group and get a small lift; each item lands before the pause." },
+        { clip: "s15b", voice: "Model · Voice 2", html: "The <span class='focus'>blocker</span> is the staging server. It keeps timing out.", note: "“Blocker” is announced and stressed — in a standup, the blocker is the headline, not an afterthought." }
+      ],
+      shadow: "Shadow with a finger tap at every pause. If you're tapping inside a group, the pause is in the wrong place.",
+      work: { title: "Your standup script", framework: "Yesterday · Today · Blocker",
+        steps: [["Yesterday", "One finished thing. Past tense, landed staircase."], ["Today", "One current thing. Name it, don't list five."], ["Blocker", "Say it early and stressed — or say “no blockers” cleanly."]],
+        clip: "s15w", voice: "Model · Voice 2",
+        text: "Yesterday I finished the settings page. Today I'm starting notifications. No blockers so far.",
+        note: "Sixty seconds is generous for three groups. Slow is clear; clear is fast, because nobody asks you to repeat it." } },
+
+    "p1-6": { title: "PREP: say the point first", mins: 10, fig: "focus",
+      figCaption: "PREP: Point, Reason, Example, Point again. The structure senior engineers and managers actually listen to.",
+      conceptTitle: "The highest-impact speaking skill in this program",
+      concept: ["Ranked #1 of all the communication skills in our research — above presentations, above small talk — because it's used in every meeting and message, and because structure rescues accent: a clear point-first answer is understood even if a sound is missed.",
+      "The Vietnamese habit, shaped by high-context norms, is often to build context first and arrive at the point last. In global tech culture, listeners start deciding whether to keep listening in the first sentence. PREP puts the answer there: Point, Reason, one Example, then the Point again as a next step."],
+      rule: "Answer first. Explain second. The point is the first sentence, not the last.",
+      listen: [
+        { clip: "s16a", voice: "Model · Voice 2", html: "My <span class='focus'>recommendation</span> is to delay the launch by one week.", note: "The Point, landed like a headline. Everything after this is support — the listener can relax and follow." },
+        { clip: "s16b", voice: "Model · Voice 1", html: "The <span class='focus'>reason</span> is simple: the checkout flow still fails on older phones.", note: "Reason, signposted with “the reason is”. Signposts are focus words for structure — they tell the listener where they are." }
+      ],
+      shadow: "Shadow, then cover the text and rebuild the two sentences from the signposts alone: recommendation… reason…",
+      work: { title: "A full PREP answer", framework: "PREP",
+        steps: [["Point", "We should hire one more tester."], ["Reason", "Every release slips in QA."], ["Example", "Last month, two releases slipped."], ["Point", "So let's open the role this week."]],
+        clip: "s16w", voice: "Model · Voice 1",
+        text: "We should hire one more tester. Every release slips in QA. Last month, two releases slipped. So let's open the role this week.",
+        note: "Four sentences, four staircases. The final Point lands lowest of all — that's the sound of a decision being proposed." },
+      rateQs: [
+        { q: "Could a listener understand me on the first try?", hint: "Not “was it perfect?” — “would they need me to repeat it?”" },
+        { q: "Did my point arrive in the first sentence?", hint: "PREP works only if the Point is genuinely first." },
+        { q: "Did each sentence land — pitch down at the end?", hint: "Four sentences, four landings." }
+      ] },
+
+    "p2-1": { title: "Linking I: consonant to vowel", mins: 10, fig: "link",
+      figCaption: "When a word ends in a consonant and the next starts with a vowel, English glues them: “check it” sounds like “che-kit”.",
+      conceptTitle: "Glue the words together",
+      concept: ["English words don't stop and start cleanly. When a consonant meets a following vowel, the consonant jumps across and starts the next word: “pick it up” becomes “pi-kit-up”. This is the first and most useful of the linking patterns from the book's word-connections chapter.",
+      "Vietnamese syllables end cleanly, so Vietnamese speakers tend to chop: “check. it. and. send. it. over.” — five separate words, each with a hard start. Linking removes the chops. One caution from the research (Jenkins' Lingua Franca Core): linking matters most for sounding natural and for listening — produce it lightly, don't sacrifice clear endings for it."],
+      rule: "End consonant + vowel start = one word. Carry the consonant across.",
+      listen: [
+        { clip: "s21a", voice: "Model · Voice 1", html: "Can you <span class='focus'>check it</span> and <span class='focus'>send it</span> over?", note: "“Check-it”, “send-it”: the k and d jump across. Count the words you hear — fewer than the words you see." },
+        { clip: "s21b", voice: "Model · Voice 2", html: "We <span class='focus'>rolled it out</span> to a small group first.", note: "“Rolled-it-out”: a three-word chain glued into one rhythm unit, landing on “first”." }
+      ],
+      shadow: "Shadow slowly first, keeping the glue. Speed comes from linking, not from rushing.",
+      work: { title: "Say it on a call", clip: "s21w", voice: "Model · Voice 2",
+        text: "I'll pick it up after the call.",
+        note: "“Pick-it-up”: the most common linking chain in daily standups. If this one is glued, you're already linking." } },
+
+    "p2-2": { title: "Reduced sounds: hear fast speech first", mins: 10, fig: "ear",
+      figCaption: "Small words shrink in fast speech: “going to” → “gonna”, “want to” → “wanna”, “let me” → “lemme”. Your first job is to hear them.",
+      conceptTitle: "Reductions are a listening skill first",
+      concept: ["Native speakers compress the small, unimportant words — that's what makes fast speech hard to follow. “We're going to need more time” arrives as roughly “we're gonna need more time”, with “to” reduced to almost nothing.",
+      "This program teaches reductions in the opposite order to most courses: recognition first, production second — and production only lightly. The Lingua Franca research warns that heavy reductions can actually make you harder to understand for other non-native speakers. But you must be able to hear them, or standups and incident calls stay half-decoded."],
+      rule: "Hear every reduction. Produce them lightly — clarity beats speed.",
+      listen: [
+        { clip: "s22a", voice: "Model · Voice 2", html: "We're <span class='focus'>going to</span> need more time for this one.", note: "Listen for “gonna”-like compression on “going to”. The content words — need, more, time — stay full and clear." },
+        { clip: "s22b", voice: "Model · Voice 1", html: "Do you <span class='focus'>want to</span> review it together this afternoon?", note: "“Want to” compresses toward “wanna”. Notice what doesn't shrink: review, together, afternoon — the information survives." }
+      ],
+      shadow: "Shadow for rhythm, not for copying the reductions exactly. Keep your content words full-sized.",
+      work: { title: "Decode it, then say it clearly", clip: "s22w", voice: "Model · Voice 1",
+        text: "Let me know when you're ready to look at it.",
+        note: "“Let me” arrives as “lemme” in fast speech. When you say it, keep “let me” clear — your listener may be decoding too." } },
+
+    "p2-3": { title: "Disagree politely: Acknowledge → Concern → Alternative", mins: 10, fig: "focus",
+      figCaption: "Three moves, in order. Skipping the acknowledgement sounds combative; skipping the alternative makes you the person who only shoots ideas down.",
+      conceptTitle: "The career skill Vietnamese norms make hardest",
+      concept: ["In US and Northern-European engineering culture, respectful disagreement is expected — staying silent on a design flaw can read as failing to contribute. That is nearly the opposite of the Vietnamese high-context norm, where indirectness and saving face protect the relationship. Neither is wrong; they are different registers, and this lesson is code-switching practice.",
+      "The pattern is always the same three moves: Acknowledge the idea fairly, state your Concern (with contrast stress on the concern, not the person), then offer an Alternative. The intonation does half the politeness work: soft rise on the acknowledgement, firm landing on the concern."],
+      rule: "Acknowledge first. Stress the concern, never the person. Always bring an alternative.",
+      listen: [
+        { clip: "s23a", voice: "Model · Voice 1", html: "I see the appeal of shipping now. My <span class='focus'>concern</span> is the payment bug.", note: "“Concern” gets the stress — the problem is the bug, not the colleague. Hear the warm rise on the first sentence." },
+        { clip: "s23b", voice: "Model · Voice 2", html: "<span class='focus'>What if</span> we ship to ten percent of users first?", note: "“What if…” is the softest alternative-opener in English. The rising, open intonation invites rather than argues." }
+      ],
+      shadow: "Shadow the concern sentence three ways: stress on “concern”, on “payment”, on “bug”. Each moves the meaning. Choose “concern” for diplomacy.",
+      work: { title: "The full move, in one breath", framework: "Acknowledge → Concern → Alternative",
+        steps: [["Acknowledge", "“That's a fair point.” — mean it, briefly."], ["Concern", "“My concern is support load.” — stress the concern word."], ["Alternative", "“Could we pilot it with one team first?” — end with a question, not a verdict."]],
+        clip: "s23w", voice: "Model · Voice 2",
+        text: "That's a fair point. My concern is support load. Could we pilot it with one team first?",
+        note: "Three sentences, three moves, about eight seconds. That is all a good disagreement needs to be." },
+      rateQs: [
+        { q: "Could a listener understand me on the first try?", hint: "Not “was it perfect?” — “would they need me to repeat it?”" },
+        { q: "Did the stress land on the concern — not on a person?", hint: "“My CONCERN is…” keeps it about the work." },
+        { q: "Did I finish with an alternative, as a question?", hint: "A rising question ending invites; a flat verdict ends discussion." }
+      ] },
+
+    "p3-1": { title: "Final consonants: don't drop the ending", mins: 10, fig: "finals",
+      figCaption: "The ending is the grammar: work / works / worked are three different facts. English listeners listen at the end of the word.",
+      conceptTitle: "The #1 fix for Vietnamese speakers",
+      concept: ["In the Hanoi study of 51 Vietnamese English majors, 25 dropped final sounds — most often /s/, /z/, /t/, /d/. It is not carelessness: Vietnamese syllables can only end in a vowel or one of six consonants, and final stops are unreleased, so English endings feel unnatural and inaudible to the speaker themselves.",
+      "But to a listener, the ending is where the facts live: “she work” vs “she works”, “we fix” vs “we fixed”. Dropping it doesn't just sound accented — it deletes grammar. The technique: hold the final sound a fraction longer than feels natural, especially -s and -ed inside clusters like “asked” and “tests”."],
+      rule: "Say the ending like you mean it. The last sound is the message.",
+      listen: [
+        { clip: "s31a", voice: "Model · Voice 2", html: "She <span class='ending'>works</span> remotely and <span class='ending'>joined</span> the project last month.", note: "“Works” ends in a clean /s/ buzz-cut; “joined” ends in an audible /d/. Both endings are short — but present." },
+        { clip: "s31b", voice: "Model · Voice 1", html: "We <span class='ending'>fixed</span> the bugs, <span class='ending'>tested</span> the fixes, and <span class='ending'>shipped</span> the updates.", note: "Three -ed endings, three different sounds: /t/ in fixed, /ɪd/ in tested, /t/ in shipped. All three survive to the end of the word." }
+      ],
+      shadow: "Shadow with your hand chopping the air at each ending. If your hand doesn't chop, the ending probably didn't happen.",
+      work: { title: "Say it in a status update", clip: "s31w", voice: "Model · Voice 1",
+        text: "He asked for the results and the reports yesterday.",
+        note: "“Asked” is the hardest cluster in this lesson — /skt/ in one syllable. Slow it down, keep all three sounds, then speed up." },
+      rateQs: [
+        { q: "Could a listener understand me on the first try?", hint: "Not “was it perfect?” — “would they need me to repeat it?”" },
+        { q: "Did every ending survive — -s, -ed, final consonants?", hint: "Play your recording back and count the endings against the text." },
+        { q: "Did I pause between thought groups, not word by word?", hint: "One pause per idea is the target." }
+      ] },
+
+    "p3-2": { title: "/tr/ is not /tʃ/: train, not chain", mins: 10, fig: "tr",
+      figCaption: "“Train” starts with /tr/ — a /t/ sliding into an /r/. “Chain” starts with /tʃ/. In Hanoi spelling, tr and ch are the same sound; in English, they are different words.",
+      conceptTitle: "The most mispronounced sound in the study",
+      concept: ["Sixteen of the 51 students in the Hanoi study said /tr/ as /tʃ/ — “train” came out as “chain”. The cause is spelling: in Northern Vietnamese, tr and ch represent the same sound, so English /tr/ gets filed under the familiar one.",
+      "The fix is physical: for /tr/, start with a plain /t/ — tongue on the ridge behind your teeth — then slide straight into /r/ without the “ch” friction. Tech English is saturated with this sound: train, try, string, stream, country, control. This one sound, fixed, changes how technical you sound."],
+      rule: "T, then slide to R. No “ch” in the middle.",
+      listen: [
+        { clip: "s32a", voice: "Model · Voice 1", html: "We <span class='focus'>train</span> the new engineers on the <span class='focus'>string</span> tools.", note: "“Train” and “string” both hide /tr/ — in “string” it comes right after the /s/. Listen for the clean slide, no “ch”." },
+        { clip: "s32b", voice: "Model · Voice 2", html: "Let's <span class='focus'>try</span> the other approach on Thursday.", note: "“Try” and “Thursday” bookend the sentence. Short words, high frequency — these two alone are worth the lesson." }
+      ],
+      shadow: "Say “chain”, then “train”, slowly, alternating. The difference is small in your mouth and huge in the listener's ear.",
+      work: { title: "Say it in a design review", clip: "s32w", voice: "Model · Voice 2",
+        text: "The tree view is central to the whole product.",
+        note: "“Tree” is /tr/ again. Product vocabulary is full of it — this sentence could come from any design review, any week." },
+      rateQs: [
+        { q: "Could a listener understand me on the first try?", hint: "Not “was it perfect?” — “would they need me to repeat it?”" },
+        { q: "Did “train / try / tree” start with a clean T-slide, not “ch”?", hint: "Play it back: if it could be spelled “chrain”, it was /tʃ/." },
+        { q: "Did I pause between thought groups, not word by word?", hint: "One pause per idea is the target." }
+      ] },
+
+    "p3-3": { title: "Vowel length: ship vs sheep", mins: 10, fig: "length",
+      figCaption: "Ship has a short /ɪ/; sheep has a long /iː/. Length is the main signal — quality is the backup. Make the long one clearly longer.",
+      conceptTitle: "Length first, sound second",
+      concept: ["Vietnamese vowels don't use length the way English does, so /ɪ/ and /iː/ collapse into one medium vowel — and “ship”, “list”, “issues” blur toward their long-vowel neighbours. Listeners then guess from context, and sometimes guess wrong.",
+      "Because English stress itself is partly length (Phase 0), duration training does double duty here. Don't chase a perfect new vowel quality: first make the contrast a length contrast — clip the short vowel short, stretch the long vowel long. Quality follows length surprisingly often."],
+      rule: "Short means short. Long means long. Exaggerate the difference.",
+      listen: [
+        { clip: "s33a", voice: "Model · Voice 2", html: "Don't <span class='focus'>ship</span> it until we've seen the <span class='focus'>sheet</span>.", note: "One sentence, both vowels: “ship” is clipped, “sheet” stretches. This contrast appears in real release conversations weekly." },
+        { clip: "s33b", voice: "Model · Voice 1", html: "The <span class='focus'>list</span> of <span class='focus'>issues</span> is still incomplete.", note: "Three short /ɪ/ sounds: list, issues, still. None of them should stretch — if one does, it starts sounding like “least”." }
+      ],
+      shadow: "Tap a short tap for short vowels, and hold your hand down longer for long ones. Let your hand teach your mouth.",
+      work: { title: "Say it at release time", clip: "s33w", voice: "Model · Voice 1",
+        text: "We ship the fix and update the release sheet.",
+        note: "Ship (short) → sheet (long), one more time, inside a sentence you will genuinely say at work." },
+      rateQs: [
+        { q: "Could a listener understand me on the first try?", hint: "Not “was it perfect?” — “would they need me to repeat it?”" },
+        { q: "Was the length contrast obvious — clipped shorts, stretched longs?", hint: "If ship and sheet took the same time, the contrast isn't there yet." },
+        { q: "Did I pause between thought groups, not word by word?", hint: "One pause per idea is the target." }
+      ] },
+
+    "p4-1": { title: "STAR: land the Result", mins: 10, fig: "star",
+      figCaption: "STAR: Situation, Task, Action, Result. Interviewers score the Action (≈60% of the answer) and the Result — quantified, landed, done.",
+      conceptTitle: "Tell the story so it scores",
+      concept: ["STAR is the shared scoring language of behavioural interviews: Situation (brief), Task (your responsibility), Action (what you did — first person, specific, about 60% of the answer), Result (quantified). STAR-L adds the Learning for Google/Meta-style loops.",
+      "Delivery is where accent training pays off: interviewers score how a story lands. Flat, rushed delivery reads as low confidence even with a strong story. The fix from this program: thought groups under pressure, and a firm staircase landing on the Result — numbers get focus stress, always."],
+      rule: "Spend your words on Action. Land the Result like a headline — with the number stressed.",
+      listen: [
+        { clip: "s41a", voice: "Model · Voice 1", html: "The result was a <span class='focus'>forty percent</span> drop in load time.", note: "The number is the focus word. “Forty percent” stretches; everything else is a runway." },
+        { clip: "s41b", voice: "Model · Voice 2", html: "That project <span class='focus'>taught</span> me to test payments first.", note: "The STAR-L ending: a Learning, landed calmly. One sentence, no apology, no rush." }
+      ],
+      shadow: "Shadow the Result sentence until the number pops without you thinking about it. Then attach it to a real result from your own work.",
+      work: { title: "A 20-second STAR story", framework: "STAR",
+        steps: [["Situation", "“When our checkout kept failing…” — one clause only."], ["Task", "“…I owned the fix.” — your responsibility, first person."], ["Action", "“I traced it to a timeout, rewrote the retry logic…” — the bulk of the story."], ["Result", "“…and cut failures to almost zero.” — landed, quantified."]],
+        clip: "s41w", voice: "Model · Voice 2",
+        text: "When our checkout kept failing, I owned the fix. I traced it to a timeout, rewrote the retry logic, and cut failures to almost zero.",
+        note: "Four thought groups, one per STAR beat. Practise this skeleton until it's automatic, then swap in your own seven stories." },
+      rateQs: [
+        { q: "Could a listener understand me on the first try?", hint: "Not “was it perfect?” — “would they need me to repeat it?”" },
+        { q: "Did the Result land — number stressed, pitch down, full stop?", hint: "The Result is the sentence the interviewer writes down." },
+        { q: "Did I keep one thought group per STAR beat?", hint: "Situation · Task · Action · Result — four breaths, no rushing." }
+      ] },
+
+    "p4-2": { type: "baseline", final: true, title: "Final diagnostic: hear the difference", mins: 10,
+      conceptTitle: "Same sentences. New voice.",
+      concept: ["This is the recording the whole program points at: the same three sentences you recorded on day one, recorded again now. No new material, no tricks — the fairest possible comparison.",
+      "Listen to the “before” and “after” back to back. Don't hunt for a perfect accent; listen for the program's three questions. Are the endings there? Is one word in each group clearly stretched? Do the pauses fall between ideas? Whatever you hear is your maintenance list: keep the two strongest gains, and pick one item to keep polishing at two sessions a week."],
+      rule: "Compare by ear. Keep the gains. Pick one thing to maintain." }
+  };
+
+  /* Full 81-lesson path. sub = what the lesson teaches. playable = lesson id in LESSONS. */
+  const PHASES = [
+    { n: 0, name: "Diagnose & tune your ear", weeks: "Week 1 · 5 lessons", desc: "Record a baseline, learn how English stress actually works, and set a goal the research supports: clear and confident, not “sound American”.",
+      lessons: [
+        { t: "Your baseline recording", sub: "Three sentences that probe endings, /tr/, and contrast stress", playable: "p0-1" },
+        { t: "Stress is length, not tone", sub: "Duration, pitch and vowel — the three cues of English stress", playable: "p0-2" },
+        { t: "The staircase in two minutes", sub: "Pitch steps down across an idea, then resets for the next", playable: "p0-3" },
+        { t: "Hear the focus word", sub: "Find the one word each group of words exists to deliver", playable: "p0-4" },
+        { t: "Your goal & how to self-rate", sub: "Three questions to ask every recording you make", playable: "p0-5" }
+      ] },
+    { n: 1, name: "Intonation & chunking: be understood", weeks: "Weeks 2–5 · 20 lessons", desc: "The evidence-backed core. Staircase intonation, focus words, thought groups — plus the first communication skills: PREP, the standup, and clarifying questions.",
+      lessons: [
+        { t: "Staircase statements", sub: "Land every statement: start high, step down, finish low", playable: "p1-1" },
+        { t: "Staircase questions", sub: "Choice and yes/no questions — the rise that makes it a question", playable: "p1-2" },
+        { t: "Lists & numbers", sub: "Step down item by item; land on the last one", playable: "p1-2" },
+        { t: "Focus word: new information", sub: "Stretch what your listener doesn't know yet", playable: "p1-3" },
+        { t: "Focus word: your opinion", sub: "Stress the judgement word so your stance is unmistakable", playable: null },
+        { t: "Focus word: contrast", sub: "Correct a fact with stress instead of volume", playable: "p1-4" },
+        { t: "Focus word: can't & negation", sub: "“Can't” always pops — the can/can't difference is yes vs no", playable: "p1-4" },
+        { t: "Syllable stress & duration I", sub: "One stretched syllable per word; the rest shrink", playable: null },
+        { t: "Schwa: shrink the small words", sub: "To, of, a, and — the words that should almost disappear", playable: null },
+        { t: "Thought groups I", sub: "One idea per breath; pause between groups", playable: "p1-5" },
+        { t: "Thought groups II — your own sentences", sub: "Chunk a real update from your own sprint", playable: null },
+        { t: "Tag endings & attitude", sub: "“…right?” — interested, doubtful, or polite, by pitch alone", playable: null },
+        { t: "PREP I — Point", sub: "Say the answer in the first sentence", playable: null },
+        { t: "PREP II — Reason", sub: "One or two sentences of why, signposted", playable: null },
+        { t: "PREP III — Example", sub: "One concrete example beats three adjectives", playable: null },
+        { t: "PREP IV — the full answer", sub: "Point · Reason · Example · Point, in under 30 seconds", playable: "p1-6" },
+        { t: "Standup I — Yesterday · Today", sub: "One thought group per item, landed cleanly", playable: "p1-5" },
+        { t: "Standup II — Blockers", sub: "Stress the blocker; it's the headline, not an apology", playable: "p1-5" },
+        { t: "Clarifying questions I", sub: "Rising intonation that invites an answer", playable: null },
+        { t: "Clarifying questions II", sub: "Paraphrase and check: “So the blocker is X — right?”", playable: null }
+      ] },
+    { n: 2, name: "Linking, rhythm & reductions", weeks: "Weeks 6–9 · 18 lessons", desc: "Sound natural and — more important — hear fast speech. Linking and reductions are taught for listening first, production second, with disagreeing and feedback skills layered in.",
+      lessons: [
+        { t: "Linking I — consonant to vowel", sub: "“Check it” becomes “che-kit”: carry the consonant across", playable: "p2-1" },
+        { t: "Linking II — vowel to vowel", sub: "Glide with /y/ or /w/ between vowels: “go on”, “we are”", playable: null },
+        { t: "Linking III — consonant to consonant", sub: "Hold, don't release: “hot day”, “big game”", playable: null },
+        { t: "Liaison staircases", sub: "Linking inside a staircase — whole phrases as one rhythm", playable: null },
+        { t: "Rhythm I — compress the small words", sub: "Stress-timing: squeeze unstressed syllables between beats", playable: null },
+        { t: "Rhythm II — lists & numbers", sub: "Keep the beat through data, dates, and versions", playable: null },
+        { t: "Reduced sounds I — hear them first", sub: "Gonna, wanna, lemme — decode fast speech", playable: "p2-2" },
+        { t: "Reduced sounds II — light production", sub: "Soften function words without losing clarity", playable: null },
+        { t: "The American T — for your ears", sub: "Flap and stop T: recognise them; clear T is fine to say", playable: null },
+        { t: "Word stress in long tech words", sub: "DE-vel-op-ment, pho-TOG-ra-phy — stress the right syllable", playable: null },
+        { t: "Rhythm in your own standup", sub: "Re-run your standup with linking and compression", playable: null },
+        { t: "Disagreeing I — Acknowledge", sub: "State their point fairly before you answer it", playable: "p2-3" },
+        { t: "Disagreeing II — Concern", sub: "Stress the concern word, never the person", playable: "p2-3" },
+        { t: "Disagreeing III — Alternative", sub: "End with “what if…?” — an offer, not a verdict", playable: "p2-3" },
+        { t: "Feedback I — SBI, spoken", sub: "Situation · Behaviour · Impact, in a code review", playable: null },
+        { t: "Feedback II — SBI in writing", sub: "The same structure as a PR comment people thank you for", playable: null },
+        { t: "Clarifying III — paraphrase under pressure", sub: "Check understanding mid-incident without losing face", playable: null }
+      ] },
+    { n: 3, name: "Sounds that matter for Vietnamese speakers", weeks: "Weeks 10–13 · 18 lessons", desc: "The segmental track, re-ordered by the Hanoi data: finals and -s/-ed first, /tr/ and clusters next, vowel length after — flap T and “th” perfection demoted to recognition only.",
+      lessons: [
+        { t: "Final consonants I — /s/ and /z/", sub: "Plurals and third-person -s: the ending is grammar", playable: "p3-1" },
+        { t: "Final consonants II — /t/, /d/ and -ed", sub: "Past tense survives to the end of the word", playable: "p3-1" },
+        { t: "-ed inside clusters", sub: "Asked, worked, fixed — three sounds, one syllable", playable: "p3-1" },
+        { t: "Final consonants III — /f/, /v/, /ʃ/", sub: "Hold fricatives to the end: leave, wish, of", playable: null },
+        { t: "/tr/ is not /tʃ/", sub: "Train, not chain — the study's most-missed sound", playable: "p3-2" },
+        { t: "Clusters — str-, spr-, -sked", sub: "English allows stacks Vietnamese doesn't: string, spring", playable: null },
+        { t: "/ʃ/ vs /s/", sub: "Ship vs sip — and the last sound of “English” itself", playable: null },
+        { t: "/dʒ/ vs /z/", sub: "Job, page, engineer — keep the affricate", playable: null },
+        { t: "/p/ vs /b/ — a puff of air", sub: "Pen vs Ben: aspiration separates them at word start", playable: null },
+        { t: "Vowel length I — ship vs sheep", sub: "Short /ɪ/ vs long /iː/: length is the main signal", playable: "p3-3" },
+        { t: "Vowel length II — bad vs bed", sub: "/æ/ vs /ɛ/: jaw drop plus length", playable: null },
+        { t: "“Th” — recognise it", sub: "/θ, ð/ for listening; clear substitutes are acceptable", playable: null },
+        { t: "The American R & L", sub: "Plus the Northern n–l check: night vs light", playable: null },
+        { t: "Explain a decision I — Pyramid", sub: "Governing thought first, evidence underneath", playable: null },
+        { t: "Explain a decision II — SCQA", sub: "Situation · Complication · Question · Answer", playable: null },
+        { t: "Presenting data", sub: "“As you can see… this shows…” — narrate the chart", playable: null },
+        { t: "The incident update", sub: "What happened, what's affected, what's next — calmly", playable: null },
+        { t: "Demo rehearsal", sub: "Your sprint demo, chunked and landed", playable: null }
+      ] },
+    { n: 4, name: "Workplace performance: put it together", weeks: "Weeks 14–16 · 20 lessons", desc: "Integration, not new sounds: interviews, feedback in 1:1s, written English, small talk — and the final diagnostic, your before/after proof.",
+      lessons: [
+        { t: "Intonation & attitude under pressure", sub: "Keep the staircase when the meeting gets tense", playable: null },
+        { t: "Pacing a long answer", sub: "Pauses and signposts across two minutes of speaking", playable: null },
+        { t: "Listening — fast US speakers", sub: "Reductions and linking at full native speed", playable: null },
+        { t: "Listening — global English speakers", sub: "Indian, European, East Asian English — your real audience", playable: null },
+        { t: "Your top-3 errors, reviewed", sub: "Your diagnostic profile, re-tested and re-ranked", playable: null },
+        { t: "Final diagnostic — re-record your baseline", sub: "Same three sentences as day one. Compare by ear", playable: "p4-2" },
+        { t: "Your 60-second intro I — Present · Past", sub: "Who you are now, and the one line of past that matters", playable: null },
+        { t: "Your 60-second intro II — Future & full run", sub: "Where you're going, then the whole minute without notes", playable: null },
+        { t: "STAR story 1 — Conflict", sub: "Build the story bank: a disagreement you handled well", playable: null },
+        { t: "STAR story 2 — Failure", sub: "A miss, owned cleanly, with the Learning attached", playable: null },
+        { t: "STAR story 3 — Success", sub: "Your clearest win, with the number in the Result", playable: "p4-1" },
+        { t: "STAR story 4 — Leadership", sub: "A time you moved a team without the title", playable: null },
+        { t: "STAR story 5 — Teamwork", sub: "Credit shared, your Action still specific", playable: null },
+        { t: "STAR story 6 — Pressure", sub: "A deadline or incident, paced calmly", playable: null },
+        { t: "STAR story 7 — Learning (STAR-L)", sub: "End with what changed in how you work", playable: null },
+        { t: "Feedback in 1:1s I — giving it", sub: "Radical Candor: care personally, challenge directly", playable: null },
+        { t: "Feedback in 1:1s II — receiving it", sub: "Listen, thank, clarify — no face-saving deflection", playable: null },
+        { t: "Written English I — Slack, TL;DR first", sub: "The point-first structure, in async writing", playable: null },
+        { t: "Written English II — email & PR descriptions", sub: "Say the ending you wrote: plurals and past tense in text", playable: null },
+        { t: "Small talk — openers, closers, rapport", sub: "Ninety seconds of warmth that make skills 3–5 possible", playable: null }
+      ] }
+  ];
+
+  const PLAYABLE_ORDER = [];
+  PHASES.forEach(p => p.lessons.forEach(l => { if (l.playable && !PLAYABLE_ORDER.includes(l.playable)) PLAYABLE_ORDER.push(l.playable); }));
+
+  const GOALS = ["Standups & team meetings", "Job interviews", "Demos & presentations", "Code reviews", "Calls with global clients", "Small talk with colleagues"];
+  </script>
+
+  <script>
+  "use strict";
+  /* ============ UTILITIES ============ */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
+  const STOP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+
+  const WAVE_H = [10,16,22,13,26,18,9,24,28,15,20,11,25,17,27,12,21,14,23,10,19,26,13,18];
+  function waveHTML(live) {
+    return '<div class="wave' + (live ? " live" : "") + '" aria-hidden="true">' + WAVE_H.map(h => '<i style="height:' + h + 'px"></i>').join("") + "</div>";
+  }
+
+  /* single shared audio element: only one clip plays at a time */
+  const audioEl = new Audio();
+  let playingBtn = null;
+  function resetPlayBtn() { if (playingBtn) { playingBtn.classList.remove("playing"); playingBtn.innerHTML = PLAY_SVG; playingBtn = null; } }
+  audioEl.addEventListener("ended", resetPlayBtn);
+  audioEl.addEventListener("pause", () => { if (playingBtn && audioEl.paused) resetPlayBtn(); });
+  function playClip(src, btn) {
+    if (playingBtn === btn && !audioEl.paused) { audioEl.pause(); return; }
+    resetPlayBtn();
+    audioEl.src = src;
+    audioEl.play().catch(() => {});
+    if (btn) { btn.classList.add("playing"); btn.innerHTML = PAUSE_SVG; playingBtn = btn; }
+  }
+  function bindPlayButtons(root) {
+    $$("[data-play]", root).forEach(b => b.addEventListener("click", () => playClip(b.getAttribute("data-play"), b)));
+  }
+  function sentenceCard(s, extraClass) {
+    return '<div class="card sentence-card ' + (extraClass || "") + '"><p class="sentence-text">' + s.html + '</p>' +
+      '<div class="audio-row"><button class="play-btn" data-play="' + AUDIO(s.clip) + '" aria-label="Play model sentence">' + PLAY_SVG + '</button>' +
+      waveHTML(false) + '<span class="voice-note">' + s.voice + '</span></div>' +
+      (s.note ? '<p class="small muted" style="margin-top:12px">' + s.note + '</p>' : "") + "</div>";
+  }
+
+  /* ============ PITCH FIGURES ============ */
+  function figSVG(type) {
+    const T = 'stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+    const dot = (x, y, r, fill) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (fill || "currentColor") + '" stroke="none"/>';
+    switch (type) {
+      case "staircase": return '<svg viewBox="0 0 320 130" role="img" aria-label="A descending staircase pitch shape" style="color:var(--teal)">' +
+        '<path d="M15 25 H70 L85 45 H140 L155 65 H210 L225 85 H305" ' + T + '/>' +
+        dot(15,25,5) + dot(85,45,5) + dot(155,65,5) + dot(225,85,5) +
+        '<circle cx="305" cy="85" r="7" fill="var(--amber)" stroke="none"/>' +
+        '<path d="M15 105 H120" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="3 6" fill="none"/>' +
+        '<text x="15" y="122" font-size="10.5" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">new idea, new staircase</text></svg>';
+      case "duration": return '<svg viewBox="0 0 320 130" role="img" aria-label="Short and long syllable bars" style="color:var(--teal)">' +
+        [14, 66, 118, 170].map(x => '<rect x="' + x + '" y="45" width="18" height="26" rx="6" fill="currentColor" opacity=".45"/>').join("") +
+        '<rect x="196" y="30" width="86" height="56" rx="10" fill="var(--amber)"/>' +
+        '<text x="205" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">the stretched word</text>' +
+        '<text x="14" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">small words shrink</text></svg>';
+      case "focus": return '<svg viewBox="0 0 320 130" role="img" aria-label="One focus word standing out" style="color:var(--teal)">' +
+        '<path d="M10 95 H310" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="3 6" fill="none"/>' +
+        dot(40,88,6) + dot(95,88,6) + dot(150,88,6) + dot(255,88,6) +
+        '<circle cx="205" cy="38" r="13" fill="var(--amber)" stroke="none"/>' +
+        '<path d="M205 55 V82" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>' +
+        '<text x="168" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">the focus word pops</text></svg>';
+      case "question": return '<svg viewBox="0 0 320 130" role="img" aria-label="Rising question curve and falling statement curve" style="color:var(--teal)">' +
+        '<path d="M15 90 C 120 85, 220 70, 300 25" ' + T + '/>' +
+        '<path d="M15 30 C 120 45, 220 70, 300 100" stroke="var(--amber)" fill="none" stroke-width="3" stroke-linecap="round"/>' +
+        '<text x="205" y="18" font-size="11" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">question rises</text>' +
+        '<text x="195" y="122" font-size="11" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">statement lands</text></svg>';
+      case "groups": return '<svg viewBox="0 0 320 130" role="img" aria-label="Three thought groups separated by pauses" style="color:var(--teal)">' +
+        [8, 112, 216].map(x => '<rect x="' + x + '" y="35" width="96" height="52" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M' + (x + 12) + ' 52 l18 8 l18 8 l18 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>').join("") +
+        '<text x="104" y="65" font-size="15" fill="var(--amber)" font-weight="700">‖</text><text x="208" y="65" font-size="15" fill="var(--amber)" font-weight="700">‖</text>' +
+        '<text x="8" y="112" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">Yesterday ‖ Today ‖ Blocker — one group, one breath</text></svg>';
+      case "link": return '<svg viewBox="0 0 320 130" role="img" aria-label="Words linked by arcs" style="color:var(--teal)">' +
+        '<path d="M45 78 Q 90 30 135 78" ' + T + '/><path d="M135 78 Q 180 30 225 78" ' + T + '/>' +
+        dot(45,85,7) + dot(135,85,7) + dot(225,85,7) + dot(290,85,7) +
+        '<text x="18" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">check‿it · send‿it · pick‿it‿up</text></svg>';
+      case "finals": return '<svg viewBox="0 0 320 130" role="img" aria-label="The word worked with its ending highlighted" style="color:var(--teal)">' +
+        '<text x="30" y="72" font-size="44" font-weight="800" fill="currentColor" font-family="Archivo, sans-serif">work</text>' +
+        '<text x="168" y="72" font-size="44" font-weight="800" fill="var(--coral)" font-family="Archivo, sans-serif">ed</text>' +
+        '<path d="M168 84 H238" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>' +
+        '<text x="30" y="112" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">the ending is the grammar — past tense lives here</text></svg>';
+      case "tr": return '<svg viewBox="0 0 320 130" role="img" aria-label="Train versus chain" style="color:var(--teal)">' +
+        '<text x="22" y="58" font-size="30" font-weight="800" fill="currentColor" font-family="Archivo, sans-serif">train</text>' +
+        '<text x="22" y="100" font-size="30" font-weight="800" fill="var(--ink-3)" font-family="Archivo, sans-serif">chain</text>' +
+        '<text x="150" y="58" font-size="13" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">/tr/ — t, slide to r</text>' +
+        '<text x="150" y="100" font-size="13" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">/tʃ/ — a different word</text></svg>';
+      case "length": return '<svg viewBox="0 0 320 130" role="img" aria-label="Short ship bar versus long sheep bar" style="color:var(--teal)">' +
+        '<rect x="20" y="30" width="52" height="24" rx="7" fill="currentColor"/>' +
+        '<rect x="20" y="72" width="150" height="24" rx="7" fill="var(--amber)"/>' +
+        '<text x="82" y="48" font-size="13" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">ship — short /ɪ/</text>' +
+        '<text x="180" y="90" font-size="13" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">sheep — long /iː/</text></svg>';
+      case "star": return '<svg viewBox="0 0 320 130" role="img" aria-label="STAR framework blocks" style="color:var(--teal)">' +
+        [["S", 8], ["T", 84], ["A", 160], ["R", 236]].map(([ch, x], i) =>
+          '<rect x="' + x + '" y="38" width="66" height="52" rx="10" fill="' + (i === 3 ? "var(--amber)" : "none") + '" stroke="currentColor" stroke-width="2.5"/>' +
+          '<text x="' + (x + 33) + '" y="73" font-size="22" font-weight="800" text-anchor="middle" fill="' + (i === 3 ? "#fff" : "currentColor") + '" font-family="Archivo, sans-serif">' + ch + "</text>").join("") +
+        '<text x="8" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">Situation · Task · Action · Result — land on R</text></svg>';
+      case "ear": default: return '<svg viewBox="0 0 320 130" role="img" aria-label="Sound waves" style="color:var(--teal)">' +
+        [60, 95, 130].map((r, i) => '<path d="M160 ' + (65 - r / 2) + ' a' + r / 2 + ' ' + r / 2 + ' 0 0 1 0 ' + r + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="' + (1 - i * 0.28) + '"/>').join("") +
+        '<circle cx="160" cy="65" r="9" fill="var(--amber)" stroke="none"/>' +
+        '<text x="88" y="122" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">listen first — the ear leads</text></svg>';
+    }
+  }
+
+  /* ============ RECORDER ============ */
+  let sharedStream = null;
+  function recorderHTML(id) {
+    return '<div class="rec-zone" data-recorder="' + id + '">' +
+      '<button class="rec-btn" data-rec-toggle aria-label="Record">' + MIC_SVG + '</button>' +
+      '<div class="rec-status">Tap to record yourself</div>' +
+      '<div class="rec-timer"></div>' +
+      '<div class="rec-actions"></div>' +
+      '<div class="mic-note hidden">Microphone is blocked here. If you are inside a chat app, open this page in your browser (Safari or Chrome) and allow the mic. You can still practise: read the sentence aloud, then tap below.</div>' +
+      '<button class="btn btn-ghost rec-skip hidden" style="margin-top:12px">I practised it out loud</button>' +
+    "</div>";
+  }
+  function setupRecorder(root, opts) {
+    opts = opts || {};
+    const btn = $("[data-rec-toggle]", root), status = $(".rec-status", root), timer = $(".rec-timer", root),
+          actions = $(".rec-actions", root), note = $(".mic-note", root), skip = $(".rec-skip", root);
+    let rec = null, chunks = [], url = null, tick = null, secs = 0, practised = false;
+    function fmt(s) { return "0:" + String(s).padStart(2, "0"); }
+    function setDone(u) { if (opts.onDone) opts.onDone(u || null); }
+    skip.addEventListener("click", () => { practised = true; status.textContent = "Marked as practised out loud."; skip.classList.add("hidden"); setDone(null); });
+    btn.addEventListener("click", async () => {
+      if (rec && rec.state === "recording") { rec.stop(); return; }
+      try {
+        if (!sharedStream) sharedStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        chunks = [];
+        rec = new MediaRecorder(sharedStream);
+        rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = () => {
+          clearInterval(tick); btn.classList.remove("recording"); btn.innerHTML = MIC_SVG;
+          if (url) URL.revokeObjectURL(url);
+          url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
+          status.textContent = "Recorded. Listen back and compare with the model.";
+          timer.textContent = "";
+          actions.innerHTML = '<div class="ab-row" style="margin-top:4px"><button class="ab-btn you" data-mine>' + PLAY_SVG.replace('viewBox', 'width="18" viewBox') + " Your take</button>" +
+            (opts.modelClip ? '<button class="ab-btn" data-model>' + PLAY_SVG + " Model</button>" : "") + "</div>";
+          const mine = $("[data-mine]", actions);
+          mine.addEventListener("click", () => playClip(url, mine));
+          const model = $("[data-model]", actions);
+          if (model) model.addEventListener("click", () => playClip(AUDIO(opts.modelClip), model));
+          setDone(url);
+        };
+        rec.start(); secs = 0;
+        btn.classList.add("recording"); btn.innerHTML = STOP_SVG;
+        status.textContent = "Recording… tap to stop";
+        timer.textContent = "0:00";
+        tick = setInterval(() => { secs++; timer.textContent = fmt(secs); if (secs >= 90) rec.stop(); }, 1000);
+      } catch (err) {
+        note.classList.remove("hidden"); skip.classList.remove("hidden");
+        status.textContent = "Recording isn't available right now.";
+      }
+    });
+    return { get url() { return url; }, get practised() { return practised; } };
+  }
+
+  /* ============ STATE ============ */
+  const state = {
+    onboarded: false,
+    ob: { step: 0, goals: new Set(), listeners: null, region: null, hear: null, checks: new Set() },
+    priorities: [],
+    done: {},            // lessonId -> true
+    doneDates: {},       // lessonId -> "YYYY-MM-DD" first completed
+    practiceDays: [],    // "YYYY-MM-DD" days with at least one finished lesson
+    ratings: {},         // lessonId -> [n,n,n]
+    recordings: { baseline: {}, final: {} },
+    emailShown: false,
+    openPhase: 0,
+    tab: "today"
+  };
+
+  function computePriorities() {
+    const picked = [];
+    const regionId = state.ob.region === "north" ? "region-nl" : state.ob.region === "south" ? "region-sx" : null;
+    ALL_PRIORITIES.forEach(p => {
+      if (state.ob.checks.has(p.id)) picked.push(p);
+      if (regionId && p.id === regionId) picked.push(p);
+    });
+    ["finals", "equal", "tr"].forEach(id => {
+      if (picked.length < 3 && !picked.some(p => p.id === id)) picked.push(ALL_PRIORITIES.find(p => p.id === id));
+    });
+    return picked.slice(0, 4);
+  }
+  function lessonPathRow(lessonId) {
+    for (const p of PHASES) for (const l of p.lessons) if (l.playable === lessonId) return { phase: p, row: l };
+    return null;
+  }
+  function nextLessonId() { return PLAYABLE_ORDER.find(id => !state.done[id]) || null; }
+  function doneCount() { return PLAYABLE_ORDER.filter(id => state.done[id]).length; }
+
+  /* ============ SCORE, STREAKS, BADGES, SAVE ============
+     Grounded in the research review: the coursebook's known failure mode is
+     non-completion, and the fix it calls for is motivation/retention design —
+     streaks, meaningful content, visible progress. Points therefore reward
+     finishing the full loop (learn · listen · record · self-rate) and showing
+     up again — never high self-ratings, so the score can't corrupt the
+     feedback loop the ratings exist for. */
+  function dayStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function todayStr() { return dayStr(new Date()); }
+  function markDone(id) {
+    state.done[id] = true;
+    if (!state.doneDates[id]) state.doneDates[id] = todayStr();
+    const t = todayStr();
+    if (!state.practiceDays.includes(t)) state.practiceDays.push(t);
+  }
+  function lessonXP(id) {
+    if (!state.done[id]) return 0;
+    return state.ratings[id] ? 130 : 100; // 100 finish + 30 for completing the self-rating, whatever the honest numbers were
+  }
+  function weekKeyOf(ds) {
+    const d = new Date(ds + "T12:00:00");
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); // back to Monday
+    return dayStr(d);
+  }
+  function weekLabel(key) {
+    if (key === weekKeyOf(todayStr())) return "This week";
+    const d = new Date(key + "T12:00:00");
+    return "Week of " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
+  function weeksData() {
+    const weeks = {};
+    const slot = k => weeks[k] || (weeks[k] = { days: 0, xp: 0, lessons: 0 });
+    state.practiceDays.forEach(ds => { slot(weekKeyOf(ds)).days++; });
+    Object.keys(state.doneDates).forEach(id => { const w = slot(weekKeyOf(state.doneDates[id])); w.xp += lessonXP(id); w.lessons++; });
+    Object.keys(weeks).forEach(k => { if (weeks[k].days >= 5) weeks[k].xp += 150; }); // full-week bonus
+    return weeks;
+  }
+  function totalXP() { return Object.values(weeksData()).reduce((a, w) => a + w.xp, 0); }
+  const LEVELS = [
+    { at: 0, name: "Warming Up" }, { at: 130, name: "Ear Tuner" }, { at: 350, name: "Staircase Climber" },
+    { at: 700, name: "Focus Finder" }, { at: 1100, name: "Thought Grouper" }, { at: 1700, name: "Link Master" },
+    { at: 2300, name: "Clear Voice" }
+  ];
+  function levelInfo(xp) {
+    let cur = LEVELS[0], next = null;
+    LEVELS.forEach((l, i) => { if (xp >= l.at) { cur = l; next = LEVELS[i + 1] || null; } });
+    return { cur, next, num: LEVELS.indexOf(cur) + 1 };
+  }
+  function streakEnding(set, endDs) {
+    let n = 0; const d = new Date(endDs + "T12:00:00");
+    while (set.has(dayStr(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function currentStreak() {
+    const set = new Set(state.practiceDays), t = todayStr();
+    if (set.has(t)) return streakEnding(set, t);
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    return set.has(dayStr(y)) ? streakEnding(set, dayStr(y)) : 0;
+  }
+  function longestStreak() {
+    const set = new Set(state.practiceDays);
+    let best = 0;
+    set.forEach(ds => { const d = new Date(ds + "T12:00:00"); d.setDate(d.getDate() + 1); if (!set.has(dayStr(d))) best = Math.max(best, streakEnding(set, ds)); });
+    return best;
+  }
+  function avgRating(qi) {
+    const vals = Object.keys(state.ratings).map(id => state.ratings[id][qi]).filter(v => v);
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  }
+  const BADGES = [
+    { id: "first", name: "First rep", desc: "Complete your first lesson", test: () => doneCount() >= 1 },
+    { id: "phase0", name: "Ear opener", desc: "Finish all five Phase 0 lessons", test: () => ["p0-1", "p0-2", "p0-3", "p0-4", "p0-5"].every(id => state.done[id]) },
+    { id: "standup", name: "Standup regular", desc: "Complete “Thought groups & the 60-second standup”", test: () => !!state.done["p1-5"] },
+    { id: "prep", name: "Point made", desc: "Complete the PREP lesson — point first, every time", test: () => !!state.done["p1-6"] },
+    { id: "honest", name: "Honest ear", desc: "Self-rate five lessons", test: () => Object.keys(state.ratings).length >= 5 },
+    { id: "sharp", name: "Sharp ear", desc: "Average first-try rating of 4+ across 3 or more lessons", test: () => Object.keys(state.ratings).length >= 3 && (avgRating(0) || 0) >= 4 },
+    { id: "streak3", name: "Three in a row", desc: "Practise three days in a row", test: () => longestStreak() >= 3 },
+    { id: "fullweek", name: "Full week", desc: "Five practice days in one week — earns the +150 XP bonus", test: () => Object.values(weeksData()).some(w => w.days >= 5) },
+    { id: "streak7", name: "Seven-day voice", desc: "Practise seven days in a row", test: () => longestStreak() >= 7 },
+    { id: "beforeafter", name: "Before & after", desc: "Complete the final diagnostic and hear the difference", test: () => !!state.done["p4-2"] },
+    { id: "all", name: "Prototype pro", desc: "Complete all " + PLAYABLE_ORDER.length + " playable lessons", test: () => doneCount() >= PLAYABLE_ORDER.length }
+  ];
+  function unlockedBadges() { return BADGES.filter(b => { try { return b.test(); } catch (e) { return false; } }); }
+
+  /* Save = a progress code the learner keeps. No account, no server in this
+     prototype — the code carries lessons, ratings, streak, score and plan.
+     Recordings are audio blobs and stay session-only by design. */
+  function buildSave() {
+    return { v: 1, done: state.done, doneDates: state.doneDates, ratings: state.ratings,
+      practiceDays: state.practiceDays, emailShown: state.emailShown,
+      ob: { goals: Array.from(state.ob.goals), listeners: state.ob.listeners, region: state.ob.region, hear: state.ob.hear, checks: Array.from(state.ob.checks) } };
+  }
+  function encodeSave() {
+    const bytes = new TextEncoder().encode(JSON.stringify(buildSave()));
+    let bin = ""; bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return "AIT1." + btoa(bin);
+  }
+  function applySaveCode(code) {
+    try {
+      const raw = String(code || "").trim();
+      if (!raw) return "Paste your progress code first.";
+      const bin = atob(raw.replace(/^AIT1\./, "").replace(/\s+/g, ""));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      if (!data || data.v !== 1 || typeof data.done !== "object" || !data.done) return "That doesn't look like a progress code from this app.";
+      state.done = data.done || {}; state.doneDates = data.doneDates || {}; state.ratings = data.ratings || {};
+      state.practiceDays = Array.isArray(data.practiceDays) ? data.practiceDays : [];
+      state.emailShown = !!data.emailShown;
+      if (data.ob) {
+        state.ob.goals = new Set(data.ob.goals || []); state.ob.listeners = data.ob.listeners || null;
+        state.ob.region = data.ob.region || null; state.ob.hear = data.ob.hear || null;
+        state.ob.checks = new Set(data.ob.checks || []);
+      }
+      state.priorities = computePriorities();
+      state.onboarded = true;
+      $("#onboarding").style.display = "none";
+      $("#app").style.display = "block";
+      showTab("today");
+      return null;
+    } catch (e) { return "That code couldn't be read — check you copied the whole thing."; }
+  }
+
+  /* ============ ONBOARDING ============ */
+  const obBody = $("#ob-body"), obBar = $("#ob-bar"), obLabel = $("#ob-step-label"), obBack = $("#ob-back");
+  const OB_TOTAL = 7;
+  function obChrome() {
+    const s = state.ob.step;
+    obBar.style.width = Math.round(((s + 1) / OB_TOTAL) * 100) + "%";
+    obLabel.textContent = "Step " + (s + 1) + " of " + OB_TOTAL;
+    obBack.disabled = s === 0;
+    window.scrollTo(0, 0);
+  }
+  obBack.addEventListener("click", () => { if (state.ob.step > 0) { state.ob.step--; renderOb(); } });
+  function obFoot(nextLabel, opts) {
+    opts = opts || {};
+    return '<div class="ob-foot">' + (opts.hint ? '<span class="small muted">' + opts.hint + "</span>" : "") +
+      '<span class="spacer"></span><button class="btn btn-primary" id="ob-next"' + (opts.disabled ? " disabled" : "") + ">" + nextLabel + "</button></div>";
+  }
+  function renderOb() {
+    obChrome();
+    [obWelcome, obGoal, obListeners, obRegion, obHear, obBaseline, obPlan][state.ob.step]();
+  }
+  function obWelcome() {
+    obBody.innerHTML =
+      '<div class="ob-grid"><div>' +
+      '<span class="tag">For Vietnamese tech professionals</span>' +
+      '<h1 class="ob-q" style="margin-top:16px">Be understood<br/>the first time.</h1>' +
+      '<p class="ob-sub">Ten minutes a day of intonation-first training — the order pronunciation research actually supports — plus the workplace communication skills that make your English land: standups, code reviews, disagreements, interviews.</p>' +
+      '<p class="ob-sub">The goal is <b>clear and confident</b>, not “sound American”. Your accent can stay. The misunderstandings go.</p>' +
+      '<div class="stat-row">' +
+      '<div class="stat-cell"><div class="num">10 min</div><div class="lbl">per day, one concept per session</div></div>' +
+      '<div class="stat-cell"><div class="num">81</div><div class="lbl">lessons across five phases</div></div>' +
+      '<div class="stat-cell"><div class="num">0</div><div class="lbl">accounts — start now, no sign-up</div></div>' +
+      "</div>" + obFoot("Set up my plan — 2 minutes") + '<div style="margin-top:6px"><button class="btn btn-quiet" id="ob-restore">Already practising? Restore a progress code</button></div>' + "</div>" +
+      '<div class="card hero-visual"><div style="color:var(--teal)">' + figSVG("staircase") + "</div>" +
+      '<p style="font-weight:700; margin-top:14px">This shape is the whole method.</p>' +
+      '<p class="small muted" style="margin-top:4px">English sentences are staircases: pitch steps down across an idea and lands on the word that matters. Hear it in a real sentence:</p>' +
+      sentenceCard({ clip: "hd1", voice: "Model · Voice 2", html: "We're shipping the update on <span class='focus'>Friday</span>.", note: "“Friday” is the landing — longer and stronger than every other word." }) +
+      "</div></div>";
+    bindPlayButtons(obBody);
+    $("#ob-next").addEventListener("click", () => { state.ob.step = 1; renderOb(); });
+    $("#ob-restore").addEventListener("click", openRestoreSheet);
+  }
+  function obGoal() {
+    obBody.innerHTML = "<div><h2 class='ob-q'>What do you most want to improve?</h2>" +
+      '<p class="ob-sub">Pick any that apply. Your plan leans toward these — the accent work is sequenced with the matching communication skill.</p>' +
+      '<div class="chips">' + GOALS.map(g => '<button class="chip" data-goal="' + g + '" aria-pressed="' + state.ob.goals.has(g) + '">' + g + "</button>").join("") + "</div>" +
+      obFoot("Continue", { disabled: state.ob.goals.size === 0 }) + "</div>";
+    $$("[data-goal]", obBody).forEach(c => c.addEventListener("click", () => {
+      const g = c.getAttribute("data-goal");
+      state.ob.goals.has(g) ? state.ob.goals.delete(g) : state.ob.goals.add(g);
+      c.setAttribute("aria-pressed", state.ob.goals.has(g));
+      $("#ob-next").disabled = state.ob.goals.size === 0;
+    }));
+    $("#ob-next").addEventListener("click", () => { state.ob.step = 2; renderOb(); });
+  }
+  function optList(items, key, current) {
+    return '<div class="opt-list">' + items.map(o =>
+      '<button class="opt" data-opt="' + o.v + '" aria-pressed="' + (current === o.v) + '"><span class="radio"></span><span><span class="opt-title">' + o.t + '</span><span class="opt-desc" style="display:block">' + o.d + "</span></span></button>").join("") + "</div>";
+  }
+  function bindOpts(key, nextStep) {
+    $$("[data-opt]", obBody).forEach(b => b.addEventListener("click", () => {
+      state.ob[key] = b.getAttribute("data-opt");
+      $$("[data-opt]", obBody).forEach(x => x.setAttribute("aria-pressed", x === b));
+      $("#ob-next").disabled = false;
+    }));
+    $("#ob-next").addEventListener("click", () => { state.ob.step = nextStep; renderOb(); });
+  }
+  function obListeners() {
+    obBody.innerHTML = "<div><h2 class='ob-q'>Who do you speak English with?</h2>" +
+      '<p class="ob-sub">Your listeners decide what “clear” means. Speaking to other non-native speakers rewards different things than speaking to Americans — the program weights both.</p>' +
+      optList([
+        { v: "us", t: "Mostly a US-based team", d: "Native listeners, fast connected speech, lots of reductions to decode." },
+        { v: "global", t: "A global team", d: "Many non-native speakers — clarity and structure matter more than sounding native." },
+        { v: "vn", t: "Mostly Vietnamese colleagues", d: "English for some meetings and writing; speaking chances are rarer, so each rep counts." }
+      ], "listeners", state.ob.listeners) +
+      obFoot("Continue", { disabled: !state.ob.listeners }) + "</div>";
+    bindOpts("listeners", 3);
+  }
+  function obRegion() {
+    obBody.innerHTML = "<div><h2 class='ob-q'>Where does your Vietnamese come from?</h2>" +
+      '<p class="ob-sub">North and South Vietnamese map onto English sounds differently — Hanoi spelling makes “tr” and “ch” the same sound, and Northern speakers often merge /n/ and /l/. Your answer adds the right check to your diagnostic. The classic coursebook this program adapts has nationality guides for 11 backgrounds — Vietnamese is not one of them. This step is part of fixing that.</p>' +
+      optList([
+        { v: "north", t: "Northern Vietnam", d: "Adds the n / l and r check to your priorities." },
+        { v: "central", t: "Central Vietnam", d: "Standard diagnostic — no regional check added." },
+        { v: "south", t: "Southern Vietnam", d: "Adds the s / x habit check to your priorities." }
+      ], "region", state.ob.region) +
+      obFoot("Continue", { disabled: !state.ob.region }) + "</div>";
+    bindOpts("region", 4);
+  }
+  function obHear() {
+    const answered = state.ob.hear !== null;
+    obBody.innerHTML = "<div><h2 class='ob-q'>First, tune your ear.</h2>" +
+      '<p class="ob-sub">Before producing anything, listen. Play the model sentence, then answer: one word was longer and stronger than the rest — the focus word the sentence exists to deliver.</p>' +
+      sentenceCard({ clip: "hd1", voice: "Model · Voice 2", html: "We're shipping the update on Friday." }) +
+      '<div class="chips" role="group" aria-label="Which word was the focus word?">' +
+      ["shipping", "update", "Friday"].map(w => '<button class="chip" data-hear="' + w + '" aria-pressed="' + (state.ob.hear === w) + '">' + w + "</button>").join("") + "</div>" +
+      '<p id="hear-feedback" class="small" style="margin-top:14px; font-weight:600">' + (answered ? hearFeedback() : "") + "</p>" +
+      obFoot("Continue", { disabled: !answered, hint: "This is the “hear the difference” skill every lesson trains." }) + "</div>";
+    bindPlayButtons(obBody);
+    $$("[data-hear]", obBody).forEach(c => c.addEventListener("click", () => {
+      state.ob.hear = c.getAttribute("data-hear");
+      $$("[data-hear]", obBody).forEach(x => x.setAttribute("aria-pressed", x === c));
+      $("#hear-feedback").innerHTML = hearFeedback();
+      $("#ob-next").disabled = false;
+    }));
+    $("#ob-next").addEventListener("click", () => { state.ob.step = 5; renderOb(); });
+  }
+  function hearFeedback() {
+    return state.ob.hear === "Friday"
+      ? "Exactly — “Friday” is stretched and landed. That stretch is the signal your listeners use to find your point."
+      : "It was “Friday” — the last content word gets the stretch and the landing. Listen once more and you'll hear it now.";
+  }
+  function obBaseline() {
+    obBody.innerHTML = "<div><h2 class='ob-q'>Record your baseline.</h2>" +
+      '<p class="ob-sub">Three short sentences, chosen to probe the things that matter most for Vietnamese speakers: endings, the /tr/ sound, and contrast stress. Listen to the model, then record yourself. No score — this is your “before” recording, and the final lesson re-records the same sentences.</p>' +
+      BASELINE.map((b, i) =>
+        '<div class="card sentence-card"><p class="sentence-text">' + b.text + '</p>' +
+        '<p class="small muted" style="margin-top:4px">' + b.probes + "</p>" +
+        '<div class="audio-row"><button class="play-btn" data-play="' + AUDIO(b.clip) + '" aria-label="Play model">' + PLAY_SVG + "</button>" + waveHTML(false) +
+        '<span class="voice-note">' + b.voice + "</span></div>" +
+        '<div style="margin-top:14px">' + recorderHTML("ob-base-" + i) + "</div></div>").join("") +
+      obFoot("See my plan", { hint: "Recordings stay on this device, in this session only." }) + "</div>";
+    bindPlayButtons(obBody);
+    BASELINE.forEach((b, i) => {
+      setupRecorder($('[data-recorder="ob-base-' + i + '"]', obBody), { modelClip: b.clip, onDone: url => { if (url) state.recordings.baseline[b.clip] = url; } });
+    });
+    $("#ob-next").addEventListener("click", () => { state.ob.step = 6; renderOb(); });
+  }
+  function obPlan() {
+    state.priorities = computePriorities();
+    const regionNote = state.ob.region === "north" ? "Northern branch: your plan includes the /n/–/l/ and /r/ check."
+      : state.ob.region === "south" ? "Southern branch: your plan includes the s / x habit check." : "";
+    obBody.innerHTML = "<div><span class='tag'>Your plan</span>" +
+      "<h2 class='ob-q' style='margin-top:14px'>Built around your voice, not a generic course.</h2>" +
+      '<p class="ob-sub">Last step: tick anything you noticed in your own baseline recordings. Your priority list below updates as you tick — biggest intelligibility problem first, in the order the research says to fix it.</p>' +
+      '<div class="check-list" style="margin-top:20px">' + CHECKS.map(c =>
+        '<label class="check-item"><input type="checkbox" data-check="' + c.id + '"' + (state.ob.checks.has(c.id) ? " checked" : "") + '><span><span class="ci-title">' + c.title + '</span><span class="ci-desc" style="display:block">' + c.desc + "</span></span></label>").join("") + "</div>" +
+      '<div class="priority-list" id="plan-priorities"></div>' +
+      '<div class="stat-row">' +
+      '<div class="stat-cell"><div class="num">81 lessons</div><div class="lbl">five phases, diagnostics at both ends</div></div>' +
+      '<div class="stat-cell"><div class="num">~16 weeks</div><div class="lbl">at five 10-minute sessions a week</div></div>' +
+      '<div class="stat-cell"><div class="num">Week 2</div><div class="lbl">communication skills join the accent work</div></div></div>' +
+      (regionNote ? '<p class="small" style="margin-top:14px"><b>' + regionNote + "</b></p>" : "") +
+      (state.ob.goals.size ? '<p class="small muted" style="margin-top:8px">Your focus: ' + Array.from(state.ob.goals).join(" · ") + "</p>" : "") +
+      '<div class="ob-foot"><span class="small muted">No account was created. Your email stays optional — you\'ll be offered it once, after Lesson 1.</span><span class="spacer"></span>' +
+      '<button class="btn btn-primary" id="ob-finish">Start today\'s session</button></div></div>';
+    const renderPr = () => {
+      state.priorities = computePriorities();
+      $("#plan-priorities").innerHTML = state.priorities.map((p, i) =>
+        '<div class="card priority-item"><span class="priority-num">' + (i + 1) + '</span><span><b>' + p.title + '</b><span class="small muted" style="display:block; margin-top:2px">' + p.desc + "</span></span></div>").join("");
+    };
+    renderPr();
+    $$("[data-check]", obBody).forEach(cb => cb.addEventListener("change", () => {
+      cb.checked ? state.ob.checks.add(cb.getAttribute("data-check")) : state.ob.checks.delete(cb.getAttribute("data-check"));
+      renderPr();
+    }));
+    $("#ob-finish").addEventListener("click", finishOnboarding);
+  }
+  function finishOnboarding() {
+    state.onboarded = true;
+    markDone("p0-1");
+    if (!state.priorities.length) state.priorities = computePriorities();
+    $("#onboarding").style.display = "none";
+    $("#app").style.display = "block";
+    showTab("today");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ APP VIEWS ============ */
+  function showTab(tab) {
+    state.tab = tab;
+    $$(".tab").forEach(t => t.setAttribute("aria-selected", t.getAttribute("data-tab") === tab));
+    ["today", "path", "progress", "why"].forEach(v => $("#view-" + v).classList.toggle("hidden", v !== tab));
+    if (tab === "today") renderToday();
+    if (tab === "path") renderPath();
+    if (tab === "progress") renderProgress();
+    window.scrollTo(0, 0);
+  }
+  $$(".tab").forEach(t => t.addEventListener("click", () => showTab(t.getAttribute("data-tab"))));
+
+  function renderToday() {
+    const d = new Date();
+    $("#today-date").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    const done = doneCount();
+    const xp = totalXP(), lv = levelInfo(xp), streak = currentStreak();
+    const FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+    $("#today-score").innerHTML = '<div class="score-strip">' +
+      '<span class="score-chip">' + FLAME + (streak ? streak + "-day streak" : "No streak yet — today starts one") + "</span>" +
+      '<span class="score-chip"><span class="mono">' + xp + " XP</span></span>" +
+      '<span class="score-chip">Level ' + lv.num + " · " + lv.cur.name + "</span>" +
+      '<button class="score-chip" id="score-goto">Score, badges & save →</button></div>';
+    const sg = $("#score-goto"); if (sg) sg.addEventListener("click", () => showTab("progress"));
+    const wkNow = (weeksData()[weekKeyOf(todayStr())] || { lessons: 0 }).lessons;
+    const ring = $("#week-ring"), circ = 207.3;
+    const frac = Math.min(wkNow, 5) / 5;
+    ring.style.strokeDashoffset = String(circ * (1 - frac));
+    $("#week-ring-text").textContent = Math.min(wkNow, 5) + "/5";
+    $("#week-summary").textContent = wkNow === 0 ? "No sessions yet this week — today's is ready below"
+      : wkNow < 5 ? wkNow + " of 5 sessions done this week" : "Weekly goal passed — " + wkNow + " sessions this week";
+    const card = $("#today-lesson-card");
+    const nextId = nextLessonId();
+    if (nextId) {
+      const L = LESSONS[nextId], loc = lessonPathRow(nextId);
+      card.innerHTML = '<span class="tag">Today\'s session · Phase ' + loc.phase.n + "</span>" +
+        "<h2>" + L.title + "</h2>" +
+        '<p class="muted" style="margin-top:8px">' + loc.row.sub + "</p>" +
+        '<div class="meta-row"><span><b>' + L.mins + " min</b> total</span><span>Learn · Listen · Record · Self-rate</span><span><b>" + done + " / " + PLAYABLE_ORDER.length + "</b> prototype lessons done</span></div>" +
+        '<div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap"><button class="btn btn-primary" id="start-next">Start this lesson</button>' +
+        '<button class="btn btn-ghost" id="goto-path">See the full path</button></div>' +
+        '<svg class="pitch-bg" viewBox="0 0 320 130" style="color:var(--teal)" aria-hidden="true"><path d="M15 25 H70 L85 45 H140 L155 65 H210 L225 85 H305" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round"/></svg>';
+      $("#start-next").addEventListener("click", () => openLesson(nextId));
+      $("#goto-path").addEventListener("click", () => showTab("path"));
+    } else {
+      card.innerHTML = '<span class="tag amber">Prototype complete</span><h2>You finished every playable lesson.</h2>' +
+        '<p class="muted" style="margin-top:8px">The full program continues with the remaining lessons on the Path tab. Re-run the final diagnostic any time to hear how far the baseline has moved.</p>' +
+        '<div style="margin-top:20px"><button class="btn btn-primary" id="start-next">Re-record my baseline</button></div>';
+      $("#start-next").addEventListener("click", () => openLesson("p4-2"));
+    }
+    $("#today-priorities").innerHTML = state.priorities.map((p, i) =>
+      '<div style="display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--line)">' +
+      '<span class="mono" style="color:var(--teal); font-weight:600">' + (i + 1) + '</span>' +
+      '<span style="flex:1"><b style="font-size:14.5px">' + p.title + "</b></span>" +
+      (p.lesson && LESSONS[p.lesson] ? '<button class="btn btn-quiet" data-prio="' + p.lesson + '" style="min-height:36px; padding:4px 6px">Practise</button>' : "") + "</div>").join("") ||
+      '<p class="small muted">Complete the setup to see your priorities.</p>';
+    $$("[data-prio]").forEach(b => b.addEventListener("click", () => openLesson(b.getAttribute("data-prio"))));
+    $("#today-baseline").innerHTML = BASELINE.map(b => {
+      const mine = state.recordings.baseline[b.clip];
+      return '<div style="display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line)">' +
+        '<button class="play-btn" style="width:42px; height:42px" data-play="' + AUDIO(b.clip) + '" aria-label="Play model">' + PLAY_SVG + "</button>" +
+        '<span class="small" style="flex:1">' + b.text + "</span>" +
+        (mine ? '<button class="ab-btn you" style="min-height:40px; padding:6px 12px" data-mine="' + b.clip + '">You</button>' : '<span class="voice-note">model only</span>') + "</div>";
+    }).join("");
+    bindPlayButtons($("#today-baseline"));
+    $$("[data-mine]", $("#today-baseline")).forEach(b => b.addEventListener("click", () => playClip(state.recordings.baseline[b.getAttribute("data-mine")], b)));
+  }
+
+  function renderPath() {
+    $("#path-list").innerHTML = PHASES.map((p, pi) =>
+      '<div class="card phase' + (state.openPhase === pi ? " open" : "") + '" data-phase="' + pi + '">' +
+      '<button class="phase-head" data-phase-toggle="' + pi + '"><span class="phase-num">P' + p.n + "</span>" +
+      "<span><h3>" + p.name + '</h3><div class="weeks">' + p.weeks + " · " + p.lessons.filter(l => state.done[l.playable]).length + "/" + p.lessons.length + ' done</div></span>' +
+      '<span class="chev">⌄</span></button>' +
+      '<div class="phase-body"><p class="phase-desc">' + p.desc + "</p>" +
+      p.lessons.map((l, li) => {
+        const isDone = l.playable && state.done[l.playable];
+        return '<button class="lesson-row' + (l.playable ? " playable" : "") + (isDone ? " done" : "") + '" data-lesson="' + (l.playable || "") + '" data-locked="' + (l.playable ? "" : pi + ":" + li) + '">' +
+          '<span class="lesson-dot">' + (isDone ? "✓" : li + 1) + "</span>" +
+          '<span><span class="lr-title">' + l.t + '</span><span class="lr-sub" style="display:block">' + l.sub + "</span></span>" +
+          '<span class="lr-right">' + (l.playable ? '<span class="tag">Play</span>' : '<span class="tag plain">Full program</span>') + "</span></button>";
+      }).join("") + "</div></div>").join("");
+    $$("[data-phase-toggle]").forEach(b => b.addEventListener("click", () => {
+      const pi = Number(b.getAttribute("data-phase-toggle"));
+      state.openPhase = state.openPhase === pi ? -1 : pi;
+      renderPath();
+    }));
+    $$(".lesson-row").forEach(r => r.addEventListener("click", () => {
+      const id = r.getAttribute("data-lesson");
+      if (id) openLesson(id);
+      else { const [pi, li] = r.getAttribute("data-locked").split(":").map(Number); openSheet(PHASES[pi], PHASES[pi].lessons[li]); }
+    }));
+  }
+
+  function renderProgress() {
+    const done = doneCount();
+    const mins = PLAYABLE_ORDER.filter(id => state.done[id]).reduce((a, id) => a + (LESSONS[id].mins || 10), 0);
+    const rated = Object.keys(state.ratings);
+    const avg = qi => {
+      const vals = rated.map(id => state.ratings[id][qi]).filter(v => v);
+      return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : "—";
+    };
+    let html = '<div class="stat-row" style="margin-top:18px">' +
+      '<div class="stat-cell"><div class="num">' + done + " / " + PLAYABLE_ORDER.length + '</div><div class="lbl">prototype lessons completed (of 81 in the full program)</div></div>' +
+      '<div class="stat-cell"><div class="num">' + mins + ' min</div><div class="lbl">of deliberate practice logged</div></div>' +
+      '<div class="stat-cell"><div class="num">' + avg(0) + ' / 5</div><div class="lbl">average first-try understanding self-rating</div></div></div>';
+    const xp = totalXP(), lv = levelInfo(xp), streak = currentStreak(), longest = longestStreak();
+    html += '<div class="card" style="padding:20px; margin-top:16px"><div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap"><h3 style="font-size:16px; font-weight:800">Your score</h3>' +
+      '<span class="mono" style="font-size:22px; font-weight:600; color:var(--teal)">' + xp + ' XP</span><span class="tag">Level ' + lv.num + " · " + lv.cur.name + "</span></div>" +
+      '<div class="level-bar"><span style="width:' + (lv.next ? Math.min(100, (xp - lv.cur.at) / (lv.next.at - lv.cur.at) * 100) : 100) + '%"></span></div>' +
+      '<p class="small muted" style="margin-top:8px">' + (lv.next ? (lv.next.at - xp) + " XP to Level " + (lv.num + 1) + " · " + lv.next.name + ". " : "Top level reached. ") +
+      "100 XP for every finished lesson, +30 for completing the self-rating — whatever honest numbers you gave. Points reward finishing the loop and coming back tomorrow, never high ratings: inflating a rating would only cheat your own feedback.</p></div>";
+    const weeks = weeksData();
+    const wkRanked = Object.keys(weeks).sort((a, b) => weeks[b].xp - weeks[a].xp || (a < b ? 1 : -1));
+    const thisWeekKey = weekKeyOf(todayStr());
+    html += '<div class="card" style="padding:20px; margin-top:16px"><h3 style="font-size:16px; font-weight:800">Leaderboard — you vs you</h3>' +
+      '<p class="small muted" style="margin-top:4px">This prototype has no other players, so the race is against your own past weeks. That is deliberate: the research review named motivation and retention design — streaks, visible progress, a score to beat — as the fix for the coursebook\'s best-known failure, people not finishing it.</p>' +
+      (wkRanked.length ? wkRanked.map((k, i) => '<div class="lb-row"><span class="lb-rank">' + (i + 1) + '</span><span class="lb-main"><b style="font-size:14.5px">' + weekLabel(k) + "</b>" +
+        (k === thisWeekKey ? ' <span class="tag">Current</span>' : "") + (i === 0 ? ' <span class="tag amber">Personal best</span>' : "") +
+        '<span class="small muted" style="display:block">' + weeks[k].lessons + " lessons · " + weeks[k].days + " practice days" + (weeks[k].days >= 5 ? " · full-week bonus +150 XP" : "") + '</span></span><span class="lb-xp">' + weeks[k].xp + " XP</span></div>").join("")
+        : '<p class="small muted" style="margin-top:10px">No scored weeks yet — finish a lesson and this week takes the #1 spot by default.</p>') +
+      '<div class="priority-list" style="margin-top:8px">' +
+      [["Current streak", streak + (streak === 1 ? " day" : " days")], ["Longest streak", longest + (longest === 1 ? " day" : " days")], ["Practice days, all time", state.practiceDays.length], ["Badges unlocked", unlockedBadges().length + " of " + BADGES.length]].map(([l, v]) =>
+        '<div style="display:flex; gap:14px; align-items:center"><span style="flex:1; font-weight:600; font-size:14.5px">' + l + '</span><span class="mono" style="font-weight:600">' + v + "</span></div>").join("") + "</div></div>";
+    const unlocked = unlockedBadges();
+    html += '<div class="section-head"><h2>Badges</h2><p>' + unlocked.length + " of " + BADGES.length + ' unlocked. Badges mark the behaviours the research says matter: finish the loop, rate honestly, come back tomorrow.</p></div>' +
+      '<div class="badge-grid">' + BADGES.map(b => { const has = unlocked.some(u => u.id === b.id); return '<div class="badge' + (has ? "" : " locked") + '"><div class="b-name">' + (has ? "★ " : "") + b.name + '</div><div class="b-desc">' + b.desc + "</div></div>"; }).join("") + "</div>";
+    html += '<div class="card" style="padding:20px; margin-top:16px"><h3 style="font-size:16px; font-weight:800">Your self-rating trend</h3>' +
+      '<div class="priority-list">' +
+      [["Understood first try", avg(0)], ["Focus word clear", avg(1)], ["Pausing between ideas", avg(2)]].map(([lbl, v]) =>
+        '<div style="display:flex; align-items:center; gap:14px"><span style="flex:1; font-weight:600; font-size:14.5px">' + lbl + '</span>' +
+        '<span style="width:130px; height:9px; background:var(--bg-sink); border-radius:99px; overflow:hidden"><span style="display:block; height:100%; width:' + (v === "—" ? 0 : v / 5 * 100) + '%; background:var(--teal)"></span></span>' +
+        '<span class="mono" style="font-weight:600">' + v + "</span></div>").join("") + "</div>" +
+      '<p class="small muted" style="margin-top:12px">Self-rating is the feedback loop in this prototype — honest 3s improve faster than kind 5s. Automated prosody feedback is the planned next layer, and the research backs explicit correction over hints.</p></div>';
+    if (done) {
+      html += '<div class="section-head"><h2>Completed lessons</h2></div><div class="card" style="margin-top:12px">' +
+        PLAYABLE_ORDER.filter(id => state.done[id]).map(id => {
+          const loc = lessonPathRow(id), r = state.ratings[id];
+          return '<div class="lesson-row" style="cursor:default"><span class="lesson-dot" style="background:var(--teal); border-color:var(--teal); color:#fff">✓</span>' +
+            '<span><span class="lr-title">' + LESSONS[id].title + '</span><span class="lr-sub" style="display:block">Phase ' + loc.phase.n + " · " + loc.phase.name + "</span></span>" +
+            '<span class="lr-right">' + (r ? '<span class="tag plain">★ ' + (r.reduce((a, b) => a + b, 0) / 3).toFixed(1) + "</span>" : '<span class="tag plain">Done</span>') + "</span></div>";
+        }).join("") + "</div>";
+    } else {
+      html += '<div class="card" style="padding:20px; margin-top:16px"><b>No lessons completed yet.</b><p class="small muted" style="margin-top:4px">Your baseline is recorded. Start with “Stress is length, not tone” — ten minutes.</p>' +
+        '<button class="btn btn-primary" style="margin-top:14px" onclick="openLesson(\'p0-2\')">Start Lesson 2</button></div>';
+    }
+    html += '<div class="card" style="padding:20px; margin-top:16px"><h3 style="font-size:16px; font-weight:800">Before / after</h3>' +
+      '<p class="small muted" style="margin-top:4px">Your day-one baseline is on the Today tab. The final lesson (Phase 4) re-records the same three sentences — the comparison is the program\'s real report card.</p></div>';
+    html += '<div class="card" style="padding:20px; margin-top:16px"><h3 style="font-size:16px; font-weight:800">Save &amp; restore your progress</h3>' +
+      '<p class="small muted" style="margin-top:4px">This prototype has no account and no cloud save — the honest limit of a no-sign-up build. Instead, everything packs into one progress code: lessons, ratings, practice days, streak, score and your plan. Copy it somewhere safe (your Notes app is perfect), then paste it back here — or on the welcome screen — any time to pick up exactly where you left off. Recordings are not in the code; they live in the session only.</p>' +
+      '<textarea class="code-box" id="save-code" readonly rows="3" style="margin-top:12px">' + encodeSave() + "</textarea>" +
+      '<div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap"><button class="btn btn-primary" id="save-copy">Copy my progress code</button>' +
+      '<button class="btn btn-ghost" id="save-refresh">Refresh code</button></div>' +
+      '<p style="font-weight:700; font-size:15px; margin-top:20px">Restore from a code</p>' +
+      '<textarea class="code-box" id="restore-code" rows="3" placeholder="Paste a progress code here…" style="margin-top:8px"></textarea>' +
+      '<div style="display:flex; gap:10px; margin-top:10px; align-items:center; flex-wrap:wrap"><button class="btn btn-ghost" id="restore-btn">Restore progress</button><span class="small" id="restore-msg" role="status"></span></div></div>';
+    $("#progress-body").innerHTML = html;
+    const cp = $("#save-copy");
+    if (cp) cp.addEventListener("click", async () => {
+      const ta = $("#save-code"); ta.select();
+      try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied ✓"; }
+      catch (e) { cp.textContent = "Code selected — copy it now"; }
+      setTimeout(() => { cp.textContent = "Copy my progress code"; }, 2500);
+    });
+    const rf = $("#save-refresh");
+    if (rf) rf.addEventListener("click", () => { $("#save-code").value = encodeSave(); });
+    const rb = $("#restore-btn");
+    if (rb) rb.addEventListener("click", () => {
+      const err = applySaveCode($("#restore-code").value);
+      const m = $("#restore-msg");
+      m.textContent = err || "Progress restored — welcome back.";
+      m.style.color = err ? "var(--coral)" : "var(--good)";
+    });
+  }
+
+  /* ============ SHEET (locked lesson preview) ============ */
+  function openSheet(phase, row) {
+    $("#sheet").innerHTML = '<span class="tag plain">Phase ' + phase.n + " · Full program</span>" +
+      "<h3 style='margin-top:12px'>" + row.t + "</h3>" +
+      '<p class="muted" style="margin-top:8px">' + row.sub + ".</p>" +
+      '<p class="small muted" style="margin-top:10px">This lesson is part of the full 81-lesson program. The prototype makes ' + PLAYABLE_ORDER.length + ' lessons fully playable — including every diagnostic and the core of each phase — so the method can be judged end to end.</p>' +
+      '<div style="margin-top:18px; display:flex; gap:10px"><button class="btn btn-primary" id="sheet-close">Got it</button></div>';
+    $("#sheet-backdrop").classList.add("open"); $("#sheet").classList.add("open");
+    $("#sheet-close").addEventListener("click", closeSheet);
+  }
+  function openRestoreSheet() {
+    $("#sheet").innerHTML = '<span class="tag plain">Welcome back</span>' +
+      "<h3 style='margin-top:12px'>Restore your progress</h3>" +
+      '<p class="muted" style="margin-top:8px">Paste the progress code you saved from the Progress tab. Your lessons, ratings, streak, score and plan come back exactly as they were. Recordings are not part of the code — they live in the session only.</p>' +
+      '<textarea class="code-box" id="sheet-restore-code" rows="4" placeholder="AIT1.…" style="margin-top:14px"></textarea>' +
+      '<p class="small" id="sheet-restore-msg" role="status" style="margin-top:8px"></p>' +
+      '<div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap"><button class="btn btn-primary" id="sheet-restore-btn">Restore progress</button><button class="btn btn-ghost" id="sheet-close">Cancel</button></div>';
+    $("#sheet-backdrop").classList.add("open"); $("#sheet").classList.add("open");
+    $("#sheet-close").addEventListener("click", closeSheet);
+    $("#sheet-restore-btn").addEventListener("click", () => {
+      const err = applySaveCode($("#sheet-restore-code").value);
+      if (err) { const m = $("#sheet-restore-msg"); m.textContent = err; m.style.color = "var(--coral)"; }
+      else closeSheet();
+    });
+  }
+  function closeSheet() { $("#sheet-backdrop").classList.remove("open"); $("#sheet").classList.remove("open"); }
+  $("#sheet-backdrop").addEventListener("click", closeSheet);
+
+  /* ============ LESSON PLAYER ============ */
+  let P = null;
+  function openLesson(id) {
+    const L = LESSONS[id]; if (!L) return;
+    const steps = L.type === "baseline"
+      ? ["learn", "record3"].concat(id === "p0-1" ? ["check"] : []).concat(["done"])
+      : ["learn", "listen", "record"].concat(L.work ? ["work"] : []).concat(["rate", "done"]);
+    P = { id, L, steps, idx: 0, rateSel: [0, 0, 0], recUrl: null, emailDone: false, prevBadges: unlockedBadges().map(b => b.id) };
+    $("#player").classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderStep();
+  }
+  function closePlayer() {
+    $("#player").classList.remove("open");
+    document.body.style.overflow = "";
+    resetPlayBtn(); audioEl.pause();
+    if (state.onboarded) { renderToday(); if (state.tab === "path") renderPath(); if (state.tab === "progress") renderProgress(); }
+  }
+  const STEP_LABELS = { learn: "Learn · 2 min", listen: "Listen & shadow · 3 min", record: "Record & compare · 3 min", work: "Say it at work · 2 min", rate: "Self-rate · 1 min", record3: "Record · compare by ear", check: "Self-check", done: "Complete" };
+  function renderStep() {
+    const step = P.steps[P.idx], L = P.L;
+    if (step === "done") markDone(P.id);
+    const dots = P.steps.map((s, i) => '<i class="' + (i < P.idx || step === "done" ? "done" : i === P.idx ? "on" : "") + '"></i>').join("");
+    let content = "";
+    if (step === "learn") content = stepLearn(L);
+    if (step === "listen") content = stepListen(L);
+    if (step === "record") content = stepRecord(L);
+    if (step === "work") content = stepWork(L);
+    if (step === "rate") content = stepRate(L);
+    if (step === "record3") content = stepRecord3(L);
+    if (step === "check") content = stepCheck(L);
+    if (step === "done") content = stepDone(L);
+    const isDone = step === "done";
+    const canNext = step !== "rate" || P.rateSel.every(v => v > 0);
+    $("#player-inner").innerHTML =
+      '<div class="player-top"><button class="player-close" id="p-close" aria-label="Close lesson">✕</button>' +
+      '<div class="step-dots">' + dots + "</div>" +
+      '<span class="mono" style="font-size:12px; color:var(--ink-3)">' + L.mins + " min</span></div>" +
+      '<div class="player" style="margin-top:6px"><div class="player-step-label">' + (STEP_LABELS[step] || step) + " · " + L.title + "</div>" + content + "</div>" +
+      '<div class="player-foot">' +
+      (P.idx > 0 && !isDone ? '<button class="btn btn-ghost" id="p-back">Back</button>' : "") +
+      '<span class="spacer"></span>' +
+      (isDone ? '<button class="btn btn-primary" id="p-finish">Back to Today</button>'
+              : '<button class="btn btn-primary" id="p-next"' + (canNext ? "" : " disabled") + ">" + (step === "rate" ? "Finish lesson" : step === "record3" && P.L.final ? "Finish — compare complete" : "Continue") + "</button>") +
+      "</div>";
+    const inner = $("#player-inner");
+    bindPlayButtons(inner);
+    $("#p-close").addEventListener("click", closePlayer);
+    const back = $("#p-back"); if (back) back.addEventListener("click", () => { P.idx--; renderStep(); });
+    const fin = $("#p-finish"); if (fin) fin.addEventListener("click", closePlayer);
+    const next = $("#p-next");
+    if (next) next.addEventListener("click", () => {
+      if (step === "rate") state.ratings[P.id] = P.rateSel.slice();
+      if (step === "check") state.priorities = computePriorities();
+      P.idx++; renderStep();
+      $("#player").scrollTo(0, 0);
+    });
+    if (step === "listen") bindPlayButtons(inner);
+    if (step === "record") setupRecorder($('[data-recorder="lesson-rec"]', inner), { modelClip: recordTarget(L).clip, onDone: url => { P.recUrl = url; } });
+    if (step === "record3") BASELINE.forEach((b, i) => {
+      const store = P.L.final ? state.recordings.final : state.recordings.baseline;
+      setupRecorder($('[data-recorder="p-base-' + i + '"]', inner), { modelClip: b.clip, onDone: url => { if (url) store[b.clip] = url; } });
+    });
+    if (step === "rate") $$("[data-rate]").forEach(b => b.addEventListener("click", () => {
+      const [qi, v] = b.getAttribute("data-rate").split(":").map(Number);
+      P.rateSel[qi] = v;
+      $$('[data-rate^="' + qi + ':"]', inner).forEach(x => x.setAttribute("aria-pressed", x === b));
+      const nx = $("#p-next"); if (nx) nx.disabled = !P.rateSel.every(x => x > 0);
+    }));
+    if (step === "check") $$("[data-check]", inner).forEach(cb => cb.addEventListener("change", () => {
+      cb.checked ? state.ob.checks.add(cb.getAttribute("data-check")) : state.ob.checks.delete(cb.getAttribute("data-check"));
+    }));
+    if (step === "done") {
+      const nxId = PLAYABLE_ORDER[PLAYABLE_ORDER.indexOf(P.id) + 1];
+      const nb = $("#done-next");
+      if (nb && nxId) nb.addEventListener("click", () => openLesson(nxId));
+      const eb = $("#email-send");
+      if (eb) eb.addEventListener("click", sendPlanEmail);
+    }
+    $("#player").scrollTo(0, 0);
+  }
+  function figBlock(L) {
+    if (!L.fig) return "";
+    return '<figure class="card pitch-fig" style="color:var(--teal); margin:16px 0 0">' + figSVG(L.fig) +
+      (L.figCaption ? "<figcaption>" + L.figCaption + "</figcaption>" : "") + "</figure>";
+  }
+  function stepLearn(L) {
+    return "<h2>" + (L.conceptTitle || L.title) + "</h2><div class='player-body'>" +
+      L.concept.map(p => "<p>" + p + "</p>").join("") + "</div>" + figBlock(L) +
+      (L.rule ? '<div class="rule-box"><div class="rb-label">The rule</div><div class="rb-text">' + L.rule + "</div></div>" : "");
+  }
+  function stepListen(L) {
+    return "<h2>Listen, then shadow</h2><div class='player-body'><p>Play each model sentence. Listen once for the shape, then shadow it — speak along, half a beat behind the model, copying the rhythm rather than the sounds.</p></div>" +
+      L.listen.map(s => sentenceCard(s)).join("") +
+      (L.shadow ? '<div class="shadow-tip"><span style="font-size:18px">◉</span><span>' + L.shadow + "</span></div>" : "");
+  }
+  function recordTarget(L) {
+    if (L.work) return { clip: L.work.clip, text: L.work.text };
+    return { clip: L.listen[0].clip, text: L.listen[0].html.replace(/<[^>]+>/g, "") };
+  }
+  function stepRecord(L) {
+    const t = recordTarget(L);
+    return "<h2>Record &amp; compare</h2><div class='player-body'><p>Say the sentence below, then play <b>Model</b> and <b>Your take</b> back to back. Compare the shape — where the stretch is, where the pauses fall — not whether you “sound native”.</p></div>" +
+      '<div class="card sentence-card"><p class="sentence-text">' + t.text + "</p></div>" +
+      '<div style="margin-top:14px">' + recorderHTML("lesson-rec") + "</div>" +
+      '<p class="small muted" style="margin-top:12px">Not happy with the take? Record again — the newest one replaces it. Two or three takes is normal.</p>';
+  }
+  function stepWork(L) {
+    const w = L.work;
+    return "<h2>Say it at work</h2><div class='player-body'><p>Same accent skill, real workplace sentence. This is the transfer step — the research is clear that drills alone don't change spontaneous speech, so every lesson ends by using the skill on a sentence from your actual job.</p></div>" +
+      (w.framework ? '<div class="card framework"><span class="tag">' + w.framework + "</span>" +
+        '<div class="fw-steps">' + w.steps.map(([k, d]) => '<div class="fw-step"><span class="fw-k">' + k + '</span><span class="small">' + d + "</span></div>").join("") + "</div></div>" : "") +
+      sentenceCard({ clip: w.clip, voice: w.voice, html: w.text, note: w.note }) +
+      '<div class="shadow-tip"><span style="font-size:18px">◉</span><span>Shadow it twice now — and once more tomorrow morning before standup. Spaced repetition is what moves it into your real speech.</span></div>';
+  }
+  function stepRate(L) {
+    const qs = L.rateQs || DEFAULT_RATE_QS;
+    return "<h2>Rate this recording</h2><div class='player-body'><p>Answer for the take you just made — not for your English in general.</p></div>" +
+      qs.map((item, qi) => '<div class="rate-group"><div class="rg-q">' + item.q + '</div><div class="rg-hint">' + item.hint + '</div>' +
+        '<div class="rate-btns">' + [1, 2, 3, 4, 5].map(v => '<button class="rate-btn" data-rate="' + qi + ":" + v + '" aria-pressed="' + (P.rateSel[qi] === v) + '">' + v + "</button>").join("") + "</div></div>").join("");
+  }
+  function stepRecord3(L) {
+    const store = L.final ? state.recordings.final : state.recordings.baseline;
+    const before = state.recordings.baseline;
+    return "<h2>" + (L.final ? "Re-record the same three sentences" : "Record the three sentences") + "</h2>" +
+      "<div class='player-body'><p>Listen to the model, record yourself, compare by ear." + (L.final ? " Your day-one takes are kept beside each sentence — play <b>Day one</b> and <b>Today</b> back to back." : "") + "</p></div>" +
+      BASELINE.map((b, i) =>
+        '<div class="card sentence-card"><p class="sentence-text">' + b.text + '</p>' +
+        '<p class="small muted" style="margin-top:4px">' + b.probes + "</p>" +
+        '<div class="audio-row"><button class="play-btn" data-play="' + AUDIO(b.clip) + '" aria-label="Play model">' + PLAY_SVG + "</button>" + waveHTML(false) +
+        '<span class="voice-note">' + b.voice + "</span>" +
+        (L.final && before[b.clip] ? '<button class="ab-btn" style="min-height:44px" data-before="' + b.clip + '">▶ Day one</button>' : "") + "</div>" +
+        '<div style="margin-top:14px">' + recorderHTML("p-base-" + i) + "</div></div>").join("");
+  }
+  function stepCheck(L) {
+    return "<h2>What did you notice in your own voice?</h2><div class='player-body'><p>Tick anything you heard in your baseline recordings. This sets the order of your personal priority list — biggest intelligibility problem first, following the Vietnamese learner research.</p></div>" +
+      '<div class="check-list">' + CHECKS.map(c =>
+        '<label class="check-item"><input type="checkbox" data-check="' + c.id + '"' + (state.ob.checks.has(c.id) ? " checked" : "") + '><span><span class="ci-title">' + c.title + '</span><span class="ci-desc" style="display:block">' + c.desc + "</span></span></label>").join("") + "</div>";
+  }
+  function stepDone(L) {
+    const r = state.ratings[P.id];
+    const nxId = PLAYABLE_ORDER[PLAYABLE_ORDER.indexOf(P.id) + 1];
+    const showEmail = !state.emailShown;
+    if (showEmail) state.emailShown = true;
+    let html = '<div class="done-hero"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="var(--teal-soft)"/><path d="M22 37.5 32 47 51 27" stroke="var(--teal)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<div class="big">Lesson complete</div>' +
+      '<p class="muted" style="margin-top:6px">' + L.title + " · " + L.mins + " minutes banked · " + doneCount() + " of " + PLAYABLE_ORDER.length + " prototype lessons done</p></div>";
+    const earned = lessonXP(P.id), streakNow = currentStreak();
+    html += '<div style="text-align:center"><span class="xp-pill">+' + earned + " XP · " + totalXP() + " total</span>" +
+      (streakNow > 1 ? '<span class="xp-pill" style="margin-left:8px">' + streakNow + "-day streak</span>" : "") + "</div>";
+    const newBadges = unlockedBadges().filter(b => !(P.prevBadges || []).includes(b.id));
+    if (newBadges.length) html += '<div class="card" style="padding:16px 18px; margin-top:14px"><b>New badge' + (newBadges.length > 1 ? "s" : "") + ' unlocked</b>' +
+      newBadges.map(b => '<p class="small" style="margin-top:6px"><b>★ ' + b.name + "</b> — " + b.desc + "</p>").join("") + "</div>";
+    if (r) html += '<div class="card" style="padding:16px 18px; margin-top:18px"><b>Your self-rating</b><p class="small muted" style="margin-top:4px">Understood first try: <b>' + r[0] + "/5</b> · Focus word: <b>" + r[1] + "/5</b> · Pausing: <b>" + r[2] + "/5</b></p></div>";
+    if (L.rule) html += '<div class="rule-box"><div class="rb-label">Take this rule into your next meeting</div><div class="rb-text">' + L.rule + "</div></div>";
+    if (showEmail) html += '<div class="card email-card"><span class="tag amber">Optional · once only</span>' +
+      '<h3 style="font-size:17px; font-weight:800; margin-top:10px">Want your plan by email?</h3>' +
+      '<p class="small muted" style="margin-top:4px">No account, no list, no marketing. This opens your own mail app with your priorities and next lesson, addressed to you — send it or bin it.</p>' +
+      '<div class="email-row"><input type="email" id="email-input" placeholder="you@example.com" autocomplete="email" />' +
+      '<button class="btn btn-primary" id="email-send">Email me my plan</button></div></div>';
+    if (nxId) html += '<div style="margin-top:22px"><button class="btn btn-ghost btn-block" id="done-next">Next lesson: ' + LESSONS[nxId].title + "</button></div>";
+    return html;
+  }
+  function sendPlanEmail() {
+    const addr = ($("#email-input") || {}).value || "";
+    if (!addr || !addr.includes("@")) { $("#email-input").focus(); return; }
+    const nx = nextLessonId();
+    const body = ["My Accent & Intonation Trainer plan", "",
+      "My priorities, in order:"].concat(state.priorities.map((p, i) => (i + 1) + ". " + p.title))
+      .concat(["", "Next lesson: " + (nx ? LESSONS[nx].title : "—"),
+        "Pace: five 10-minute sessions a week · 81 lessons · about 16 weeks",
+        "Goal: clear and confident — understood the first time."]).join("\n");
+    const a = document.createElement("a");
+    a.href = "mailto:" + encodeURIComponent(addr) + "?subject=" + encodeURIComponent("My accent & intonation plan") + "&body=" + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ============ INIT ============ */
+  renderOb();
+  </script>
+</body>
+</html>
