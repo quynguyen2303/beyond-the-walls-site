@@ -164,6 +164,8 @@
       @media (prefers-color-scheme: dark) { .play-btn { color: #0b1512; } }
       .play-btn svg { width: 22px; height: 22px; }
       .play-btn.playing { background: var(--amber); }
+      .play-btn.paused { background: var(--amber-soft); color: var(--teal-deep); box-shadow: inset 0 0 0 2px var(--amber); }
+      .ab-btn.paused { border-color: var(--amber); background: var(--amber-soft); }
       .voice-note { font-size: 13px; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
       .wave { display: flex; align-items: center; gap: 2.5px; height: 30px; flex: 1; min-width: 90px; }
       .wave i { flex: 1; background: var(--line); border-radius: 2px; min-height: 4px; }
@@ -445,11 +447,17 @@
       <!-- PATH -->
       <section id="view-path" class="view hidden">
         <div class="app-head">
-          <div class="date-line">The full program</div>
-          <h1>81 lessons, five phases</h1>
+          <div style="display:flex; align-items:flex-start; gap:12px">
+            <div style="flex:1">
+              <div class="date-line">The full program</div>
+              <h1>81 lessons, five phases</h1>
+            </div>
+            <button class="player-close" id="path-close-x" aria-label="Close the full program view">✕</button>
+          </div>
           <p class="muted" style="margin-top:6px; max-width:44em">Intonation first, then linking, then the sounds that matter most for Vietnamese speakers — the order the research supports. Communication skills are woven in from week 2, each paired with the accent lesson it belongs with. Lessons marked <b>Play</b> are fully playable in this prototype — 19 of them. A few curriculum items share one of those sessions and are marked <b>Same session</b>.</p>
         </div>
         <div id="path-list"></div>
+        <div style="margin-top:22px"><button class="btn btn-primary btn-block" id="path-gotit">Got it</button></div>
         <footer class="proto">Curriculum adapted from the concepts of <i>American Accent Training</i> (Ann Cook, Barron's) — re-weighted for Vietnamese speakers. No book text, exercises, or audio are used.</footer>
       </section>
 
@@ -1042,9 +1050,22 @@
     return '<div class="wave' + (live ? " live" : "") + '" aria-hidden="true">' + WAVE_H.map(h => '<i style="height:' + h + 'px"></i>').join("") + "</div>";
   }
 
-  /* single shared audio element: only one clip plays at a time */
+  /* single shared audio element: only one clip plays at a time.
+     Play/pause is an explicit state machine, NOT keyed off audioEl.paused:
+     the old toggle tested `!audioEl.paused`, which is still true while a
+     play() is loading/pending, so a mid-load tap fell through to the
+     restart path; and the restart path unconditionally reassigned
+     audioEl.src, which resets currentTime to 0 — so even a pause that did
+     register was followed by a "resume" that replayed from the start.
+     A global 'pause' listener also destroyed the button state on any
+     pause, so the app could never represent "paused on this clip".
+     Now: playingBtn = clip playing, pausedBtn = clip paused mid-way
+     (position kept in audioEl), currentClipSrc = src loaded in audioEl.
+     Resume calls play() only — it never touches src. */
   const audioEl = new Audio();
   let playingBtn = null;
+  let pausedBtn = null;
+  let currentClipSrc = null;
   let audioErrTimer = null;
   function showAudioError(msg) {
     const el = $("#audio-error"); if (!el) return;
@@ -1062,17 +1083,44 @@
       const w = waveOf(playingBtn); if (w) w.classList.remove("live");
       playingBtn.classList.remove("playing"); playingBtn.innerHTML = PLAY_SVG; playingBtn = null;
     }
+    if (pausedBtn) {
+      const w = waveOf(pausedBtn); if (w) w.classList.remove("live");
+      pausedBtn.classList.remove("paused"); pausedBtn.innerHTML = PLAY_SVG; pausedBtn = null;
+    }
+    currentClipSrc = null;
+  }
+  function startPlay(btn) {
+    const p = audioEl.play();
+    if (p && p.catch) p.catch(err => {
+      if (err && err.name === "AbortError") return; /* interrupted by a pause or a switch — not a failure */
+      if (playingBtn === btn) { resetPlayBtn(); showAudioError(); }
+    });
   }
   audioEl.addEventListener("ended", resetPlayBtn);
-  audioEl.addEventListener("pause", () => { if (playingBtn && audioEl.paused) resetPlayBtn(); });
-  audioEl.addEventListener("error", () => { if (playingBtn) { resetPlayBtn(); showAudioError(); } });
+  audioEl.addEventListener("error", () => { if (playingBtn || pausedBtn) { resetPlayBtn(); showAudioError(); } });
   function playClip(src, btn) {
-    if (playingBtn === btn && !audioEl.paused) { audioEl.pause(); resetPlayBtn(); return; }
+    /* Resume: same button, same clip, paused mid-clip — play() only, src untouched, position kept. */
+    if (btn && pausedBtn === btn && currentClipSrc === src && audioEl.paused && !audioEl.ended) {
+      pausedBtn = null; playingBtn = btn;
+      btn.classList.remove("paused"); btn.classList.add("playing"); btn.innerHTML = PAUSE_SVG;
+      const w = waveOf(btn); if (w) w.classList.add("live");
+      startPlay(btn);
+      return;
+    }
+    /* Pause: this button's clip is the active one — pause it and keep the position and the button. */
+    if (btn && playingBtn === btn && currentClipSrc === src) {
+      audioEl.pause();
+      playingBtn = null; pausedBtn = btn;
+      btn.classList.remove("playing"); btn.classList.add("paused"); btn.innerHTML = PLAY_SVG;
+      const w = waveOf(btn); if (w) w.classList.remove("live");
+      return;
+    }
+    /* Fresh start (new clip, or a clip that already ended): load and play from the beginning. */
     resetPlayBtn();
+    currentClipSrc = src;
     audioEl.src = src;
     if (btn) { btn.classList.add("playing"); btn.innerHTML = PAUSE_SVG; playingBtn = btn; const w = waveOf(btn); if (w) w.classList.add("live"); }
-    const p = audioEl.play();
-    if (p && p.catch) p.catch(() => { resetPlayBtn(); showAudioError(); });
+    startPlay(btn);
   }
   function bindPlayButtons(root) {
     $$("[data-play]", root).forEach(b => b.addEventListener("click", () => playClip(b.getAttribute("data-play"), b)));
@@ -1594,7 +1642,9 @@
   }
 
   /* ============ APP VIEWS ============ */
+  let prevTab = "today";
   function showTab(tab) {
+    if (state.tab && state.tab !== tab) prevTab = state.tab;
     state.tab = tab;
     $$(".tab").forEach(t => t.setAttribute("aria-selected", t.getAttribute("data-tab") === tab));
     ["today", "path", "progress", "why"].forEach(v => $("#view-" + v).classList.toggle("hidden", v !== tab));
@@ -1604,6 +1654,12 @@
     window.scrollTo(0, 0);
   }
   $$(".tab").forEach(t => t.addEventListener("click", () => showTab(t.getAttribute("data-tab"))));
+  /* The full-program (Path) view is a view users open to look something up —
+     it always carries its own way out: the × at the top and the "Got it"
+     button at the bottom both return to the tab the user came from. */
+  function closePathView() { showTab(prevTab && prevTab !== "path" ? prevTab : "today"); }
+  const pathX = $("#path-close-x"); if (pathX) pathX.addEventListener("click", closePathView);
+  const pathGotIt = $("#path-gotit"); if (pathGotIt) pathGotIt.addEventListener("click", closePathView);
 
   function renderToday() {
     const d = new Date();
@@ -1776,16 +1832,19 @@
 
   /* ============ SHEET (locked lesson preview) ============ */
   function openSheet(phase, row) {
-    $("#sheet").innerHTML = '<span class="tag plain">Phase ' + phase.n + " · Full program</span>" +
+    $("#sheet").innerHTML = '<div style="display:flex; align-items:center; gap:12px"><span class="tag plain">Phase ' + phase.n + " · Full program</span>" +
+      '<span style="flex:1"></span><button class="player-close" id="sheet-x" aria-label="Close">✕</button></div>' +
       "<h3 style='margin-top:12px'>" + row.t + "</h3>" +
       '<p class="muted" style="margin-top:8px">' + row.sub + ".</p>" +
       '<p class="small muted" style="margin-top:10px">This lesson is part of the full 81-lesson program. The prototype makes ' + PLAYABLE_ORDER.length + ' lessons fully playable — including every diagnostic and the core of each phase — so the method can be judged end to end.</p>' +
       '<div style="margin-top:18px; display:flex; gap:10px"><button class="btn btn-primary" id="sheet-close">Got it</button></div>';
     $("#sheet-backdrop").classList.add("open"); $("#sheet").classList.add("open");
     $("#sheet-close").addEventListener("click", closeSheet);
+    $("#sheet-x").addEventListener("click", closeSheet);
   }
   function openRestoreSheet() {
-    $("#sheet").innerHTML = '<span class="tag plain">Welcome back</span>' +
+    $("#sheet").innerHTML = '<div style="display:flex; align-items:center; gap:12px"><span class="tag plain">Welcome back</span>' +
+      '<span style="flex:1"></span><button class="player-close" id="sheet-x" aria-label="Close">✕</button></div>' +
       "<h3 style='margin-top:12px'>Restore your progress</h3>" +
       '<p class="muted" style="margin-top:8px">Paste the progress code you saved from the Progress tab. Your lessons, ratings, streak, score and plan come back exactly as they were. Recordings are not part of the code — they live in the session only.</p>' +
       '<textarea class="code-box" id="sheet-restore-code" rows="4" placeholder="AIT1.…" style="margin-top:14px"></textarea>' +
@@ -1793,6 +1852,7 @@
       '<div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap"><button class="btn btn-primary" id="sheet-restore-btn">Restore progress</button><button class="btn btn-ghost" id="sheet-close">Cancel</button></div>';
     $("#sheet-backdrop").classList.add("open"); $("#sheet").classList.add("open");
     $("#sheet-close").addEventListener("click", closeSheet);
+    $("#sheet-x").addEventListener("click", closeSheet);
     $("#sheet-restore-btn").addEventListener("click", () => {
       const err = applySaveCode($("#sheet-restore-code").value);
       if (err) { const m = $("#sheet-restore-msg"); m.textContent = err; m.style.color = "var(--coral)"; }
@@ -1801,6 +1861,17 @@
   }
   function closeSheet() { $("#sheet-backdrop").classList.remove("open"); $("#sheet").classList.remove("open"); }
   $("#sheet-backdrop").addEventListener("click", closeSheet);
+  /* Escape is a close control everywhere a close exists: the sheet first,
+     then the lesson player, then the full-program (Path) view back to the
+     previous tab. The sheet's open state is DOM-only and is never saved —
+     and init calls closeSheet() — so a reload can never land the user back
+     inside the modal or the full-program view. */
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if ($("#sheet").classList.contains("open")) { closeSheet(); return; }
+    if ($("#player").classList.contains("open")) { closePlayer(); return; }
+    if (state.onboarded && state.tab === "path") closePathView();
+  });
 
   /* ============ LESSON PLAYER ============ */
   let P = null;
@@ -1992,6 +2063,7 @@
 
   /* ============ INIT ============ */
   loadState();
+  closeSheet(); /* a fresh open never starts inside the sheet or any overlay — Today (or onboarding) only */
   if (state.onboarded) {
     $("#onboarding").style.display = "none";
     $("#app").style.display = "block";
