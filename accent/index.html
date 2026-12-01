@@ -429,12 +429,12 @@
             </div>
             <div class="card mini-card">
               <h3>Your priorities</h3>
-              <p class="small muted" style="margin-top:4px">From your baseline recording — the order follows the research on Vietnamese speakers, biggest problem first.</p>
+              <p class="small muted" style="margin-top:4px">From your setup answers and self-check — the order follows the research on Vietnamese speakers, biggest problem first.</p>
               <div id="today-priorities" style="margin-top:10px"></div>
             </div>
             <div class="card mini-card">
               <h3>Your baseline</h3>
-              <p class="small muted" style="margin-top:4px">The three sentences you recorded at the start. Re-record them in the final lesson and compare by ear.</p>
+              <p class="small muted" style="margin-top:4px">The three probe sentences from Lesson 1 — endings, /tr/ and contrast stress. The final lesson re-records the same three so you can compare by ear.</p>
               <div id="today-baseline"></div>
             </div>
           </div>
@@ -631,7 +631,10 @@
         { clip: "s02a", voice: "Model · Voice 2", html: "I need the final numbers by <span class='focus'>Friday</span>.", note: "“Friday” is the longest word here. Hear how “by” nearly vanishes in front of it." },
         { clip: "s02b", voice: "Model · Voice 1", html: "The important thing is the <span class='focus'>deadline</span>, not the budget.", note: "Two content words, one winner: “deadline” stretches, “budget” stays small because it's the contrast that already landed." }
       ],
-      shadow: "Play each sentence, then say it right after the model — same rhythm, like an echo. Exaggerate the long word at first." },
+      shadow: "Play each sentence, then say it right after the model — same rhythm, like an echo. Exaggerate the long word at first.",
+      work: { title: "Say it in a status update", clip: "s02b", voice: "Model · Voice 1",
+        text: "The important thing is the deadline, not the budget.",
+        note: "The sentence you just recorded, doing its real job. In an actual update the contrast carries your priority: stretch “deadline”, keep “budget” small, and nobody misreads what matters." } },
 
     "p0-3": { title: "The staircase in two minutes", mins: 10, fig: "staircase",
       figCaption: "A statement is a staircase: start high, step down word by word, land at the bottom — then a new staircase for a new idea.",
@@ -643,7 +646,10 @@
         { clip: "s03a", voice: "Model · Voice 1", html: "We <span class='focus'>fixed</span> the bug, <span class='focus'>tested</span> the fix, and <span class='focus'>shipped</span> it this morning.", note: "Three steps down: fixed → tested → shipped. The voice resets slightly at each comma, then keeps descending." },
         { clip: "s03b", voice: "Model · Voice 2", html: "<span class='focus'>First</span>, open the ticket. <span class='focus'>Then</span>, check the logs.", note: "Two short staircases. Each instruction starts back at the top." }
       ],
-      shadow: "Trace the staircase in the air with your hand as you shadow — hand steps down as the sentence goes." },
+      shadow: "Trace the staircase in the air with your hand as you shadow — hand steps down as the sentence goes.",
+      work: { title: "Say it as instructions", clip: "s03b", voice: "Model · Voice 2",
+        text: "First, open the ticket. Then, check the logs.",
+        note: "The sentence you just recorded is the shape of every runbook step and handover note: two short staircases, each instruction starting back at the top." } },
 
     "p0-4": { title: "Hear the focus word", mins: 10, fig: "focus",
       figCaption: "Every thought group has one focus word — the word the sentence exists to deliver. It is longer, louder, and clearer than the rest.",
@@ -655,7 +661,10 @@
         { clip: "s04a", voice: "Model · Voice 2", html: "Anna reviewed the <span class='focus'>design</span>, not the code.", note: "“Design” pops. The sentence exists to correct one fact — what Anna reviewed." },
         { clip: "s04b", voice: "Model · Voice 1", html: "We're meeting on <span class='focus'>Thursday</span>, not Tuesday.", note: "Same shape: the true day pops, the wrong day stays small. Contrast is the easiest focus to hear — start here." }
       ],
-      shadow: "Listen once with your eyes closed. Say the sentence and tap the table on the focus word." },
+      shadow: "Listen once with your eyes closed. Say the sentence and tap the table on the focus word.",
+      work: { title: "Say it to fix a plan", clip: "s04b", voice: "Model · Voice 1",
+        text: "We're meeting on Thursday, not Tuesday.",
+        note: "The sentence you just recorded is the commonest focus-word moment at work: correcting a day, a name, a number. The true fact pops; the wrong one stays small." } },
 
     "p0-5": { title: "Your goal & how to self-rate", mins: 10, fig: "ear",
       figCaption: "Self-rating is a skill, not a guess: three questions, answered honestly, after every recording.",
@@ -666,7 +675,10 @@
       listen: [
         { clip: "s05a", voice: "Model · Voice 1", html: "Could you <span class='focus'>send</span> me the file when you get a chance?", note: "A polite request: the voice rises gently at the end — it's a real question, not an order. Rate the model: which word popped for you?" }
       ],
-      shadow: "Say the request twice: once flat, once with the rise. The second one gets more “yes” answers at work." },
+      shadow: "Say the request twice: once flat, once with the rise. The second one gets more “yes” answers at work.",
+      work: { title: "Say it as a real request", clip: "s05a", voice: "Model · Voice 1",
+        text: "Could you send me the file when you get a chance?",
+        note: "The sentence you just recorded is a request you will make this week. Keep the gentle rise at the end — it's a real question, not an order." } },
 
     "p1-1": { title: "Staircase statements", mins: 10, fig: "staircase",
       figCaption: "Statements step down and land. If your voice floats up at the end of a statement, listeners hear a question — or uncertainty.",
@@ -1230,6 +1242,20 @@
      finishing the full loop (learn · listen · record · self-rate) and showing
      up again — never high self-ratings, so the score can't corrupt the
      feedback loop the ratings exist for. */
+  /* A diagnostic (baseline / final) only counts as done when a take was
+     actually recorded in this session — opening it and skipping the mic
+     must not bank the lesson, its XP, or a practice day. */
+  function hasBaselineTake() { return BASELINE.some(b => !!state.recordings.baseline[b.clip]); }
+  function hasFinalTake() { return BASELINE.some(b => !!state.recordings.final[b.clip]); }
+  /* The lesson "Next" advances to: the first not-yet-done lesson after the
+     current one (skipping any already completed out of order), else the
+     first not-yet-done lesson overall — never the current lesson again and
+     never one already banked. */
+  function nextUpId(afterId) {
+    const i = PLAYABLE_ORDER.indexOf(afterId);
+    for (let j = i + 1; j < PLAYABLE_ORDER.length; j++) if (!state.done[PLAYABLE_ORDER[j]]) return PLAYABLE_ORDER[j];
+    return PLAYABLE_ORDER.find(id => id !== afterId && !state.done[id]) || null;
+  }
   function dayStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function todayStr() { return dayStr(new Date()); }
   function markDone(id) {
@@ -1558,7 +1584,7 @@
   }
   function finishOnboarding() {
     state.onboarded = true;
-    markDone("p0-1");
+    if (hasBaselineTake()) markDone("p0-1");
     saveState();
     if (!state.priorities.length) state.priorities = computePriorities();
     $("#onboarding").style.display = "none";
@@ -1606,7 +1632,7 @@
       card.innerHTML = '<span class="tag">Today\'s session · Phase ' + loc.phase.n + "</span>" +
         "<h2>" + L.title + "</h2>" +
         '<p class="muted" style="margin-top:8px">' + loc.row.sub + "</p>" +
-        '<div class="meta-row"><span><b>' + L.mins + " min</b> total</span><span>Learn · Listen · Record · Self-rate</span><span><b>" + done + " / " + PLAYABLE_ORDER.length + "</b> prototype lessons done</span></div>" +
+        '<div class="meta-row"><span><b>' + L.mins + " min</b> total</span><span>Learn · Listen · Record · Work · Self-rate</span><span><b>" + done + " / " + PLAYABLE_ORDER.length + "</b> prototype lessons done</span></div>" +
         '<div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap"><button class="btn btn-primary" id="start-next">Start this lesson</button>' +
         '<button class="btn btn-ghost" id="goto-path">See the full path</button></div>' +
         '<svg class="pitch-bg" viewBox="0 0 320 130" style="color:var(--teal)" aria-hidden="true"><path d="M15 25 H70 L85 45 H140 L155 65 H210 L225 85 H305" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -1716,8 +1742,8 @@
             '<span class="lr-right">' + (r ? '<span class="tag plain">★ ' + (r.reduce((a, b) => a + b, 0) / 3).toFixed(1) + "</span>" : '<span class="tag plain">Done</span>') + "</span></div>";
         }).join("") + "</div>";
     } else {
-      html += '<div class="card" style="padding:20px; margin-top:16px"><b>No lessons completed yet.</b><p class="small muted" style="margin-top:4px">Your baseline is recorded. Start with “Stress is length, not tone” — ten minutes.</p>' +
-        '<button class="btn btn-primary" style="margin-top:14px" onclick="openLesson(\'p0-2\')">Start Lesson 2</button></div>';
+      html += '<div class="card" style="padding:20px; margin-top:16px"><b>No lessons completed yet.</b><p class="small muted" style="margin-top:4px">Start with your baseline recording — three sentences that set your “before” picture. It only counts once a take is actually recorded.</p>' +
+        '<button class="btn btn-primary" style="margin-top:14px" onclick="openLesson(\'p0-1\')">Start Lesson 1</button></div>';
     }
     html += '<div class="card" style="padding:20px; margin-top:16px"><h3 style="font-size:16px; font-weight:800">Before / after</h3>' +
       '<p class="small muted" style="margin-top:4px">Your day-one baseline is on the Today tab. The final lesson (Phase 4) re-records the same three sentences — the comparison is the program\'s real report card.</p></div>';
@@ -1801,7 +1827,11 @@
   }
   function renderStep() {
     const step = P.steps[P.idx], L = P.L;
-    if (step === "done") { markDone(P.id); refreshAppViews(); }
+    if (step === "done") {
+      const banked = L.type !== "baseline" || (L.final ? hasFinalTake() : hasBaselineTake());
+      if (banked) markDone(P.id);
+      refreshAppViews();
+    }
     const dots = P.steps.map((s, i) => '<i class="' + (i < P.idx || step === "done" ? "done" : i === P.idx ? "on" : "") + '"></i>').join("");
     let content = "";
     if (step === "learn") content = stepLearn(L);
@@ -1854,7 +1884,7 @@
       saveState();
     }));
     if (step === "done") {
-      const nxId = PLAYABLE_ORDER[PLAYABLE_ORDER.indexOf(P.id) + 1];
+      const nxId = nextUpId(P.id);
       const nb = $("#done-next");
       if (nb && nxId) nb.addEventListener("click", () => openLesson(nxId));
       const eb = $("#email-send");
@@ -1922,15 +1952,17 @@
   }
   function stepDone(L) {
     const r = state.ratings[P.id];
-    const nxId = PLAYABLE_ORDER[PLAYABLE_ORDER.indexOf(P.id) + 1];
+    const nxId = nextUpId(P.id);
     const showEmail = !state.emailShown;
     if (showEmail) state.emailShown = true;
     let html = '<div class="done-hero"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="var(--teal-soft)"/><path d="M22 37.5 32 47 51 27" stroke="var(--teal)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<div class="big">Lesson complete</div>' +
-      '<p class="muted" style="margin-top:6px">' + L.title + " · " + L.mins + " minutes banked · " + doneCount() + " of " + PLAYABLE_ORDER.length + " prototype lessons done</p></div>";
+      '<p class="muted" style="margin-top:6px">You finished <b>' + L.title + "</b> · " + L.mins + " minutes banked · " + doneCount() + " of " + PLAYABLE_ORDER.length + " prototype lessons done</p></div>";
     const earned = Math.max(0, totalXP() - (P.xpBefore || 0)), streakNow = currentStreak();
     html += '<div style="text-align:center"><span class="xp-pill">+' + earned + " XP · " + totalXP() + " total</span>" +
       (streakNow > 1 ? '<span class="xp-pill" style="margin-left:8px">' + streakNow + "-day streak</span>" : "") + "</div>";
+    if (L.type === "baseline" && !state.done[P.id]) html += '<div class="card" style="padding:16px 18px; margin-top:14px"><b>Not banked yet</b>' +
+      '<p class="small muted" style="margin-top:4px">A diagnostic only counts when a take is actually recorded — nothing was saved this time, so no XP was added and it does not count toward your ' + PLAYABLE_ORDER.length + ' lessons. Reopen it from the Path, record at least one sentence, and it banks.</p></div>';
     const newBadges = unlockedBadges().filter(b => !(P.prevBadges || []).includes(b.id));
     if (newBadges.length) html += '<div class="card" style="padding:16px 18px; margin-top:14px"><b>New badge' + (newBadges.length > 1 ? "s" : "") + ' unlocked</b>' +
       newBadges.map(b => '<p class="small" style="margin-top:6px"><b>★ ' + b.name + "</b> — " + b.desc + "</p>").join("") + "</div>";
