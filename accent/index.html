@@ -154,7 +154,7 @@
       /* sentence / audio rows */
       .sentence-card { padding: 18px; margin-top: 14px; }
       .sentence-text { font-size: 19px; font-weight: 600; line-height: 1.45; }
-      .sentence-text .focus { color: var(--teal); font-weight: 800; box-shadow: inset 0 -0.5em 0 var(--teal-soft); padding: 0 1px; }
+      .sentence-text .focus { color: var(--teal); font-weight: 800; box-shadow: inset 0 -0.5em 0 var(--teal-soft); padding: 0 2px; margin-left: .05em; }
       .sentence-text .ending { color: var(--coral); font-weight: 800; }
       .audio-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
       .play-btn {
@@ -167,7 +167,7 @@
       .voice-note { font-size: 13px; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
       .wave { display: flex; align-items: center; gap: 2.5px; height: 30px; flex: 1; min-width: 90px; }
       .wave i { flex: 1; background: var(--line); border-radius: 2px; min-height: 4px; }
-      .wave.live i { background: var(--teal); }
+      .wave.live i { background: var(--amber); }
 
       /* recorder */
       .rec-zone { text-align: center; padding: 22px 18px; }
@@ -292,9 +292,9 @@
       .rule-box { background: var(--teal-soft); border-radius: var(--radius); padding: 16px 18px; margin-top: 16px; }
       .rule-box .rb-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 600; }
       .rule-box .rb-text { font-weight: 700; font-size: 17px; margin-top: 4px; }
-      .pitch-fig { margin-top: 16px; padding: 16px; }
+      .pitch-fig { margin-top: 16px; padding: 16px; overflow: hidden; }
       .pitch-fig svg { width: 100%; height: auto; display: block; }
-      .pitch-fig figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+      .pitch-fig figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; overflow-wrap: break-word; }
       .shadow-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14.5px; color: var(--ink-2); }
       .framework { margin-top: 16px; padding: 18px; }
       .fw-steps { display: grid; gap: 8px; margin-top: 12px; }
@@ -374,6 +374,16 @@
       }
       #sheet.open { display: block; }
       #sheet h3 { font-size: 20px; font-weight: 800; }
+      .audio-error {
+        position: fixed; left: 16px; right: 16px; top: calc(12px + env(safe-area-inset-top)); z-index: 90;
+        background: var(--coral); color: #fff; border-radius: 12px; padding: 12px 16px;
+        font-weight: 600; font-size: 14.5px; box-shadow: var(--shadow); max-width: 680px; margin: 0 auto;
+      }
+      .name-input {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+        font: inherit; background: var(--bg-raise); color: var(--ink); min-height: 52px; margin-top: 22px;
+      }
+      .name-input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
       footer.proto { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; }
     </style>
   </head>
@@ -429,7 +439,7 @@
             </div>
           </div>
         </div>
-        <footer class="proto">Prototype build · Your score, streak and badges live in the Progress tab — copy your progress code there to keep them between visits · Model voices recorded fresh for this app; every sentence is original workplace English.</footer>
+        <footer class="proto">Your score, streak and badges live in the Progress tab. Progress saves automatically on this device — reopen any time and pick up where you left off; a backup code is in Progress if you ever switch devices · Model voices recorded fresh for this app; every sentence is original workplace English.</footer>
       </section>
 
       <!-- PATH -->
@@ -437,7 +447,7 @@
         <div class="app-head">
           <div class="date-line">The full program</div>
           <h1>81 lessons, five phases</h1>
-          <p class="muted" style="margin-top:6px; max-width:44em">Intonation first, then linking, then the sounds that matter most for Vietnamese speakers — the order the research supports. Communication skills are woven in from week 2, each paired with the accent lesson it belongs with. Lessons marked <b>Play</b> are fully playable in this prototype.</p>
+          <p class="muted" style="margin-top:6px; max-width:44em">Intonation first, then linking, then the sounds that matter most for Vietnamese speakers — the order the research supports. Communication skills are woven in from week 2, each paired with the accent lesson it belongs with. Lessons marked <b>Play</b> are fully playable in this prototype — 19 of them. A few curriculum items share one of those sessions and are marked <b>Same session</b>.</p>
         </div>
         <div id="path-list"></div>
         <footer class="proto">Curriculum adapted from the concepts of <i>American Accent Training</i> (Ann Cook, Barron's) — re-weighted for Vietnamese speakers. No book text, exercises, or audio are used.</footer>
@@ -567,6 +577,7 @@
   <!-- ================= SHEET ================= -->
   <div id="sheet-backdrop"></div>
   <div id="sheet" role="dialog" aria-modal="true"><!-- rendered --></div>
+  <div id="audio-error" class="audio-error hidden" role="alert"></div>
 
   <script>
   "use strict";
@@ -935,6 +946,7 @@
         { t: "Linking I — consonant to vowel", sub: "“Check it” becomes “che-kit”: carry the consonant across", playable: "p2-1" },
         { t: "Linking II — vowel to vowel", sub: "Glide with /y/ or /w/ between vowels: “go on”, “we are”", playable: null },
         { t: "Linking III — consonant to consonant", sub: "Hold, don't release: “hot day”, “big game”", playable: null },
+        { t: "Linking IV — practice chains", sub: "Chain three or four words into one rhythm unit: “pick-it-up-after”", playable: null },
         { t: "Liaison staircases", sub: "Linking inside a staircase — whole phrases as one rhythm", playable: null },
         { t: "Rhythm I — compress the small words", sub: "Stress-timing: squeeze unstressed syllables between beats", playable: null },
         { t: "Rhythm II — lists & numbers", sub: "Keep the beat through data, dates, and versions", playable: null },
@@ -1007,6 +1019,7 @@
   /* ============ UTILITIES ============ */
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const escHtml = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
   const PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   const MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
@@ -1020,15 +1033,34 @@
   /* single shared audio element: only one clip plays at a time */
   const audioEl = new Audio();
   let playingBtn = null;
-  function resetPlayBtn() { if (playingBtn) { playingBtn.classList.remove("playing"); playingBtn.innerHTML = PLAY_SVG; playingBtn = null; } }
+  let audioErrTimer = null;
+  function showAudioError(msg) {
+    const el = $("#audio-error"); if (!el) return;
+    el.textContent = msg || "That clip couldn't play. Check your connection, then tap play again.";
+    el.classList.remove("hidden");
+    clearTimeout(audioErrTimer);
+    audioErrTimer = setTimeout(() => el.classList.add("hidden"), 6000);
+  }
+  function waveOf(btn) {
+    const row = btn && btn.closest ? btn.closest(".audio-row") : null;
+    return row ? $(".wave", row) : null;
+  }
+  function resetPlayBtn() {
+    if (playingBtn) {
+      const w = waveOf(playingBtn); if (w) w.classList.remove("live");
+      playingBtn.classList.remove("playing"); playingBtn.innerHTML = PLAY_SVG; playingBtn = null;
+    }
+  }
   audioEl.addEventListener("ended", resetPlayBtn);
   audioEl.addEventListener("pause", () => { if (playingBtn && audioEl.paused) resetPlayBtn(); });
+  audioEl.addEventListener("error", () => { if (playingBtn) { resetPlayBtn(); showAudioError(); } });
   function playClip(src, btn) {
-    if (playingBtn === btn && !audioEl.paused) { audioEl.pause(); return; }
+    if (playingBtn === btn && !audioEl.paused) { audioEl.pause(); resetPlayBtn(); return; }
     resetPlayBtn();
     audioEl.src = src;
-    audioEl.play().catch(() => {});
-    if (btn) { btn.classList.add("playing"); btn.innerHTML = PAUSE_SVG; playingBtn = btn; }
+    if (btn) { btn.classList.add("playing"); btn.innerHTML = PAUSE_SVG; playingBtn = btn; const w = waveOf(btn); if (w) w.classList.add("live"); }
+    const p = audioEl.play();
+    if (p && p.catch) p.catch(() => { resetPlayBtn(); showAudioError(); });
   }
   function bindPlayButtons(root) {
     $$("[data-play]", root).forEach(b => b.addEventListener("click", () => playClip(b.getAttribute("data-play"), b)));
@@ -1054,7 +1086,7 @@
       case "duration": return '<svg viewBox="0 0 320 130" role="img" aria-label="Short and long syllable bars" style="color:var(--teal)">' +
         [14, 66, 118, 170].map(x => '<rect x="' + x + '" y="45" width="18" height="26" rx="6" fill="currentColor" opacity=".45"/>').join("") +
         '<rect x="196" y="30" width="86" height="56" rx="10" fill="var(--amber)"/>' +
-        '<text x="205" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">the stretched word</text>' +
+        '<text x="188" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">the stretched word</text>' +
         '<text x="14" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">small words shrink</text></svg>';
       case "focus": return '<svg viewBox="0 0 320 130" role="img" aria-label="One focus word standing out" style="color:var(--teal)">' +
         '<path d="M10 95 H310" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="3 6" fill="none"/>' +
@@ -1070,7 +1102,7 @@
       case "groups": return '<svg viewBox="0 0 320 130" role="img" aria-label="Three thought groups separated by pauses" style="color:var(--teal)">' +
         [8, 112, 216].map(x => '<rect x="' + x + '" y="35" width="96" height="52" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M' + (x + 12) + ' 52 l18 8 l18 8 l18 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>').join("") +
         '<text x="104" y="65" font-size="15" fill="var(--amber)" font-weight="700">‖</text><text x="208" y="65" font-size="15" fill="var(--amber)" font-weight="700">‖</text>' +
-        '<text x="8" y="112" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">Yesterday ‖ Today ‖ Blocker — one group, one breath</text></svg>';
+        '<text x="8" y="112" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">Yesterday ‖ Today ‖ Blocker</text></svg>';
       case "link": return '<svg viewBox="0 0 320 130" role="img" aria-label="Words linked by arcs" style="color:var(--teal)">' +
         '<path d="M45 78 Q 90 30 135 78" ' + T + '/><path d="M135 78 Q 180 30 225 78" ' + T + '/>' +
         dot(45,85,7) + dot(135,85,7) + dot(225,85,7) + dot(290,85,7) +
@@ -1079,7 +1111,7 @@
         '<text x="30" y="72" font-size="44" font-weight="800" fill="currentColor" font-family="Archivo, sans-serif">work</text>' +
         '<text x="168" y="72" font-size="44" font-weight="800" fill="var(--coral)" font-family="Archivo, sans-serif">ed</text>' +
         '<path d="M168 84 H238" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>' +
-        '<text x="30" y="112" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">the ending is the grammar — past tense lives here</text></svg>';
+        '<text x="30" y="112" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">the ending carries the grammar</text></svg>';
       case "tr": return '<svg viewBox="0 0 320 130" role="img" aria-label="Train versus chain" style="color:var(--teal)">' +
         '<text x="22" y="58" font-size="30" font-weight="800" fill="currentColor" font-family="Archivo, sans-serif">train</text>' +
         '<text x="22" y="100" font-size="30" font-weight="800" fill="var(--ink-3)" font-family="Archivo, sans-serif">chain</text>' +
@@ -1094,7 +1126,7 @@
         [["S", 8], ["T", 84], ["A", 160], ["R", 236]].map(([ch, x], i) =>
           '<rect x="' + x + '" y="38" width="66" height="52" rx="10" fill="' + (i === 3 ? "var(--amber)" : "none") + '" stroke="currentColor" stroke-width="2.5"/>' +
           '<text x="' + (x + 33) + '" y="73" font-size="22" font-weight="800" text-anchor="middle" fill="' + (i === 3 ? "#fff" : "currentColor") + '" font-family="Archivo, sans-serif">' + ch + "</text>").join("") +
-        '<text x="8" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">Situation · Task · Action · Result — land on R</text></svg>';
+        '<text x="8" y="115" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">Situation · Task · Action · Result</text></svg>';
       case "ear": default: return '<svg viewBox="0 0 320 130" role="img" aria-label="Sound waves" style="color:var(--teal)">' +
         [60, 95, 130].map((r, i) => '<path d="M160 ' + (65 - r / 2) + ' a' + r / 2 + ' ' + r / 2 + ' 0 0 1 0 ' + r + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="' + (1 - i * 0.28) + '"/>').join("") +
         '<circle cx="160" cy="65" r="9" fill="var(--amber)" stroke="none"/>' +
@@ -1159,6 +1191,7 @@
   /* ============ STATE ============ */
   const state = {
     onboarded: false,
+    displayName: "",
     ob: { step: 0, goals: new Set(), listeners: null, region: null, hear: null, checks: new Set() },
     priorities: [],
     done: {},            // lessonId -> true
@@ -1204,6 +1237,7 @@
     if (!state.doneDates[id]) state.doneDates[id] = todayStr();
     const t = todayStr();
     if (!state.practiceDays.includes(t)) state.practiceDays.push(t);
+    saveState();
   }
   function lessonXP(id) {
     if (!state.done[id]) return 0;
@@ -1274,13 +1308,46 @@
   ];
   function unlockedBadges() { return BADGES.filter(b => { try { return b.test(); } catch (e) { return false; } }); }
 
-  /* Save = a progress code the learner keeps. No account, no server in this
-     prototype — the code carries lessons, ratings, streak, score and plan.
+  /* Auto-save (V2, standalone domain build): every change is written to
+     localStorage on this device with no tap required, so a reload or a
+     killed tab reopens exactly where the learner left off. The progress
+     code below stays as a backup and as the v1 migration bridge.
      Recordings are audio blobs and stay session-only by design. */
+  const LS_KEY = "ait-v2-save-v1";
   function buildSave() {
-    return { v: 1, done: state.done, doneDates: state.doneDates, ratings: state.ratings,
+    return { v: 1, onboarded: state.onboarded, displayName: state.displayName,
+      done: state.done, doneDates: state.doneDates, ratings: state.ratings,
       practiceDays: state.practiceDays, emailShown: state.emailShown,
-      ob: { goals: Array.from(state.ob.goals), listeners: state.ob.listeners, region: state.ob.region, hear: state.ob.hear, checks: Array.from(state.ob.checks) } };
+      ob: { step: state.ob.step, goals: Array.from(state.ob.goals), listeners: state.ob.listeners, region: state.ob.region, hear: state.ob.hear, checks: Array.from(state.ob.checks) } };
+  }
+  function saveState() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(buildSave())); } catch (e) { /* storage unavailable — session continues in memory */ }
+  }
+  let NAME_RE = /^[A-Za-z0-9 ]{2,20}$/;
+  try { NAME_RE = new RegExp("^[\\p{L}\\p{N} ]{2,20}$", "u"); } catch (e) { /* older browser: ASCII fallback above */ }
+  function validName(v) { return typeof v === "string" && NAME_RE.test(v.trim()) && v.trim().length >= 2; }
+  function applySaveData(data) {
+    state.done = data.done || {}; state.doneDates = data.doneDates || {}; state.ratings = data.ratings || {};
+    state.practiceDays = Array.isArray(data.practiceDays) ? data.practiceDays : [];
+    state.emailShown = !!data.emailShown;
+    if (validName(data.displayName || "")) state.displayName = data.displayName.trim();
+    if (data.ob) {
+      state.ob.goals = new Set(data.ob.goals || []); state.ob.listeners = data.ob.listeners || null;
+      state.ob.region = data.ob.region || null; state.ob.hear = data.ob.hear || null;
+      state.ob.checks = new Set(data.ob.checks || []);
+      if (Number.isInteger(data.ob.step)) state.ob.step = Math.min(Math.max(data.ob.step, 0), 7);
+    }
+    state.priorities = computePriorities();
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (!data || data.v !== 1 || typeof data.done !== "object" || !data.done) return;
+      applySaveData(data);
+      state.onboarded = !!data.onboarded;
+    } catch (e) { /* unreadable save — start fresh rather than crash */ }
   }
   function encodeSave() {
     const bytes = new TextEncoder().encode(JSON.stringify(buildSave()));
@@ -1295,16 +1362,9 @@
       const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
       const data = JSON.parse(new TextDecoder().decode(bytes));
       if (!data || data.v !== 1 || typeof data.done !== "object" || !data.done) return "That doesn't look like a progress code from this app.";
-      state.done = data.done || {}; state.doneDates = data.doneDates || {}; state.ratings = data.ratings || {};
-      state.practiceDays = Array.isArray(data.practiceDays) ? data.practiceDays : [];
-      state.emailShown = !!data.emailShown;
-      if (data.ob) {
-        state.ob.goals = new Set(data.ob.goals || []); state.ob.listeners = data.ob.listeners || null;
-        state.ob.region = data.ob.region || null; state.ob.hear = data.ob.hear || null;
-        state.ob.checks = new Set(data.ob.checks || []);
-      }
-      state.priorities = computePriorities();
+      applySaveData(data);
       state.onboarded = true;
+      saveState();
       $("#onboarding").style.display = "none";
       $("#app").style.display = "block";
       showTab("today");
@@ -1314,8 +1374,9 @@
 
   /* ============ ONBOARDING ============ */
   const obBody = $("#ob-body"), obBar = $("#ob-bar"), obLabel = $("#ob-step-label"), obBack = $("#ob-back");
-  const OB_TOTAL = 7;
+  const OB_TOTAL = 8;
   function obChrome() {
+    saveState();
     const s = state.ob.step;
     obBar.style.width = Math.round(((s + 1) / OB_TOTAL) * 100) + "%";
     obLabel.textContent = "Step " + (s + 1) + " of " + OB_TOTAL;
@@ -1330,7 +1391,7 @@
   }
   function renderOb() {
     obChrome();
-    [obWelcome, obGoal, obListeners, obRegion, obHear, obBaseline, obPlan][state.ob.step]();
+    [obWelcome, obGoal, obListeners, obRegion, obHear, obBaseline, obName, obPlan][state.ob.step]();
   }
   function obWelcome() {
     obBody.innerHTML =
@@ -1363,6 +1424,7 @@
       state.ob.goals.has(g) ? state.ob.goals.delete(g) : state.ob.goals.add(g);
       c.setAttribute("aria-pressed", state.ob.goals.has(g));
       $("#ob-next").disabled = state.ob.goals.size === 0;
+      saveState();
     }));
     $("#ob-next").addEventListener("click", () => { state.ob.step = 2; renderOb(); });
   }
@@ -1375,6 +1437,7 @@
       state.ob[key] = b.getAttribute("data-opt");
       $$("[data-opt]", obBody).forEach(x => x.setAttribute("aria-pressed", x === b));
       $("#ob-next").disabled = false;
+      saveState();
     }));
     $("#ob-next").addEventListener("click", () => { state.ob.step = nextStep; renderOb(); });
   }
@@ -1415,6 +1478,7 @@
       $$("[data-hear]", obBody).forEach(x => x.setAttribute("aria-pressed", x === c));
       $("#hear-feedback").innerHTML = hearFeedback();
       $("#ob-next").disabled = false;
+      saveState();
     }));
     $("#ob-next").addEventListener("click", () => { state.ob.step = 5; renderOb(); });
   }
@@ -1438,6 +1502,28 @@
       setupRecorder($('[data-recorder="ob-base-' + i + '"]', obBody), { modelClip: b.clip, onDone: url => { if (url) state.recordings.baseline[b.clip] = url; } });
     });
     $("#ob-next").addEventListener("click", () => { state.ob.step = 6; renderOb(); });
+  }
+  function obName() {
+    obBody.innerHTML = "<div><h2 class='ob-q'>What should we call you?</h2>" +
+      '<p class="ob-sub">Pick a display name — it appears on your Today screen and in your Progress, so your streak and badges feel like yours. It stays on this device, is never shared, and can\'t be changed later from inside the app.</p>' +
+      '<input class="name-input" id="ob-name-input" type="text" maxlength="20" autocomplete="name" placeholder="e.g. Marcus" value="' + state.displayName.replace(/"/g, "&quot;") + '" aria-label="Display name" />' +
+      '<p class="small" id="name-hint" style="margin-top:10px; font-weight:600"></p>' +
+      obFoot("Continue", { disabled: !validName(state.displayName) }) + "</div>";
+    const input = $("#ob-name-input"), hint = $("#name-hint"), next = $("#ob-next");
+    const sync = () => {
+      const v = input.value.trim();
+      const ok = validName(input.value);
+      state.displayName = ok ? v : state.displayName;
+      next.disabled = !ok;
+      hint.textContent = input.value === "" ? "2–20 characters: letters, numbers and spaces."
+        : ok ? "That's the name your Today and Progress screens will use."
+        : "Use 2–20 characters: letters, numbers and spaces only.";
+      hint.style.color = ok ? "var(--good)" : "var(--ink-2)";
+      saveState();
+    };
+    input.addEventListener("input", sync);
+    sync();
+    next.addEventListener("click", () => { state.displayName = input.value.trim(); saveState(); state.ob.step = 7; renderOb(); });
   }
   function obPlan() {
     state.priorities = computePriorities();
@@ -1466,12 +1552,14 @@
     $$("[data-check]", obBody).forEach(cb => cb.addEventListener("change", () => {
       cb.checked ? state.ob.checks.add(cb.getAttribute("data-check")) : state.ob.checks.delete(cb.getAttribute("data-check"));
       renderPr();
+      saveState();
     }));
     $("#ob-finish").addEventListener("click", finishOnboarding);
   }
   function finishOnboarding() {
     state.onboarded = true;
     markDone("p0-1");
+    saveState();
     if (!state.priorities.length) state.priorities = computePriorities();
     $("#onboarding").style.display = "none";
     $("#app").style.display = "block";
@@ -1494,6 +1582,7 @@
   function renderToday() {
     const d = new Date();
     $("#today-date").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    $("#today-greeting").textContent = state.displayName ? "Ten minutes. One clear voice, " + state.displayName + "." : "Ten minutes. One clear voice.";
     const done = doneCount();
     const xp = totalXP(), lv = levelInfo(xp), streak = currentStreak();
     const FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
@@ -1548,6 +1637,7 @@
   }
 
   function renderPath() {
+    const seenPlayable = new Set();
     $("#path-list").innerHTML = PHASES.map((p, pi) =>
       '<div class="card phase' + (state.openPhase === pi ? " open" : "") + '" data-phase="' + pi + '">' +
       '<button class="phase-head" data-phase-toggle="' + pi + '"><span class="phase-num">P' + p.n + "</span>" +
@@ -1556,10 +1646,13 @@
       '<div class="phase-body"><p class="phase-desc">' + p.desc + "</p>" +
       p.lessons.map((l, li) => {
         const isDone = l.playable && state.done[l.playable];
+        const isFirstPlay = !!l.playable && !seenPlayable.has(l.playable);
+        if (l.playable) seenPlayable.add(l.playable);
+        const tag = isFirstPlay ? '<span class="tag">Play</span>' : l.playable ? '<span class="tag plain">Same session</span>' : '<span class="tag plain">Full program</span>';
         return '<button class="lesson-row' + (l.playable ? " playable" : "") + (isDone ? " done" : "") + '" data-lesson="' + (l.playable || "") + '" data-locked="' + (l.playable ? "" : pi + ":" + li) + '">' +
           '<span class="lesson-dot">' + (isDone ? "✓" : li + 1) + "</span>" +
           '<span><span class="lr-title">' + l.t + '</span><span class="lr-sub" style="display:block">' + l.sub + "</span></span>" +
-          '<span class="lr-right">' + (l.playable ? '<span class="tag">Play</span>' : '<span class="tag plain">Full program</span>') + "</span></button>";
+          '<span class="lr-right">' + tag + "</span></button>";
       }).join("") + "</div></div>").join("");
     $$("[data-phase-toggle]").forEach(b => b.addEventListener("click", () => {
       const pi = Number(b.getAttribute("data-phase-toggle"));
@@ -1587,7 +1680,8 @@
       '<div class="stat-cell"><div class="num">' + avg(0) + ' / 5</div><div class="lbl">average first-try understanding self-rating</div></div></div>';
     const xp = totalXP(), lv = levelInfo(xp), streak = currentStreak(), longest = longestStreak();
     html += '<div class="card" style="padding:20px; margin-top:16px"><div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap"><h3 style="font-size:16px; font-weight:800">Your score</h3>' +
-      '<span class="mono" style="font-size:22px; font-weight:600; color:var(--teal)">' + xp + ' XP</span><span class="tag">Level ' + lv.num + " · " + lv.cur.name + "</span></div>" +
+      '<span class="mono" style="font-size:22px; font-weight:600; color:var(--teal)">' + xp + ' XP</span><span class="tag">Level ' + lv.num + " · " + lv.cur.name + "</span>" +
+      (state.displayName ? '<span class="tag plain">Display name · ' + escHtml(state.displayName) + "</span>" : "") + "</div>" +
       '<div class="level-bar"><span style="width:' + (lv.next ? Math.min(100, (xp - lv.cur.at) / (lv.next.at - lv.cur.at) * 100) : 100) + '%"></span></div>' +
       '<p class="small muted" style="margin-top:8px">' + (lv.next ? (lv.next.at - xp) + " XP to Level " + (lv.num + 1) + " · " + lv.next.name + ". " : "Top level reached. ") +
       "100 XP for every finished lesson, +30 for completing the self-rating — whatever honest numbers you gave. Points reward finishing the loop and coming back tomorrow, never high ratings: inflating a rating would only cheat your own feedback.</p></div>";
@@ -1628,7 +1722,7 @@
     html += '<div class="card" style="padding:20px; margin-top:16px"><h3 style="font-size:16px; font-weight:800">Before / after</h3>' +
       '<p class="small muted" style="margin-top:4px">Your day-one baseline is on the Today tab. The final lesson (Phase 4) re-records the same three sentences — the comparison is the program\'s real report card.</p></div>';
     html += '<div class="card" style="padding:20px; margin-top:16px"><h3 style="font-size:16px; font-weight:800">Save &amp; restore your progress</h3>' +
-      '<p class="small muted" style="margin-top:4px">This prototype has no account and no cloud save — the honest limit of a no-sign-up build. Instead, everything packs into one progress code: lessons, ratings, practice days, streak, score and your plan. Copy it somewhere safe (your Notes app is perfect), then paste it back here — or on the welcome screen — any time to pick up exactly where you left off. Recordings are not in the code; they live in the session only.</p>' +
+      '<p class="small muted" style="margin-top:4px">Your progress saves automatically on this device — every lesson, rating and streak day is stored the moment it happens, and reopening the app lands you back on Today with everything intact. No account, no cloud. The code below is your backup and your bridge: it packs lessons, ratings, practice days, streak, score, plan and display name into one string, so you can move to a new device — or bring a v1 (AIT1) code across. Paste a code here — or on the welcome screen — to restore it. Recordings are not in the code; they live in the session only.</p>' +
       '<textarea class="code-box" id="save-code" readonly rows="3" style="margin-top:12px">' + encodeSave() + "</textarea>" +
       '<div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap"><button class="btn btn-primary" id="save-copy">Copy my progress code</button>' +
       '<button class="btn btn-ghost" id="save-refresh">Refresh code</button></div>' +
@@ -1689,7 +1783,7 @@
     const steps = L.type === "baseline"
       ? ["learn", "record3"].concat(id === "p0-1" ? ["check"] : []).concat(["done"])
       : ["learn", "listen", "record"].concat(L.work ? ["work"] : []).concat(["rate", "done"]);
-    P = { id, L, steps, idx: 0, rateSel: [0, 0, 0], recUrl: null, emailDone: false, prevBadges: unlockedBadges().map(b => b.id) };
+    P = { id, L, steps, idx: 0, rateSel: [0, 0, 0], recUrl: null, emailDone: false, prevBadges: unlockedBadges().map(b => b.id), xpBefore: totalXP() };
     $("#player").classList.add("open");
     document.body.style.overflow = "hidden";
     renderStep();
@@ -1701,9 +1795,13 @@
     if (state.onboarded) { renderToday(); if (state.tab === "path") renderPath(); if (state.tab === "progress") renderProgress(); }
   }
   const STEP_LABELS = { learn: "Learn · 2 min", listen: "Listen & shadow · 3 min", record: "Record & compare · 3 min", work: "Say it at work · 2 min", rate: "Self-rate · 1 min", record3: "Record · compare by ear", check: "Self-check", done: "Complete" };
+  function refreshAppViews() {
+    if (!state.onboarded) return;
+    renderToday(); renderPath(); renderProgress();
+  }
   function renderStep() {
     const step = P.steps[P.idx], L = P.L;
-    if (step === "done") markDone(P.id);
+    if (step === "done") { markDone(P.id); refreshAppViews(); }
     const dots = P.steps.map((s, i) => '<i class="' + (i < P.idx || step === "done" ? "done" : i === P.idx ? "on" : "") + '"></i>').join("");
     let content = "";
     if (step === "learn") content = stepLearn(L);
@@ -1736,10 +1834,10 @@
     if (next) next.addEventListener("click", () => {
       if (step === "rate") state.ratings[P.id] = P.rateSel.slice();
       if (step === "check") state.priorities = computePriorities();
+      saveState();
       P.idx++; renderStep();
       $("#player").scrollTo(0, 0);
     });
-    if (step === "listen") bindPlayButtons(inner);
     if (step === "record") setupRecorder($('[data-recorder="lesson-rec"]', inner), { modelClip: recordTarget(L).clip, onDone: url => { P.recUrl = url; } });
     if (step === "record3") BASELINE.forEach((b, i) => {
       const store = P.L.final ? state.recordings.final : state.recordings.baseline;
@@ -1753,6 +1851,7 @@
     }));
     if (step === "check") $$("[data-check]", inner).forEach(cb => cb.addEventListener("change", () => {
       cb.checked ? state.ob.checks.add(cb.getAttribute("data-check")) : state.ob.checks.delete(cb.getAttribute("data-check"));
+      saveState();
     }));
     if (step === "done") {
       const nxId = PLAYABLE_ORDER[PLAYABLE_ORDER.indexOf(P.id) + 1];
@@ -1829,7 +1928,7 @@
     let html = '<div class="done-hero"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="var(--teal-soft)"/><path d="M22 37.5 32 47 51 27" stroke="var(--teal)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<div class="big">Lesson complete</div>' +
       '<p class="muted" style="margin-top:6px">' + L.title + " · " + L.mins + " minutes banked · " + doneCount() + " of " + PLAYABLE_ORDER.length + " prototype lessons done</p></div>";
-    const earned = lessonXP(P.id), streakNow = currentStreak();
+    const earned = Math.max(0, totalXP() - (P.xpBefore || 0)), streakNow = currentStreak();
     html += '<div style="text-align:center"><span class="xp-pill">+' + earned + " XP · " + totalXP() + " total</span>" +
       (streakNow > 1 ? '<span class="xp-pill" style="margin-left:8px">' + streakNow + "-day streak</span>" : "") + "</div>";
     const newBadges = unlockedBadges().filter(b => !(P.prevBadges || []).includes(b.id));
@@ -1860,7 +1959,14 @@
   }
 
   /* ============ INIT ============ */
-  renderOb();
+  loadState();
+  if (state.onboarded) {
+    $("#onboarding").style.display = "none";
+    $("#app").style.display = "block";
+    showTab("today");
+  } else {
+    renderOb();
+  }
   </script>
 </body>
 </html>
