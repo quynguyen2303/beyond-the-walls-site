@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Japan family trip 7–14 February 2027 — itinerary, expenses and journal." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='20' fill='%23d64533'/%3E%3Cpath d='M5 85 L38 45 L48 58 L58 45 L95 85 Z' fill='%231d3557'/%3E%3C/svg%3E" />
+<title>Japan Trip · 7–14 Feb 2027</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#17222e; --muted:#5c6b7a; --line:#dde4ea;
+    --indigo:#1d3557; --indigo-soft:#e8eef5; --vermillion:#d64533; --vermillion-soft:#fdecea;
+    --green:#1e7d4f; --green-soft:#e5f3ec; --amber:#9a6a00; --amber-soft:#fdf3d7;
+    --grey-soft:#eef1f4; --shadow:0 1px 3px rgba(23,34,46,.08),0 6px 20px rgba(23,34,46,.06);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10161d; --card:#1a232e; --ink:#eef3f8; --muted:#9fb0c0; --line:#2b3846;
+      --indigo:#7fa8d9; --indigo-soft:#22344a; --vermillion:#ff7a66; --vermillion-soft:#3d2622;
+      --green:#5ec98f; --green-soft:#1d3329; --amber:#e3b959; --amber-soft:#38301c;
+      --grey-soft:#242f3b; --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.5;
+    padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  h1,h2,h3{font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif; line-height:1.2; margin:0}
+  button,input,select,textarea{font:inherit; color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--indigo); color:#fff; overflow:hidden}
+  @media (prefers-color-scheme: dark){ .hero{background:#16283f} }
+  .hero-inner{max-width:880px; margin:0 auto; padding:28px 16px 0; position:relative}
+  .hero .kicker{font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin:0 0 6px}
+  .hero h1{font-size:clamp(2rem,6vw,3rem); font-weight:600}
+  .hero .sub{margin:8px 0 0; opacity:.92; max-width:34rem}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px}
+  .hero-meta span{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    padding:5px 12px; border-radius:999px; font-size:.88rem}
+  .hero-meta .count{background:var(--vermillion); border-color:transparent; font-weight:700}
+  .hero-art{display:block; width:100%; height:auto; margin-bottom:-1px}
+
+  /* ---------- Tabs ---------- */
+  .tabbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:var(--card); border-top:1px solid var(--line);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .tabbar-inner{max-width:880px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr)}
+  .tabbar button{
+    background:none; border:none; padding:10px 4px 8px; min-height:56px;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-size:.85rem; font-weight:600; color:var(--muted);
+  }
+  .tabbar button .ico{font-size:1.25rem; line-height:1}
+  .tabbar button[aria-selected="true"]{color:var(--vermillion)}
+  @media (min-width:760px){
+    body{padding-bottom:40px}
+    .tabbar{position:sticky; top:0; bottom:auto; border-top:none; border-bottom:1px solid var(--line)}
+    .tabbar button{flex-direction:row; justify-content:center; gap:8px; min-height:52px; font-size:.95rem}
+  }
+
+  main{padding:20px 0 8px}
+  section[hidden]{display:none}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:6px 0 14px; flex-wrap:wrap}
+  .section-head h2{font-size:1.5rem}
+  .section-head p{margin:2px 0 0; color:var(--muted); font-size:.92rem}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:8px 16px;
+    border-radius:999px; border:1px solid var(--line); background:var(--card);
+    font-weight:600; font-size:.92rem; text-decoration:none; color:var(--ink);
+  }
+  .btn.primary{background:var(--vermillion); border-color:var(--vermillion); color:#fff}
+  .btn.small{min-height:38px; padding:5px 12px; font-size:.86rem}
+  .btn.danger{color:var(--vermillion)}
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- Plan ---------- */
+  .route{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 18px; font-weight:600; font-size:.95rem}
+  .route .stop{background:var(--indigo-soft); color:var(--indigo); padding:4px 12px; border-radius:999px}
+  .route .arrow{color:var(--muted)}
+  .day{margin:0 0 22px}
+  .day-head{display:flex; align-items:baseline; gap:10px; margin:0 0 10px; flex-wrap:wrap}
+  .day-head .date{font-family:Georgia,serif; font-size:1.18rem; font-weight:700}
+  .day-head .where{color:var(--vermillion); font-weight:700; font-size:.9rem; letter-spacing:.04em; text-transform:uppercase}
+  .day-head .today{background:var(--vermillion); color:#fff; font-size:.72rem; font-weight:700;
+    padding:2px 8px; border-radius:999px; letter-spacing:.06em}
+  .items{display:grid; gap:10px}
+  .item{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:14px 16px; display:flex; gap:14px}
+  .item .time{flex:0 0 52px; font-weight:700; color:var(--indigo); font-variant-numeric:tabular-nums; padding-top:1px}
+  .item .time:empty::before{content:"—"; color:var(--muted); font-weight:400}
+  .item .body{flex:1; min-width:0}
+  .item .title{font-weight:700; margin:0}
+  .item .place{color:var(--muted); font-size:.9rem; margin:1px 0 0}
+  .item .notes{margin:6px 0 0; font-size:.93rem; white-space:pre-line}
+  .item .row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .chip{font-size:.74rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    padding:3px 9px; border-radius:999px}
+  .chip.booked{background:var(--green-soft); color:var(--green)}
+  .chip.tobook{background:var(--amber-soft); color:var(--amber)}
+  .chip.idea{background:var(--indigo-soft); color:var(--indigo)}
+  .chip.ruledout{background:var(--grey-soft); color:var(--muted)}
+  .icon-btn{background:none; border:none; min-width:38px; min-height:38px; padding:6px;
+    border-radius:10px; color:var(--muted); font-size:.86rem; font-weight:600}
+  .icon-btn:hover{background:var(--grey-soft)}
+  .spacer{flex:1}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; margin:0 0 14px}
+  .card h3{font-size:1.08rem; margin-bottom:8px}
+  .card p{margin:6px 0}
+  .card ul{margin:6px 0; padding-left:20px}
+  .card li{margin:4px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+
+  /* ---------- Forms ---------- */
+  form.editor{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; margin:0 0 18px; display:grid; gap:12px}
+  form.editor[hidden]{display:none}
+  form.editor h3{font-size:1.05rem}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:520px){ .grid2{grid-template-columns:1fr} }
+  label.field{display:grid; gap:5px; font-size:.86rem; font-weight:600; color:var(--muted)}
+  label.field input,label.field select,label.field textarea{
+    min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:12px;
+    background:var(--bg); color:var(--ink); font-weight:400; font-size:1rem; width:100%;
+  }
+  label.field textarea{min-height:84px; resize:vertical}
+  .form-actions{display:flex; gap:10px; flex-wrap:wrap}
+  .check{display:flex; align-items:center; gap:10px; min-height:44px; font-weight:600; cursor:pointer}
+  .check input{width:22px; height:22px; accent-color:var(--vermillion)}
+
+  /* ---------- Money ---------- */
+  .totals{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:0 0 14px}
+  .total{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:14px 16px}
+  .total .label{font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .total .value{font-size:1.32rem; font-weight:800; margin-top:2px; font-variant-numeric:tabular-nums}
+  .total .hint{font-size:.84rem; color:var(--muted)}
+  .bar{height:10px; background:var(--grey-soft); border-radius:999px; overflow:hidden; margin-top:8px}
+  .bar > div{height:100%; background:var(--green); border-radius:999px; transition:width .3s}
+  .bar > div.over{background:var(--vermillion)}
+  .cat-row{display:grid; grid-template-columns:110px 1fr auto; gap:10px; align-items:center; padding:6px 0; font-size:.92rem}
+  .cat-row .bar{margin:0}
+  .expense{display:flex; gap:12px; align-items:flex-start; background:var(--card);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:12px 16px; margin:0 0 10px}
+  .expense .body{flex:1; min-width:0}
+  .expense .title{font-weight:700; margin:0}
+  .expense .meta{color:var(--muted); font-size:.86rem; margin:1px 0 0}
+  .expense .amount{text-align:right; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .expense .amount .sub{display:block; font-weight:400; font-size:.82rem; color:var(--muted)}
+  .converter{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:end}
+  .converter .swap{font-size:1.2rem; color:var(--muted); padding-bottom:12px}
+  @media (max-width:520px){ .cat-row{grid-template-columns:92px 1fr auto} }
+
+  /* ---------- Journal ---------- */
+  .entry{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; margin:0 0 14px}
+  .entry .meta{display:flex; gap:10px; align-items:center; flex-wrap:wrap; color:var(--muted); font-size:.88rem}
+  .entry h3{font-size:1.15rem; margin:6px 0 4px}
+  .entry .text{white-space:pre-line; margin:4px 0 0}
+  .entry img{width:100%; height:auto; border-radius:12px; margin-top:12px; display:block}
+  .star{color:var(--amber); font-size:1.05rem}
+  .empty{border:1.5px dashed var(--line); border-radius:var(--radius); padding:26px 18px;
+    text-align:center; color:var(--muted); margin:0 0 14px}
+  .empty p{margin:4px 0}
+
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%) translateY(20px); z-index:60;
+    bottom:calc(88px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:999px;
+    font-weight:600; font-size:.92rem; opacity:0; pointer-events:none; transition:.25s;
+    max-width:calc(100vw - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  @media (min-width:760px){ .toast{bottom:28px} }
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:18px 16px 8px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important; scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">Family trip · Tokyo — Kamakura — Kyoto — Osaka</p>
+    <h1>Japan, 7–14 February 2027</h1>
+    <p class="sub">Marcus, Huong, Ut, Lily (6) and Leo (1). Into Tokyo Narita, home from Kansai — seven nights, cash on the ground, one Fuji view if the sky behaves.</p>
+    <div class="hero-meta">
+      <span class="count" id="countdown">…</span>
+      <span>3 adults + 2 children</span>
+      <span>Visa valid to 20 Feb 2027</span>
+      <span>Tết holiday 4–10 Feb</span>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 880 150" role="img" aria-label="Mt Fuji over the sea at Shichirigahama">
+    <rect width="880" height="150" fill="#24466e"/>
+    <circle cx="712" cy="46" r="27" fill="#d64533"/>
+    <path d="M120 132 L330 34 Q352 24 374 34 L584 132 Z" fill="#16283f"/>
+    <path d="M300 56 L330 34 Q352 24 374 34 L404 56 Q386 66 368 57 Q352 68 336 57 Q318 66 300 56 Z" fill="#f4f6f8"/>
+    <path d="M0 132 Q55 120 110 132 T220 132 T330 132 T440 132 T550 132 T660 132 T770 132 T880 132 L880 150 L0 150 Z" fill="#f4f6f8" opacity=".92"/>
+    <path d="M0 141 Q55 132 110 141 T220 141 T330 141 T440 141 T550 141 T660 141 T770 141 T880 141 L880 150 L0 150 Z" fill="#d64533" opacity=".55"/>
+  </svg>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabbar-inner" role="tablist">
+    <button role="tab" id="tab-plan" aria-selected="true" data-tab="plan"><span class="ico" aria-hidden="true">☰</span>Plan</button>
+    <button role="tab" id="tab-money" aria-selected="false" data-tab="money"><span class="ico" aria-hidden="true">¥</span>Money</button>
+    <button role="tab" id="tab-journal" aria-selected="false" data-tab="journal"><span class="ico" aria-hidden="true">✎</span>Journal</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= PLAN ================= -->
+  <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
+    <div class="section-head">
+      <div>
+        <h2>Day by day</h2>
+        <p>Tap Edit on anything to change it. Changes save in this browser.</p>
+      </div>
+      <button class="btn primary" id="add-item-btn" type="button">+ Add plan</button>
+    </div>
+
+    <p class="route" aria-label="Route">
+      <span class="stop">Ho Chi Minh City</span><span class="arrow">→</span>
+      <span class="stop">Tokyo · 3 nights</span><span class="arrow">→</span>
+      <span class="stop">Kamakura day trip</span><span class="arrow">→</span>
+      <span class="stop">Kyoto · 4 nights</span><span class="arrow">→</span>
+      <span class="stop">Osaka day trip</span><span class="arrow">→</span>
+      <span class="stop">Home from Kansai</span>
+    </p>
+
+    <form class="editor" id="item-form" hidden>
+      <h3 id="item-form-title">Add a plan</h3>
+      <input type="hidden" id="item-id" />
+      <div class="grid2">
+        <label class="field">Day
+          <select id="item-date"></select>
+        </label>
+        <label class="field">Time (optional)
+          <input id="item-time" type="time" />
+        </label>
+      </div>
+      <label class="field">What
+        <input id="item-title" required placeholder="e.g. TeamLab, ramen lunch, nap…" />
+      </label>
+      <label class="field">Where (optional)
+        <input id="item-place" placeholder="Place or station" />
+      </label>
+      <label class="field">Notes (optional)
+        <textarea id="item-notes" placeholder="Tickets, trains, things to remember…"></textarea>
+      </label>
+      <label class="field">Status
+        <select id="item-status">
+          <option value="booked">Booked</option>
+          <option value="tobook">To book</option>
+          <option value="idea" selected>Idea</option>
+          <option value="ruledout">Ruled out</option>
+        </select>
+      </label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save plan</button>
+        <button class="btn" type="button" data-close="item-form">Cancel</button>
+      </div>
+    </form>
+
+    <div id="days"></div>
+
+    <div class="card">
+      <h3>Hotels — still to book</h3>
+      <ul>
+        <li><strong>Tokyo, 7–10 Feb:</strong> MIMARU Tokyo Ueno Okachimachi, 38m² apartment. US$1,487 on Booking.com (free cancel to 31 Jan) or 37,180,797₫ on Agoda. Cheapest alternative seen: Airbnb house in Sumida, 8,153,510₫ before tax.</li>
+        <li><strong>Kyoto, 10–14 Feb:</strong> MIMARU Kyoto Shinmachi Sanjo, 40m² family apartment. US$790 free-cancel on Booking.com, about 20,175,842₫ on the official site. This is the decided pick.</li>
+        <li>One hotel payment on the TravelOne card completes its 3rd gift transaction (2 of 3 done). ShopBack pays 5.5% on Booking.com stays and 4% on Agoda, confirmed 70–120 days after the trip; Airbnb is not on ShopBack.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Checked and ruled out</h3>
+      <ul>
+        <li><strong>Waraku-an Guesthouse, Kyoto</strong> — fully booked 10–14 Feb on Booking.com and its own calendar, any party size. Shared baths, no elevator. Not chosen.</li>
+        <li><strong>Guest House Gajyun, Kyoto</strong> — children under 5 cannot stay, so Leo is barred; private rooms sleep max 2. Not chosen.</li>
+      </ul>
+      <p class="muted small">Kept here so nobody has to re-check them.</p>
+    </div>
+
+    <div class="card">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Food and travel on the ground are paid in <strong>cash yen</strong>, not card.</li>
+        <li>Leo flies as a lap infant. Three 20kg checked bags, one per adult; Lily has no checked bag.</li>
+        <li>Add the frequent-flyer number at online check-in, which opens 00:25 on Sat 6 Feb.</li>
+        <li>Booking codes are not printed on this page — add them to a plan's notes and they stay only in this browser.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= MONEY ================= -->
+  <section id="panel-money" role="tabpanel" aria-labelledby="tab-money" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Money</h2>
+        <p>Cash yen on the ground. Log it in seconds, settle up later.</p>
+      </div>
+      <button class="btn primary" id="add-expense-btn" type="button">+ Add expense</button>
+    </div>
+
+    <div class="totals" id="totals"></div>
+
+    <form class="editor" id="expense-form" hidden>
+      <h3 id="expense-form-title">Add an expense</h3>
+      <input type="hidden" id="expense-id" />
+      <label class="field">What
+        <input id="expense-title" required placeholder="e.g. Ramen for five, Enoden passes…" />
+      </label>
+      <div class="grid2">
+        <label class="field">Amount
+          <input id="expense-amount" type="number" inputmode="decimal" min="0" step="any" required placeholder="0" />
+        </label>
+        <label class="field">Currency
+          <select id="expense-currency">
+            <option value="JPY" selected>¥ Yen</option>
+            <option value="VND">₫ Dong</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="field">Category
+          <select id="expense-category">
+            <option>Food &amp; drink</option>
+            <option>Transport</option>
+            <option>Hotel</option>
+            <option>Flights</option>
+            <option>Tickets &amp; sights</option>
+            <option>Shopping</option>
+            <option>Kids</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="field">Paid by
+          <select id="expense-method">
+            <option value="cash" selected>Cash</option>
+            <option value="card">Card</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">Date
+        <input id="expense-date" type="date" required />
+      </label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save expense</button>
+        <button class="btn" type="button" data-close="expense-form">Cancel</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <h3>Yen ⇄ dong</h3>
+      <div class="converter">
+        <label class="field">Yen ¥
+          <input id="conv-jpy" type="number" inputmode="decimal" min="0" placeholder="1,000" />
+        </label>
+        <span class="swap" aria-hidden="true">⇄</span>
+        <label class="field">Dong ₫
+          <input id="conv-vnd" type="number" inputmode="decimal" min="0" placeholder="170,000" />
+        </label>
+      </div>
+      <p class="muted small" id="rate-note"></p>
+    </div>
+
+    <div class="card" id="category-card">
+      <h3>Where it went</h3>
+      <div id="categories"></div>
+    </div>
+
+    <h3 style="margin:18px 0 12px">All expenses</h3>
+    <div id="expenses"></div>
+
+    <div class="card">
+      <h3>Settings &amp; backup</h3>
+      <div class="grid2">
+        <label class="field">Exchange rate (₫ per ¥1)
+          <input id="set-rate" type="number" inputmode="decimal" min="1" step="any" />
+        </label>
+        <label class="field">Cash budget for Japan (¥, 0 = none)
+          <input id="set-budget" type="number" inputmode="numeric" min="0" step="1000" />
+        </label>
+      </div>
+      <p class="muted small">Everything is saved in this browser on this device. Export a backup before switching phones or clearing browser data.</p>
+      <div class="form-actions">
+        <button class="btn small" id="export-btn" type="button">Download backup</button>
+        <label class="btn small" for="import-file">Restore backup</label>
+        <input id="import-file" type="file" accept="application/json" hidden />
+        <button class="btn small danger" id="reset-btn" type="button">Reset to original trip</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNAL ================= -->
+  <section id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Journal</h2>
+        <p>A few lines each night. Future you says thanks.</p>
+      </div>
+      <button class="btn primary" id="add-entry-btn" type="button">+ Write</button>
+    </div>
+
+    <form class="editor" id="entry-form" hidden>
+      <h3 id="entry-form-title">New entry</h3>
+      <input type="hidden" id="entry-id" />
+      <div class="grid2">
+        <label class="field">Date
+          <input id="entry-date" type="date" required />
+        </label>
+        <label class="check"><input id="entry-star" type="checkbox" /> ★ A moment to keep</label>
+      </div>
+      <label class="field">Title (optional)
+        <input id="entry-title" placeholder="e.g. Fuji showed up" />
+      </label>
+      <label class="field">What happened
+        <textarea id="entry-text" required placeholder="Lily said… Leo did… The best bite was…"></textarea>
+      </label>
+      <label class="field">Photo (optional)
+        <input id="entry-photo" type="file" accept="image/*" />
+      </label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save entry</button>
+        <button class="btn" type="button" data-close="entry-form">Cancel</button>
+      </div>
+    </form>
+
+    <div id="entries"></div>
+  </section>
+</main>
+
+<footer>Japan 7–14 Feb 2027 · Saved in this browser · <span id="save-state">ready</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Japan Trip — standalone app.
+   No server, no account: all data lives in this browser's
+   localStorage, seeded with the real trip. Export/import in
+   the Money tab moves it between devices.
+   ============================================================ */
+var STORAGE_KEY = "japan-trip-2027-v1";
+var DAYS = [
+  { date:"2027-02-07", label:"Sun 7 Feb", where:"Arrive Tokyo" },
+  { date:"2027-02-08", label:"Mon 8 Feb", where:"Tokyo" },
+  { date:"2027-02-09", label:"Tue 9 Feb", where:"Kamakura day trip" },
+  { date:"2027-02-10", label:"Wed 10 Feb", where:"Tokyo → Kyoto" },
+  { date:"2027-02-11", label:"Thu 11 Feb", where:"Kyoto" },
+  { date:"2027-02-12", label:"Fri 12 Feb", where:"Kyoto · Osaka?" },
+  { date:"2027-02-13", label:"Sat 13 Feb", where:"Kyoto" },
+  { date:"2027-02-14", label:"Sun 14 Feb", where:"Fly home" }
+];
+var STATUS = { booked:"Booked", tobook:"To book", idea:"Idea", ruledout:"Ruled out" };
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+function seed(){
+  var items = [
+    ["2027-02-07","00:25","Flight VN306, Ho Chi Minh City → Tokyo Narita","SGN → NRT","Lands 07:45. Leo is a lap infant; 3×20kg checked bags (one per adult), Lily has no checked bag. Online check-in opens 00:25 on Sat 6 Feb — add the frequent-flyer number then.","booked"],
+    ["2027-02-07","","Check in: MIMARU Tokyo Ueno Okachimachi","Ueno, Tokyo · 3 nights","38m² apartment. US$1,487 on Booking.com (free cancel to 31 Jan) or 37,180,797₫ on Agoda. Paying by TravelOne completes its 3rd gift transaction.","tobook"],
+    ["2027-02-07","","Easy first day","Around Ueno","Land, transfer, settle in. Nothing ambitious with two kids after a red-eye.","idea"],
+    ["2027-02-08","","Tokyo day","Tokyo","Details to add — pick one big thing, leave room for naps.","idea"],
+    ["2027-02-09","08:05","Train to Kamakura","Tokyo Station → Kamakura","JR Yokosuka Line direct, ~55–60 min, ¥1,040/adult one-way (Lily half, Leo free). Allow ~15 min from Ueno to Tokyo Station. Sample train 08:05 → 09:02; 5–8 trains an hour.","idea"],
+    ["2027-02-09","","Great Buddha (Kōtoku-in)","Hase, Kamakura","Enoden from Kamakura Station to Hase. Opens 08:00, ¥300. Enoden 1-day pass ¥800/adult, ¥400/child.","idea"],
+    ["2027-02-09","09:30","Shichirigahama Beach — Mt Fuji view","Shichirigahama, Kamakura","Best 9:30–10:00 on a clear morning; February is the clearest month for Fuji. Cold and windy — bundle Lily and Leo up, Leo in the carrier. Cloudy? The beach and Buddha still carry the day.","idea"],
+    ["2027-02-09","","Kamakura-Kōkōmae crossing","Enoden line","The Slam Dunk photo spot, 1 min from the station. Then back along the coast; Enoshima if energy allows. Aim to leave by late afternoon.","idea"],
+    ["2027-02-10","","Train Tokyo → Kyoto","Shinkansen","To book. Move day — keep it simple, snacks for the train.","tobook"],
+    ["2027-02-10","","Check in: MIMARU Kyoto Shinmachi Sanjo","Kyoto · 4 nights","40m² family apartment, the decided pick. US$790 free-cancel on Booking.com (US$733 non-refundable), about 20,175,842₫ on the official site.","tobook"],
+    ["2027-02-11","","Kyoto day","Kyoto","Details to add.","idea"],
+    ["2027-02-12","","Osaka day trip — pick the day","Osaka (from Kyoto)","Universal Studios Japan and/or Dotonbori, no Osaka hotel night. This slot is a placeholder: move it to whichever of 11–13 Feb suits the weather and the kids.","idea"],
+    ["2027-02-13","","Kyoto day + pack","Kyoto","Last full day. Pack tonight — tomorrow starts before dawn.","idea"],
+    ["2027-02-14","04:30","Kyoto → Kansai Airport","KIX","Limousine bus 04:30 → KIX 06:07, or Haruka train 05:45 → KIX 07:05–07:10. Pick one and book if needed.","tobook"],
+    ["2027-02-14","09:30","Flight VJ829, Kansai → Ho Chi Minh City","KIX → SGN","Lands 13:30. Confirmed.","booked"]
+  ].map(function(r){
+    return { id:uid()+Math.random().toString(36).slice(2,6), date:r[0], time:r[1], title:r[2], place:r[3], notes:r[4], status:r[5] };
+  });
+  return {
+    items: items,
+    expenses: [
+      { id:uid(), title:"Flights VN306 + VJ829 (all five)", amount:109331049, currency:"VND",
+        category:"Flights", method:"card", date:"2026-12-07" }
+    ],
+    journal: [],
+    settings: { rate:170, cashBudgetJPY:0 }
+  };
+}
+
+var state;
+try {
+  var raw = localStorage.getItem(STORAGE_KEY);
+  state = raw ? JSON.parse(raw) : seed();
+  if (!state.items || !state.expenses || !state.journal || !state.settings) state = seed();
+} catch (e) { state = seed(); }
+
+function save(msg){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    document.getElementById("save-state").textContent = "saved " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  } catch (e) {
+    toast("Could not save — browser storage is full. Export a backup and remove a photo.");
+  }
+  if (msg) toast(msg);
+}
+var toastTimer;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* Two-tap confirm: works everywhere, no blocking dialogs. */
+function arm(btn, label, action){
+  if (btn.dataset.armed) { btn.dataset.armed=""; action(); return; }
+  var original = btn.textContent;
+  btn.dataset.armed = "1";
+  btn.textContent = label;
+  setTimeout(function(){ if (btn.dataset.armed){ btn.dataset.armed=""; btn.textContent = original; } }, 3500);
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function fmtDate(iso){
+  var d = new Date(iso + "T00:00:00");
+  return d.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short", year:"numeric" });
+}
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+/* ---------- Countdown ---------- */
+(function(){
+  var start = new Date("2027-02-07T00:25:00+07:00");
+  var end = new Date("2027-02-14T23:59:59+09:00");
+  var now = new Date();
+  var el = document.getElementById("countdown");
+  if (now < start) {
+    var days = Math.ceil((start - now) / 86400000);
+    el.textContent = days === 1 ? "Tomorrow we fly" : days + " days to go";
+  } else if (now <= end) {
+    el.textContent = "You are in Japan";
+  } else {
+    el.textContent = "Trip done — journal below";
+  }
+})();
+
+/* ---------- Tabs ---------- */
+var tabs = document.querySelectorAll("[data-tab]");
+function showTab(name){
+  tabs.forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); });
+  ["plan","money","journal"].forEach(function(n){
+    document.getElementById("panel-" + n).hidden = n !== name;
+  });
+  window.scrollTo({ top: 0 });
+}
+tabs.forEach(function(b){ b.addEventListener("click", function(){ showTab(b.dataset.tab); }); });
+
+document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click", function(){ document.getElementById(b.dataset.close).hidden = true; });
+});
+function openForm(id){
+  var f = document.getElementById(id);
+  f.hidden = false;
+  f.scrollIntoView({ behavior:"smooth", block:"start" });
+  var first = f.querySelector("input:not([type=hidden]),select,textarea");
+  if (first) setTimeout(function(){ first.focus({ preventScroll:true }); }, 350);
+}
+
+/* ---------- Plan ---------- */
+var itemDateSel = document.getElementById("item-date");
+DAYS.forEach(function(d){
+  var o = document.createElement("option");
+  o.value = d.date; o.textContent = d.label + " — " + d.where;
+  itemDateSel.appendChild(o);
+});
+
+function renderPlan(){
+  var today = todayISO();
+  var html = DAYS.map(function(day){
+    var dayItems = state.items
+      .filter(function(i){ return i.date === day.date; })
+      .sort(function(a,b){ return (a.time || "99") < (b.time || "99") ? -1 : 1; });
+    var itemsHtml = dayItems.length ? dayItems.map(function(i){
+      return '<article class="item">' +
+        '<div class="time">' + esc(i.time) + '</div>' +
+        '<div class="body">' +
+          '<p class="title">' + esc(i.title) + '</p>' +
+          (i.place ? '<p class="place">' + esc(i.place) + '</p>' : '') +
+          (i.notes ? '<p class="notes">' + esc(i.notes) + '</p>' : '') +
+          '<div class="row"><span class="chip ' + esc(i.status) + '">' + esc(STATUS[i.status] || i.status) + '</span>' +
+          '<span class="spacer"></span>' +
+          '<button class="icon-btn" type="button" data-edit-item="' + i.id + '">Edit</button>' +
+          '<button class="icon-btn" type="button" data-del-item="' + i.id + '">Delete</button></div>' +
+        '</div></article>';
+    }).join("") : '<div class="empty"><p>Nothing planned yet.</p></div>';
+    return '<div class="day"><div class="day-head"><span class="date">' + day.label + '</span>' +
+      '<span class="where">' + day.where + '</span>' +
+      (today === day.date ? '<span class="today">TODAY</span>' : '') +
+      '</div><div class="items">' + itemsHtml + '</div></div>';
+  }).join("");
+  document.getElementById("days").innerHTML = html;
+}
+
+document.getElementById("add-item-btn").addEventListener("click", function(){
+  document.getElementById("item-form").reset();
+  document.getElementById("item-id").value = "";
+  document.getElementById("item-form-title").textContent = "Add a plan";
+  var today = todayISO();
+  itemDateSel.value = DAYS.some(function(d){ return d.date === today; }) ? today : DAYS[0].date;
+  openForm("item-form");
+});
+document.getElementById("item-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var id = document.getElementById("item-id").value;
+  var data = {
+    date: itemDateSel.value,
+    time: document.getElementById("item-time").value,
+    title: document.getElementById("item-title").value.trim(),
+    place: document.getElementById("item-place").value.trim(),
+    notes: document.getElementById("item-notes").value.trim(),
+    status: document.getElementById("item-status").value
+  };
+  if (!data.title) return;
+  if (id) {
+    var it = state.items.find(function(i){ return i.id === id; });
+    if (it) Object.assign(it, data);
+  } else {
+    data.id = uid(); state.items.push(data);
+  }
+  e.target.hidden = true;
+  save("Plan saved"); renderPlan();
+});
+document.getElementById("days").addEventListener("click", function(e){
+  var edit = e.target.closest("[data-edit-item]");
+  var del = e.target.closest("[data-del-item]");
+  if (edit) {
+    var i = state.items.find(function(x){ return x.id === edit.dataset.editItem; });
+    if (!i) return;
+    document.getElementById("item-id").value = i.id;
+    itemDateSel.value = i.date;
+    document.getElementById("item-time").value = i.time || "";
+    document.getElementById("item-title").value = i.title;
+    document.getElementById("item-place").value = i.place || "";
+    document.getElementById("item-notes").value = i.notes || "";
+    document.getElementById("item-status").value = i.status;
+    document.getElementById("item-form-title").textContent = "Edit plan";
+    openForm("item-form");
+  }
+  if (del) {
+    var item = state.items.find(function(x){ return x.id === del.dataset.delItem; });
+    if (item) arm(del, "Sure?", function(){
+      state.items = state.items.filter(function(x){ return x.id !== item.id; });
+      save("Deleted"); renderPlan();
+    });
+  }
+});
+
+/* ---------- Money ---------- */
+function toVND(e){ return e.currency === "JPY" ? e.amount * state.settings.rate : e.amount; }
+function toJPY(e){ return e.currency === "JPY" ? e.amount : e.amount / state.settings.rate; }
+
+function renderMoney(){
+  var rate = state.settings.rate;
+  var totalVND = state.expenses.reduce(function(s,e){ return s + toVND(e); }, 0);
+  var cashJPY = state.expenses.filter(function(e){ return e.method === "cash"; })
+    .reduce(function(s,e){ return s + toJPY(e); }, 0);
+  var budget = state.settings.cashBudgetJPY;
+  var groundVND = state.expenses.filter(function(e){ return e.category !== "Flights" && e.category !== "Hotel"; })
+    .reduce(function(s,e){ return s + toVND(e); }, 0);
+
+  var budgetHtml = "";
+  if (budget > 0) {
+    var pct = Math.min(100, cashJPY / budget * 100);
+    budgetHtml = '<div class="bar"><div class="' + (cashJPY > budget ? "over" : "") + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="hint">' + (cashJPY > budget
+        ? "¥" + fmt(cashJPY - budget) + " over budget"
+        : "¥" + fmt(budget - cashJPY) + " left of ¥" + fmt(budget)) + '</div>';
+  } else {
+    budgetHtml = '<div class="hint">Set a cash budget in Settings below</div>';
+  }
+
+  document.getElementById("totals").innerHTML =
+    '<div class="total"><div class="label">Trip total so far</div><div class="value">' + fmt(totalVND) + '₫</div>' +
+      '<div class="hint">≈ ¥' + fmt(totalVND / rate) + ' at ¥1 = ' + fmt(rate) + '₫</div></div>' +
+    '<div class="total"><div class="label">Cash spent in Japan</div><div class="value">¥' + fmt(cashJPY) + '</div>' + budgetHtml + '</div>' +
+    '<div class="total"><div class="label">On the ground</div><div class="value">' + fmt(groundVND) + '₫</div>' +
+      '<div class="hint">Excludes flights and hotels</div></div>';
+
+  document.getElementById("rate-note").textContent =
+    "Using ¥1 = " + fmt(rate) + "₫. Change it in Settings when you exchange cash — totals update everywhere.";
+
+  var byCat = {};
+  state.expenses.forEach(function(e){ byCat[e.category] = (byCat[e.category] || 0) + toVND(e); });
+  var cats = Object.keys(byCat).sort(function(a,b){ return byCat[b] - byCat[a]; });
+  var max = cats.length ? byCat[cats[0]] : 1;
+  document.getElementById("categories").innerHTML = cats.length ? cats.map(function(c){
+    return '<div class="cat-row"><span>' + esc(c) + '</span>' +
+      '<div class="bar"><div style="width:' + (byCat[c] / max * 100) + '%"></div></div>' +
+      '<strong>' + fmt(byCat[c]) + '₫</strong></div>';
+  }).join("") : '<p class="muted">No expenses yet.</p>';
+
+  var sorted = state.expenses.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  document.getElementById("expenses").innerHTML = sorted.length ? sorted.map(function(e){
+    var main = e.currency === "JPY" ? "¥" + fmt(e.amount) : fmt(e.amount) + "₫";
+    var sub = e.currency === "JPY" ? "≈ " + fmt(toVND(e)) + "₫" : "≈ ¥" + fmt(toJPY(e));
+    return '<article class="expense"><div class="body">' +
+      '<p class="title">' + esc(e.title) + '</p>' +
+      '<p class="meta">' + fmtDate(e.date) + ' · ' + esc(e.category) + ' · ' + (e.method === "cash" ? "Cash" : "Card") + '</p>' +
+      '<div class="row" style="display:flex;gap:4px;margin-top:4px">' +
+      '<button class="icon-btn" type="button" data-edit-expense="' + e.id + '">Edit</button>' +
+      '<button class="icon-btn" type="button" data-del-expense="' + e.id + '">Delete</button></div>' +
+      '</div><div class="amount">' + main + '<span class="sub">' + sub + '</span></div></article>';
+  }).join("") : '<div class="empty"><p>No expenses yet. The first ramen goes here.</p></div>';
+
+  document.getElementById("set-rate").value = rate;
+  document.getElementById("set-budget").value = budget;
+}
+
+document.getElementById("add-expense-btn").addEventListener("click", function(){
+  document.getElementById("expense-form").reset();
+  document.getElementById("expense-id").value = "";
+  document.getElementById("expense-date").value = todayISO();
+  document.getElementById("expense-form-title").textContent = "Add an expense";
+  openForm("expense-form");
+});
+document.getElementById("expense-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var id = document.getElementById("expense-id").value;
+  var data = {
+    title: document.getElementById("expense-title").value.trim(),
+    amount: parseFloat(document.getElementById("expense-amount").value),
+    currency: document.getElementById("expense-currency").value,
+    category: document.getElementById("expense-category").value,
+    method: document.getElementById("expense-method").value,
+    date: document.getElementById("expense-date").value
+  };
+  if (!data.title || !(data.amount > 0) || !data.date) return;
+  if (id) {
+    var ex = state.expenses.find(function(x){ return x.id === id; });
+    if (ex) Object.assign(ex, data);
+  } else {
+    data.id = uid(); state.expenses.push(data);
+  }
+  e.target.hidden = true;
+  save("Expense saved"); renderMoney();
+});
+document.getElementById("expenses").addEventListener("click", function(e){
+  var edit = e.target.closest("[data-edit-expense]");
+  var del = e.target.closest("[data-del-expense]");
+  if (edit) {
+    var x = state.expenses.find(function(v){ return v.id === edit.dataset.editExpense; });
+    if (!x) return;
+    document.getElementById("expense-id").value = x.id;
+    document.getElementById("expense-title").value = x.title;
+    document.getElementById("expense-amount").value = x.amount;
+    document.getElementById("expense-currency").value = x.currency;
+    document.getElementById("expense-category").value = x.category;
+    document.getElementById("expense-method").value = x.method;
+    document.getElementById("expense-date").value = x.date;
+    document.getElementById("expense-form-title").textContent = "Edit expense";
+    openForm("expense-form");
+  }
+  if (del) {
+    var item = state.expenses.find(function(v){ return v.id === del.dataset.delExpense; });
+    if (item) arm(del, "Sure?", function(){
+      state.expenses = state.expenses.filter(function(v){ return v.id !== item.id; });
+      save("Deleted"); renderMoney();
+    });
+  }
+});
+
+/* Converter */
+var convJPY = document.getElementById("conv-jpy");
+var convVND = document.getElementById("conv-vnd");
+convJPY.addEventListener("input", function(){
+  var v = parseFloat(convJPY.value);
+  convVND.value = isNaN(v) ? "" : Math.round(v * state.settings.rate);
+});
+convVND.addEventListener("input", function(){
+  var v = parseFloat(convVND.value);
+  convJPY.value = isNaN(v) ? "" : Math.round(v / state.settings.rate);
+});
+
+/* Settings + backup */
+document.getElementById("set-rate").addEventListener("change", function(e){
+  var v = parseFloat(e.target.value);
+  if (v > 0) { state.settings.rate = v; save("Rate updated"); renderMoney(); }
+});
+document.getElementById("set-budget").addEventListener("change", function(e){
+  var v = parseFloat(e.target.value);
+  state.settings.cashBudgetJPY = isNaN(v) || v < 0 ? 0 : v;
+  save("Budget updated"); renderMoney();
+});
+document.getElementById("export-btn").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "japan-trip-backup-" + todayISO() + ".json";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("Backup downloaded");
+});
+document.getElementById("import-file").addEventListener("change", function(e){
+  var file = e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var data = JSON.parse(reader.result);
+      if (!data.items || !data.expenses || !data.journal || !data.settings) throw new Error("bad file");
+      state = data; save("Backup restored");
+      renderPlan(); renderMoney(); renderJournal();
+    } catch (err) { toast("That file is not a Japan trip backup."); }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+document.getElementById("reset-btn").addEventListener("click", function(e){
+  arm(e.currentTarget, "Erase everything? Tap again", function(){
+    state = seed(); save("Reset to the original trip");
+    renderPlan(); renderMoney(); renderJournal();
+  });
+});
+
+/* ---------- Journal ---------- */
+function renderJournal(){
+  var sorted = state.journal.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  document.getElementById("entries").innerHTML = sorted.length ? sorted.map(function(en){
+    return '<article class="entry">' +
+      '<div class="meta"><span>' + fmtDate(en.date) + '</span>' +
+      (en.star ? '<span class="star" aria-label="Starred moment">★</span>' : '') +
+      '<span class="spacer"></span>' +
+      '<button class="icon-btn" type="button" data-edit-entry="' + en.id + '">Edit</button>' +
+      '<button class="icon-btn" type="button" data-del-entry="' + en.id + '">Delete</button></div>' +
+      (en.title ? '<h3>' + esc(en.title) + '</h3>' : '') +
+      '<p class="text">' + esc(en.text) + '</p>' +
+      (en.photo ? '<img src="' + en.photo + '" alt="Journal photo from ' + fmtDate(en.date) + '" />' : '') +
+      '</article>';
+  }).join("") :
+  '<div class="empty"><p><strong>Nothing here yet.</strong></p>' +
+  '<p>First entry idea, 7 Feb: the landing, the cold air, Lily’s first reaction to Japan.</p></div>';
+}
+
+document.getElementById("add-entry-btn").addEventListener("click", function(){
+  document.getElementById("entry-form").reset();
+  document.getElementById("entry-id").value = "";
+  document.getElementById("entry-date").value = todayISO();
+  document.getElementById("entry-form-title").textContent = "New entry";
+  openForm("entry-form");
+});
+
+/* Downscale photos so localStorage survives the trip. */
+function readPhoto(file, done){
+  if (!file) return done(null);
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    var max = 1100;
+    var scale = Math.min(1, max / Math.max(img.width, img.height));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    done(canvas.toDataURL("image/jpeg", 0.72));
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); done(null); };
+  img.src = url;
+}
+
+document.getElementById("entry-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var id = document.getElementById("entry-id").value;
+  var data = {
+    date: document.getElementById("entry-date").value,
+    star: document.getElementById("entry-star").checked,
+    title: document.getElementById("entry-title").value.trim(),
+    text: document.getElementById("entry-text").value.trim()
+  };
+  if (!data.date || !data.text) return;
+  var file = document.getElementById("entry-photo").files[0];
+  readPhoto(file, function(photo){
+    if (id) {
+      var en = state.journal.find(function(x){ return x.id === id; });
+      if (en) { Object.assign(en, data); if (photo) en.photo = photo; }
+    } else {
+      data.id = uid(); data.photo = photo; state.journal.push(data);
+    }
+    e.target.hidden = true;
+    save("Entry saved"); renderJournal();
+  });
+});
+document.getElementById("entries").addEventListener("click", function(e){
+  var edit = e.target.closest("[data-edit-entry]");
+  var del = e.target.closest("[data-del-entry]");
+  if (edit) {
+    var en = state.journal.find(function(x){ return x.id === edit.dataset.editEntry; });
+    if (!en) return;
+    document.getElementById("entry-id").value = en.id;
+    document.getElementById("entry-date").value = en.date;
+    document.getElementById("entry-star").checked = !!en.star;
+    document.getElementById("entry-title").value = en.title || "";
+    document.getElementById("entry-text").value = en.text;
+    document.getElementById("entry-photo").value = "";
+    document.getElementById("entry-form-title").textContent = "Edit entry";
+    openForm("entry-form");
+  }
+  if (del) {
+    var item = state.journal.find(function(x){ return x.id === del.dataset.delEntry; });
+    if (item) arm(del, "Sure?", function(){
+      state.journal = state.journal.filter(function(x){ return x.id !== item.id; });
+      save("Deleted"); renderJournal();
+    });
+  }
+});
+
+/* ---------- Go ---------- */
+renderPlan();
+renderMoney();
+renderJournal();
+</script>
+</body>
+</html>
