@@ -115,8 +115,12 @@
   .chip.soldout{background:var(--vermillion-soft); color:var(--vermillion)}
   .chip.limited{background:var(--amber-soft); color:var(--amber)}
   .chip.added{background:var(--indigo-soft); color:var(--indigo)}
-  .hotel .hotel-link{display:inline-flex; align-items:center; min-height:38px; margin-top:6px;
-    color:var(--vermillion); font-weight:700; font-size:.92rem; text-underline-offset:3px}
+  .hotel-links{display:flex; flex-direction:column; align-items:flex-start; margin:2px 0 2px}
+  .hotel .hotel-link{display:inline-flex; align-items:center; min-height:38px; padding:4px 0;
+    color:var(--vermillion); font-weight:700; font-size:.95rem;
+    text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px}
+  .hotel .hotel-link:focus-visible{outline:3px solid var(--vermillion); outline-offset:2px; border-radius:4px}
+  .hotel .hotel-no-link{color:var(--muted); font-style:italic; font-size:.93rem}
   .hotel-group{margin:14px 0 2px; font-size:.82rem; font-weight:700; letter-spacing:.06em;
     text-transform:uppercase; color:var(--indigo)}
   .hotel{padding:11px 0; border-top:1px solid var(--line)}
@@ -306,6 +310,10 @@
           <span class="chip available">Available</span>
           <span class="chip limited">Only 1 room left</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/mimaru-tokyo-ueno-okachimachi.vi.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+          <a class="hotel-link" href="https://www.agoda.com/mimaru-tokyo-ueno-okachimachi/hotel/tokyo-jp.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Agoda ↗</a>
+        </div>
         <p class="price">Booking.com <strong>US$1,482.55</strong> incl. taxes — free cancel before 31 Jan 2027, nothing to pay until 29 Jan. Agoda <strong>36,967,098₫</strong> incl. taxes — free cancel before 31 Jan 2027.</p>
         <p class="muted">Tokyo accommodation tax is payable at the property and is not included.</p>
       </div>
@@ -315,6 +323,9 @@
           <span class="hotel-name">Airbnb Sumida house — 3BR, sleeps 8</span>
           <span class="chip soldout">Sold out</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1353946591209570867" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
+        </div>
         <p class="muted">No availability for 7–10 Feb 2027 as of 10 Dec 2026.</p>
       </div>
 
@@ -322,6 +333,9 @@
         <div class="hotel-head">
           <span class="hotel-name">Airbnb Asakusabashi — 2BR, sleeps 5, Superhost Mai</span>
           <span class="chip available">Available</span>
+        </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1475182364593272245" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
         </div>
         <p class="price"><strong>16,979,388₫</strong> total as quoted — free cancel before 8 Jan 2027.</p>
       </div>
@@ -332,9 +346,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1430860135900184029" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
+        </div>
         <p class="price"><strong>13,268,452₫</strong> before tax — all-in total unverified.</p>
         <p class="muted">Entire house near Ueno Station, sleeps 10 — 7-min walk to Ueno Station.</p>
-        <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1430860135900184029" target="_blank" rel="noopener noreferrer">View on Airbnb ↗</a>
       </div>
 
       <div class="hotel">
@@ -343,9 +359,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/tokyo-k.vi.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+        </div>
         <p class="price"><strong>US$693</strong> total — free cancel before 17 Jan 2027.</p>
         <p class="muted">Family Suite 45m², max 3 adults + 2 children — Metro Bakuroyokoyama 150m.</p>
-        <a class="hotel-link" href="https://www.booking.com/hotel/jp/tokyo-k.vi.html" target="_blank" rel="noopener noreferrer">View on Booking.com ↗</a>
       </div>
 
       <div class="hotel">
@@ -354,9 +372,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/hanayado-asakusa-2.vi.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+        </div>
         <p class="price"><strong>US$335</strong> free-cancel (US$302 non-refundable) — free cancel before 2 Feb 2027.</p>
         <p class="muted">Whole apartment 40m², max 3 adults + 2 children, crib on request — Asakusa Station 350m.</p>
-        <a class="hotel-link" href="https://www.booking.com/hotel/jp/hanayado-asakusa-2.vi.html" target="_blank" rel="noopener noreferrer">View on Booking.com ↗</a>
       </div>
 
       <div class="hotel">
@@ -365,9 +385,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/koko-residence-qian-cao-katupaqiao.vi.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+        </div>
         <p class="price"><strong>US$603</strong> incl. taxes — free cancel before 31 Jan 2027.</p>
         <p class="muted">Superior Room 28m², max 3 adults + 2 children (tight for 5; larger rooms US$756–US$1,029) — Asakusa Station 550m.</p>
-        <a class="hotel-link" href="https://www.booking.com/hotel/jp/koko-residence-qian-cao-katupaqiao.vi.html" target="_blank" rel="noopener noreferrer">View on Booking.com ↗</a>
       </div>
 
       <div class="hotel">
@@ -376,9 +398,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.agoda.com/minn-oku-asakusa/hotel/taito-ku-jp.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Agoda ↗</a>
+        </div>
         <p class="price"><strong>US$618</strong> non-refundable / <strong>US$723</strong> free-cancel before 31 Jan 2027.</p>
         <p class="muted">Standard Room 25m², max 5, full kitchen — Asakusa Subway Station 780m.</p>
-        <a class="hotel-link" href="https://www.agoda.com/minn-oku-asakusa/hotel/taito-ku-jp.html" target="_blank" rel="noopener noreferrer">View on Agoda ↗</a>
       </div>
 
       <div class="hotel">
@@ -387,9 +411,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1773672197030541129" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
+        </div>
         <p class="price"><strong>11,876,993₫</strong> incl. all fees — free cancel before 2 Feb 2027.</p>
         <p class="muted">Whole apartment 42m², sleeps 6, crib/high chair — 10-min walk to Asakusa Station, no elevator.</p>
-        <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1773672197030541129" target="_blank" rel="noopener noreferrer">View on Airbnb ↗</a>
       </div>
 
       <p class="hotel-group">Kyoto · 10–14 Feb 2027 · 4 nights</p>
@@ -398,6 +424,10 @@
         <div class="hotel-head">
           <span class="hotel-name">MIMARU Kyoto Shinmachi Sanjo — Family 1-Bedroom 40m²</span>
           <span class="chip available">Available</span>
+        </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/mimaru-kyoto-shinmachi-sanjo.vi.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+          <a class="hotel-link" href="https://mimaruhotels.com/en/hotel/shinmachi-sanjo/" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on the official MIMARU site ↗</a>
         </div>
         <p class="price">Booking.com <strong>US$725</strong> free-cancel before 3 Feb 2027 (US$672 non-refundable), down from US$790. This is the decided pick.</p>
         <p>All room types available on Booking.com: Japanese 35m² US$725 · Pokémon ROOM US$1,045 · Deluxe Family/Japanese 60m² US$942 · Connecting 80m² US$1,449.</p>
@@ -409,6 +439,9 @@
           <span class="hotel-name">Airbnb 22 Momiji</span>
           <span class="chip available">Available</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1716601951808498042" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
+        </div>
         <p class="price"><strong>22,130,482₫</strong> before tax — free cancel before 11 Jan 2027.</p>
       </div>
 
@@ -416,6 +449,9 @@
         <div class="hotel-head">
           <span class="hotel-name">Airbnb Mujin Tei</span>
           <span class="chip available">Available</span>
+        </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1731661047220302144" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
         </div>
         <p class="price"><strong>29,241,777₫</strong> before tax — free cancel before 11 Jan 2027.</p>
       </div>
@@ -425,6 +461,7 @@
           <span class="hotel-name">One More Heart Fushimi Inari</span>
           <span class="chip soldout">Sold out</span>
         </div>
+        <p class="hotel-no-link">No listing link available — sold out</p>
         <p class="muted">No availability for 10–14 Feb 2027 as of 10 Dec 2026.</p>
       </div>
 
@@ -433,6 +470,9 @@
           <span class="hotel-name">Yuno Yado Shoei</span>
           <span class="chip available">Available</span>
           <span class="chip limited">Only 1 room left</span>
+        </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/yuno-yado-shoei.vi.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
         </div>
         <p class="price"><strong>US$1,097</strong> partner offer — free cancel before 5 Feb 2027. Other rates run up to US$2,251 with meals.</p>
       </div>
@@ -443,9 +483,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/mimaru-jing-du-station.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+        </div>
         <p class="price"><strong>US$967</strong> free-cancel before 3 Feb 2027 (US$898 non-refundable).</p>
         <p class="muted">Family Apartment 40m², max 3 adults + 2 children — right next to Kyoto Station.</p>
-        <a class="hotel-link" href="https://www.booking.com/hotel/jp/mimaru-jing-du-station.html" target="_blank" rel="noopener noreferrer">View on Booking.com ↗</a>
       </div>
 
       <div class="hotel">
@@ -454,9 +496,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/resi-stay-sun-chlorella.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+        </div>
         <p class="price"><strong>US$349</strong> free-cancel before 8 Feb 2027 (US$331 non-refundable).</p>
         <p class="muted">Standard Family Room 33m², max 3 adults + 2 children — ~10-min walk from Kyoto Station, free shuttle.</p>
-        <a class="hotel-link" href="https://www.booking.com/hotel/jp/resi-stay-sun-chlorella.html" target="_blank" rel="noopener noreferrer">View on Booking.com ↗</a>
       </div>
 
       <div class="hotel">
@@ -465,9 +509,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.booking.com/hotel/jp/minn-sanjo.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Booking.com ↗</a>
+        </div>
         <p class="price"><strong>US$822</strong> free-cancel before 3 Feb 2027 (US$719 non-refundable).</p>
         <p class="muted">Deluxe Suite 6 Beds 55m², max 3 adults + 2 children — Gion/Higashiyama.</p>
-        <a class="hotel-link" href="https://www.booking.com/hotel/jp/minn-sanjo.html" target="_blank" rel="noopener noreferrer">View on Booking.com ↗</a>
       </div>
 
       <div class="hotel">
@@ -476,9 +522,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.agoda.com/resi-stay-cotorune-kyoto/hotel/kyoto-jp.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Agoda ↗</a>
+        </div>
         <p class="price"><strong>US$356</strong> free-cancel before 8 Feb 2027 (US$336 almost non-refundable) — cleaning fee and tax extra.</p>
         <p class="muted">Standard Quad 20m², max 5 guests — Kyoto Station 480m.</p>
-        <a class="hotel-link" href="https://www.agoda.com/resi-stay-cotorune-kyoto/hotel/kyoto-jp.html" target="_blank" rel="noopener noreferrer">View on Agoda ↗</a>
       </div>
 
       <div class="hotel">
@@ -487,9 +535,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.agoda.com/resi-stay-nishiki/hotel/kyoto-jp.html" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Agoda ↗</a>
+        </div>
         <p class="price"><strong>US$764</strong> free-cancel before 8 Feb 2027 (US$732 non-refundable) — cleaning fee and tax extra.</p>
         <p class="muted">Superior Garden View 30m², max 5 guests, full kitchen — Karasuma Station 330m, Nishiki Market 100m.</p>
-        <a class="hotel-link" href="https://www.agoda.com/resi-stay-nishiki/hotel/kyoto-jp.html" target="_blank" rel="noopener noreferrer">View on Agoda ↗</a>
       </div>
 
       <div class="hotel">
@@ -498,9 +548,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1794207491097447867" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
+        </div>
         <p class="price"><strong>US$621</strong> before tax — free cancel before 11 Jan 2027.</p>
         <p class="muted">Entire house 59.64m², sleeps 6, Superhost — Kyoto Station ~8-min walk.</p>
-        <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1794207491097447867" target="_blank" rel="noopener noreferrer">View on Airbnb ↗</a>
       </div>
 
       <div class="hotel">
@@ -509,9 +561,11 @@
           <span class="chip available">Available</span>
           <span class="chip added">Added 10 Dec 2026</span>
         </div>
+        <div class="hotel-links">
+          <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1797479677839668320" target="_blank" rel="noopener noreferrer">Check rooms &amp; facilities on Airbnb ↗</a>
+        </div>
         <p class="price"><strong>US$536</strong> before tax — free cancel before 11 Jan 2027.</p>
         <p class="muted">Entire house 41.76m², sleeps 5 — Higashiyama Station 4-min walk.</p>
-        <a class="hotel-link" href="https://www.airbnb.com.vn/rooms/1797479677839668320" target="_blank" rel="noopener noreferrer">View on Airbnb ↗</a>
       </div>
 
       <p class="muted small" style="margin-top:14px">One hotel payment on the TravelOne card completes its 3rd gift transaction (2 of 3 done). ShopBack pays 5.5% on Booking.com stays and 4% on Agoda, confirmed 70–120 days after the trip; Airbnb is not on ShopBack.</p>
