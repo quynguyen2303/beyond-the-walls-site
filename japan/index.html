@@ -111,6 +111,17 @@
   .chip.tobook{background:var(--amber-soft); color:var(--amber)}
   .chip.idea{background:var(--indigo-soft); color:var(--indigo)}
   .chip.ruledout{background:var(--grey-soft); color:var(--muted)}
+  .chip.available{background:var(--green-soft); color:var(--green)}
+  .chip.soldout{background:var(--vermillion-soft); color:var(--vermillion)}
+  .chip.limited{background:var(--amber-soft); color:var(--amber)}
+  .hotel-group{margin:14px 0 2px; font-size:.82rem; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--indigo)}
+  .hotel{padding:11px 0; border-top:1px solid var(--line)}
+  .hotel-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .hotel-name{font-weight:700}
+  .hotel.is-soldout .hotel-name{color:var(--muted)}
+  .hotel p{margin:4px 0 0; font-size:.93rem}
+  .hotel .price{font-variant-numeric:tabular-nums}
   .icon-btn{background:none; border:none; min-width:38px; min-height:38px; padding:6px;
     border-radius:10px; color:var(--muted); font-size:.86rem; font-weight:600}
   .icon-btn:hover{background:var(--grey-soft)}
@@ -282,11 +293,90 @@
 
     <div class="card">
       <h3>Hotels — still to book</h3>
-      <ul>
-        <li><strong>Tokyo, 7–10 Feb:</strong> MIMARU Tokyo Ueno Okachimachi, 38m² apartment. US$1,487 on Booking.com (free cancel to 31 Jan) or 37,180,797₫ on Agoda. Cheapest alternative seen: Airbnb house in Sumida, 8,153,510₫ before tax.</li>
-        <li><strong>Kyoto, 10–14 Feb:</strong> MIMARU Kyoto Shinmachi Sanjo, 40m² family apartment. US$790 free-cancel on Booking.com, about 20,175,842₫ on the official site. This is the decided pick.</li>
-        <li>One hotel payment on the TravelOne card completes its 3rd gift transaction (2 of 3 done). ShopBack pays 5.5% on Booking.com stays and 4% on Agoda, confirmed 70–120 days after the trip; Airbnb is not on ShopBack.</li>
-      </ul>
+      <p class="muted small">Availability checked live on 10 Dec 2026 for 3 adults + 2 children (ages 6 and 1). Prices are for the full stay.</p>
+
+      <p class="hotel-group">Tokyo · 7–10 Feb 2027 · 3 nights</p>
+
+      <div class="hotel">
+        <div class="hotel-head">
+          <span class="hotel-name">MIMARU Tokyo Ueno Okachimachi — Apartment 38m²</span>
+          <span class="chip available">Available</span>
+          <span class="chip limited">Only 1 room left</span>
+        </div>
+        <p class="price">Booking.com <strong>US$1,482.55</strong> incl. taxes — free cancel before 31 Jan 2027, nothing to pay until 29 Jan. Agoda <strong>36,967,098₫</strong> incl. taxes — free cancel before 31 Jan 2027.</p>
+        <p class="muted">Tokyo accommodation tax is payable at the property and is not included.</p>
+      </div>
+
+      <div class="hotel is-soldout">
+        <div class="hotel-head">
+          <span class="hotel-name">Airbnb Sumida house — 3BR, sleeps 8</span>
+          <span class="chip soldout">Sold out</span>
+        </div>
+        <p class="muted">No availability for 7–10 Feb 2027 as of 10 Dec 2026.</p>
+      </div>
+
+      <div class="hotel">
+        <div class="hotel-head">
+          <span class="hotel-name">Airbnb Asakusabashi — 2BR, sleeps 5, Superhost Mai</span>
+          <span class="chip available">Available</span>
+        </div>
+        <p class="price"><strong>16,979,388₫</strong> total as quoted — free cancel before 8 Jan 2027.</p>
+      </div>
+
+      <div class="hotel">
+        <div class="hotel-head">
+          <span class="hotel-name">Airbnb Taito-ku house — 7 beds, near Ueno</span>
+          <span class="chip available">Available</span>
+        </div>
+        <p class="price"><strong>13,268,452₫</strong> before tax — all-in total unverified.</p>
+      </div>
+
+      <p class="hotel-group">Kyoto · 10–14 Feb 2027 · 4 nights</p>
+
+      <div class="hotel">
+        <div class="hotel-head">
+          <span class="hotel-name">MIMARU Kyoto Shinmachi Sanjo — Family 1-Bedroom 40m²</span>
+          <span class="chip available">Available</span>
+        </div>
+        <p class="price">Booking.com <strong>US$725</strong> free-cancel before 3 Feb 2027 (US$672 non-refundable), down from US$790. This is the decided pick.</p>
+        <p>All room types available on Booking.com: Japanese 35m² US$725 · Pokémon ROOM US$1,045 · Deluxe Family/Japanese 60m² US$942 · Connecting 80m² US$1,449.</p>
+        <p class="muted">On Agoda the 40m² Family room is not available; Deluxe 60m² rooms are 18,191,564₫ for 4 nights.</p>
+      </div>
+
+      <div class="hotel">
+        <div class="hotel-head">
+          <span class="hotel-name">Airbnb 22 Momiji</span>
+          <span class="chip available">Available</span>
+        </div>
+        <p class="price"><strong>22,130,482₫</strong> before tax — free cancel before 11 Jan 2027.</p>
+      </div>
+
+      <div class="hotel">
+        <div class="hotel-head">
+          <span class="hotel-name">Airbnb Mujin Tei</span>
+          <span class="chip available">Available</span>
+        </div>
+        <p class="price"><strong>29,241,777₫</strong> before tax — free cancel before 11 Jan 2027.</p>
+      </div>
+
+      <div class="hotel is-soldout">
+        <div class="hotel-head">
+          <span class="hotel-name">One More Heart Fushimi Inari</span>
+          <span class="chip soldout">Sold out</span>
+        </div>
+        <p class="muted">No availability for 10–14 Feb 2027 as of 10 Dec 2026.</p>
+      </div>
+
+      <div class="hotel">
+        <div class="hotel-head">
+          <span class="hotel-name">Yuno Yado Shoei</span>
+          <span class="chip available">Available</span>
+          <span class="chip limited">Only 1 room left</span>
+        </div>
+        <p class="price"><strong>US$1,097</strong> partner offer — free cancel before 5 Feb 2027. Other rates run up to US$2,251 with meals.</p>
+      </div>
+
+      <p class="muted small" style="margin-top:14px">One hotel payment on the TravelOne card completes its 3rd gift transaction (2 of 3 done). ShopBack pays 5.5% on Booking.com stays and 4% on Agoda, confirmed 70–120 days after the trip; Airbnb is not on ShopBack.</p>
     </div>
 
     <div class="card">
@@ -476,7 +566,7 @@ function uid(){ return Date.now().toString(36) + Math.random().toString(36).slic
 function seed(){
   var items = [
     ["2027-02-07","00:25","Flight VN306, Ho Chi Minh City → Tokyo Narita","SGN → NRT","Lands 07:45. Leo is a lap infant; 3×20kg checked bags (one per adult), Lily has no checked bag. Online check-in opens 00:25 on Sat 6 Feb — add the frequent-flyer number then.","booked"],
-    ["2027-02-07","","Check in: MIMARU Tokyo Ueno Okachimachi","Ueno, Tokyo · 3 nights","38m² apartment. US$1,487 on Booking.com (free cancel to 31 Jan) or 37,180,797₫ on Agoda. Paying by TravelOne completes its 3rd gift transaction.","tobook"],
+    ["2027-02-07","","Check in: MIMARU Tokyo Ueno Okachimachi","Ueno, Tokyo · 3 nights","38m² apartment. Checked 10 Dec 2026: available, only 1 room left. US$1,482.55 incl. taxes on Booking.com (free cancel before 31 Jan 2027, nothing to pay until 29 Jan) or 36,967,098₫ incl. taxes on Agoda (free cancel before 31 Jan 2027). Tokyo accommodation tax payable at the property, not included. Paying by TravelOne completes its 3rd gift transaction.","tobook"],
     ["2027-02-07","","Easy first day","Around Ueno","Land, transfer, settle in. Nothing ambitious with two kids after a red-eye.","idea"],
     ["2027-02-08","","Tokyo day","Tokyo","Details to add — pick one big thing, leave room for naps.","idea"],
     ["2027-02-09","08:05","Train to Kamakura","Tokyo Station → Kamakura","JR Yokosuka Line direct, ~55–60 min, ¥1,040/adult one-way (Lily half, Leo free). Allow ~15 min from Ueno to Tokyo Station. Sample train 08:05 → 09:02; 5–8 trains an hour.","idea"],
@@ -484,7 +574,7 @@ function seed(){
     ["2027-02-09","09:30","Shichirigahama Beach — Mt Fuji view","Shichirigahama, Kamakura","Best 9:30–10:00 on a clear morning; February is the clearest month for Fuji. Cold and windy — bundle Lily and Leo up, Leo in the carrier. Cloudy? The beach and Buddha still carry the day.","idea"],
     ["2027-02-09","","Kamakura-Kōkōmae crossing","Enoden line","The Slam Dunk photo spot, 1 min from the station. Then back along the coast; Enoshima if energy allows. Aim to leave by late afternoon.","idea"],
     ["2027-02-10","","Train Tokyo → Kyoto","Shinkansen","To book. Move day — keep it simple, snacks for the train.","tobook"],
-    ["2027-02-10","","Check in: MIMARU Kyoto Shinmachi Sanjo","Kyoto · 4 nights","40m² family apartment, the decided pick. US$790 free-cancel on Booking.com (US$733 non-refundable), about 20,175,842₫ on the official site.","tobook"],
+    ["2027-02-10","","Check in: MIMARU Kyoto Shinmachi Sanjo","Kyoto · 4 nights","40m² family apartment, the decided pick. Checked 10 Dec 2026: available. US$725 free-cancel before 3 Feb 2027 on Booking.com (US$672 non-refundable), down from US$790. On Agoda the 40m² Family room is not available; Deluxe 60m² rooms are 18,191,564₫ for 4 nights.","tobook"],
     ["2027-02-11","","Kyoto day","Kyoto","Details to add.","idea"],
     ["2027-02-12","","Osaka day trip — pick the day","Osaka (from Kyoto)","Universal Studios Japan and/or Dotonbori, no Osaka hotel night. This slot is a placeholder: move it to whichever of 11–13 Feb suits the weather and the kids.","idea"],
     ["2027-02-13","","Kyoto day + pack","Kyoto","Last full day. Pack tonight — tomorrow starts before dawn.","idea"],
