@@ -818,12 +818,25 @@ var STATUS = { booked:"Booked", tobook:"To book", idea:"Idea", ruledout:"Ruled o
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 
+/* Mon 8 Feb onsen options — alternatives for the same day, pick one.
+   Nothing booked. Added 11 Dec 2026. */
+var ONSEN_OPTIONS = [
+  ["2027-02-08","","Onsen day — pick one of two","Only free Tokyo day — Tue is Kamakura, Wed is the Kyoto transfer",
+   "Two alternatives for the same day, not two separate days — pick one. Nothing is booked; these are options, not a decision yet.\nThe snowy mountain onsen in the photos (Shibu/Hirayu style) doesn't fit this trip — 4+ hours each way.","idea"],
+  ["2027-02-08","","Option A — Toyosu Manyo Club (half-day)","Toyosu, Tokyo",
+   "City onsen in Toyosu with a rooftop open-air bath. Private family baths have no age, diaper or tattoo restriction, so all five bathe together.\nEntry ¥3,850 + ¥150 tax per adult · Lily ¥2,000 · Leo free · family bath ¥4,500/hour.\nFamily total with one hour in the private bath: about ¥18,500 (~3.1M₫).\nAbout 50 minutes each way from Asakusa. Open 24 hours. Reserve the family bath by phone.","idea"],
+  ["2027-02-08","","Option B — Hakone Kowakien Yunessun (full day)","Hakone day trip",
+   "Hot-spring theme park in swimsuits — wine baths, slides and a lazy river. Kids not yet toilet-trained can use the swimsuit area in a swimsuit over a waterproof diaper, so Leo can swim here too.\nEntry online ¥2,000–2,500 per adult · Lily ¥1,000–1,300 · Leo free.\nWith Romancecar and bus, about ¥26,000 (~4.4M₫) for the family.\nAbout 2 hours each way from Asakusa. Weekday hours 10:00–18:00, last entry 17:00. A water park, not a quiet soak.","idea"]
+];
+function makeItem(r){
+  return { id:uid()+Math.random().toString(36).slice(2,6), date:r[0], time:r[1], title:r[2], place:r[3], notes:r[4], status:r[5] };
+}
+
 function seed(){
   var items = [
     ["2027-02-07","00:25","Flight VN306, Ho Chi Minh City → Tokyo Narita","SGN → NRT","Lands 07:45. Leo is a lap infant; 3×20kg checked bags (one per adult), Lily has no checked bag. Online check-in opens 00:25 on Sat 6 Feb — add the frequent-flyer number then.","booked"],
     ["2027-02-07","","Check in: MIMARU Tokyo Ueno Okachimachi","Ueno, Tokyo · 3 nights","38m² apartment. Checked 10 Dec 2026: available, only 1 room left. 38,489,040₫ free-cancel (36,289,090₫ partner prepay) incl. taxes on Booking.com (before 31 Jan 2027, nothing to pay until 29 Jan) or 36,967,098₫ incl. taxes on Agoda (free cancel before 31 Jan 2027). Tokyo accommodation tax payable at the property, not included. Paying by TravelOne completes its 3rd gift transaction.","tobook"],
     ["2027-02-07","","Easy first day","Around Ueno","Land, transfer, settle in. Nothing ambitious with two kids after a red-eye.","idea"],
-    ["2027-02-08","","Tokyo day","Tokyo","Details to add — pick one big thing, leave room for naps.","idea"],
     ["2027-02-09","08:05","Train to Kamakura","Tokyo Station → Kamakura","JR Yokosuka Line direct, ~55–60 min, ¥1,040/adult one-way (Lily half, Leo free). Allow ~15 min from Ueno to Tokyo Station. Sample train 08:05 → 09:02; 5–8 trains an hour.","idea"],
     ["2027-02-09","","Great Buddha (Kōtoku-in)","Hase, Kamakura","Enoden from Kamakura Station to Hase. Opens 08:00, ¥300. Enoden 1-day pass ¥800/adult, ¥400/child.","idea"],
     ["2027-02-09","09:30","Shichirigahama Beach — Mt Fuji view","Shichirigahama, Kamakura","Best 9:30–10:00 on a clear morning; February is the clearest month for Fuji. Cold and windy — bundle Lily and Leo up, Leo in the carrier. Cloudy? The beach and Buddha still carry the day.","idea"],
@@ -835,11 +848,10 @@ function seed(){
     ["2027-02-13","","Kyoto day + pack","Kyoto","Last full day. Pack tonight — tomorrow starts before dawn.","idea"],
     ["2027-02-14","04:30","Kyoto → Kansai Airport","KIX","Limousine bus 04:30 → KIX 06:07, or Haruka train 05:45 → KIX 07:05–07:10. Pick one and book if needed.","tobook"],
     ["2027-02-14","09:30","Flight VJ829, Kansai → Ho Chi Minh City","KIX → SGN","Lands 13:30. Confirmed.","booked"]
-  ].map(function(r){
-    return { id:uid()+Math.random().toString(36).slice(2,6), date:r[0], time:r[1], title:r[2], place:r[3], notes:r[4], status:r[5] };
-  });
+  ].map(makeItem);
   return {
-    items: items,
+    items: items.concat(ONSEN_OPTIONS.map(makeItem)),
+    migrations: { onsenOptions:true },
     expenses: [
       { id:uid(), title:"Flights VN306 + VJ829 (all five)", amount:109331049, currency:"VND",
         category:"Flights", method:"card", date:"2026-12-07" }
@@ -871,6 +883,22 @@ function toast(msg){
   t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* One-time: add the Mon 8 Feb onsen options to copies saved before
+   they existed, replacing the old generic "Tokyo day" placeholder.
+   The flag means deleting an option afterwards sticks. */
+if (!state.migrations) state.migrations = {};
+if (!state.migrations.onsenOptions) {
+  state.items = state.items.filter(function(i){
+    return !(i.date === "2027-02-08" && i.title === "Tokyo day");
+  });
+  var hasOnsen = state.items.some(function(i){
+    return i.date === "2027-02-08" && i.title.indexOf("Toyosu Manyo Club") !== -1;
+  });
+  if (!hasOnsen) state.items = state.items.concat(ONSEN_OPTIONS.map(makeItem));
+  state.migrations.onsenOptions = true;
+  save();
 }
 
 /* Two-tap confirm: works everywhere, no blocking dialogs. */
@@ -947,7 +975,11 @@ function renderPlan(){
   var html = DAYS.map(function(day){
     var dayItems = state.items
       .filter(function(i){ return i.date === day.date; })
-      .sort(function(a,b){ return (a.time || "99") < (b.time || "99") ? -1 : 1; });
+      .sort(function(a,b){
+        var ta = a.time || "99", tb = b.time || "99";
+        if (ta !== tb) return ta < tb ? -1 : 1;
+        return state.items.indexOf(a) - state.items.indexOf(b);
+      });
     var itemsHtml = dayItems.length ? dayItems.map(function(i){
       return '<article class="item">' +
         '<div class="time">' + esc(i.time) + '</div>' +
