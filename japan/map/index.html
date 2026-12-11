@@ -23,6 +23,7 @@
         --tokyo: #16a34a;
         --kamakura: #ea580c;
         --kyoto: #7c3aed;
+        --friends: #0d9488;
         --osaka: #dc2626;
         --airports: #6b7280;
       }
@@ -312,6 +313,7 @@
           tokyo:     { label: "Tokyo sights",      color: "#16a34a" },
           kamakura:  { label: "Kamakura day trip", color: "#ea580c" },
           kyoto:     { label: "Kyoto sights",      color: "#7c3aed" },
+          friends:   { label: "Friends' Kyoto picks", color: "#0d9488" },
           osaka:     { label: "Osaka day trip",    color: "#dc2626" },
           airports:  { label: "Airports",          color: "#6b7280" }
         };
@@ -350,7 +352,15 @@
           { id: 16, name: "Dotonbori, Osaka", lat: 34.6687, lng: 135.5009, group: "osaka", day: "osakaDay",
             note: "Osaka day trip — Neon street food street in the evening" },
           { id: 17, name: "Kansai Airport (KIX)", lat: 34.4342, lng: 135.2440, group: "airports", day: "sun14",
-            note: "Sun 14 Feb — Fly home 09:30 on VJ829 to SGN. Leave Kyoto ~04:30 by bus or 05:45 Haruka train" }
+            note: "Sun 14 Feb — Fly home 09:30 on VJ829 to SGN. Leave Kyoto ~04:30 by bus or 05:45 Haruka train" },
+          { id: 18, name: "Shoju-in Temple, Ujitawara", lat: 34.849860, lng: 135.920773, group: "friends", day: "friendsPicks",
+            note: "Kyoto days — Friends' pick — heart-shaped Inome window + ceiling of 160 painted panels. Winter hours 10:00–16:00 (last entry 15:45), ¥600/adult. Hardest to reach: JR to Uji then ~70-min bus, or ~30-min taxi from Uji. Tatami room, sit on the floor — carry the baby, stroller unlikely inside. Only worth it as a dedicated detour." },
+          { id: 19, name: "Nanzen-ji Temple & Suirokaku aqueduct", lat: 35.011983, lng: 135.794389, group: "friends", day: "friendsPicks",
+            note: "Kyoto days — Friends' pick — red-brick aqueduct (1888) in free temple grounds. Winter hours 8:40–16:30. Hojo Garden/Sanmon ¥600/adult, ¥400 for a 6-year-old. Subway ~21 min from Kyoto Station + 5–10 min walk. Grounds paved but slopes, gravel and stairs — carry Leo in places." },
+          { id: 20, name: "Okazaki Shrine", lat: 35.017417, lng: 135.788778, group: "friends", day: "friendsPicks",
+            note: "Kyoto days — Friends' pick — shrine full of rabbit statues, free, open 9:00–17:00 daily. City bus 5 from Kyoto Station (¥230), 5-min walk. Most stroller-friendly of the four: flat, paved, ramp, accessible restroom. Pairs with Nanzen-ji, ~800m away." },
+          { id: 21, name: "Uji — Byodo-in & matcha Omotesando", lat: 34.889444, lng: 135.807778, group: "friends", day: "friendsPicks",
+            note: "Kyoto days — Friends' pick — UNESCO Byodo-in (Phoenix Hall on the ¥10 coin) in Japan's matcha town. Garden+museum ¥700/adult, ¥300 for a 6-year-old. JR Nara Line 23 min from Kyoto Station + 10-min walk along the tea-shop street. Flat gravel paths. Good half-day trip." }
         ];
 
         var DAYS = [
@@ -359,6 +369,7 @@
           { key: "tue9",      title: "Tue 9 Feb", sub: "Kamakura day trip", order: [6, 7, 8] },
           { key: "wed10",     title: "Wed 10 Feb", sub: "Tokyo to Kyoto", order: [10, 9] },
           { key: "kyotoDays", title: "Kyoto days", sub: "Sights from the Kyoto hotel", order: [11, 12, 13, 14] },
+          { key: "friendsPicks", title: "Friends' Kyoto picks", sub: "Ideas for the Kyoto days", order: [18, 19, 20, 21] },
           { key: "osakaDay",  title: "Osaka day trip", sub: "USJ and Dotonbori", order: [15, 16] },
           { key: "sun14",     title: "Sun 14 Feb", sub: "Fly home", order: [17] }
         ];
@@ -375,7 +386,7 @@
         PLACES.forEach(function (p) { byId[p.id] = p; });
 
         var state = {
-          active: { hotels: true, tokyo: true, kamakura: true, kyoto: true, osaka: true, airports: true },
+          active: { hotels: true, tokyo: true, kamakura: true, kyoto: true, friends: true, osaka: true, airports: true },
           viewName: "whole",
           view: null,
           selectedId: null,
